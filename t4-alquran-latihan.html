@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Al-Quran | LOCKedInSPM27</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --forest: #10251F;
+      --deep: #18382D;
+      --moss: #285443;
+      --sage: #A9BDAE;
+      --ivory: #E8EEE8;
+      --muted: #B7C8BD;
+      --line: rgba(169,189,174,.17);
+    }
+
+    body {
+      background: var(--forest);
+      color: var(--ivory);
+    }
+
+    .collection-hero {
+      padding: 55px 8% 42px;
+      background:
+        radial-gradient(ellipse at 85% 15%, rgba(82,119,101,.2), transparent 42%),
+        linear-gradient(120deg, #142F26, #1C4032);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: var(--sage);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .collection-hero h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      margin: 0 0 12px;
+      color: var(--ivory);
+    }
+
+    .collection-hero p {
+      max-width: 590px;
+      color: #C3D0C7;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .breadcrumb {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      padding: 0 8%;
+      color: #91A99A;
+      font-size: 12px;
+    }
+
+    .breadcrumb a {
+      color: var(--sage);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--ivory);
+    }
+
+    .collection-section {
+      max-width: 1100px;
+      margin: 45px auto 70px;
+      padding: 0 8%;
+    }
+
+    .collection-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .collection-heading h2 {
+      font-size: 27px;
+      margin: 0 0 8px;
+      color: var(--ivory);
+    }
+
+    .collection-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .count-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background: rgba(169,189,174,.07);
+      color: var(--sage);
+      border-radius: 30px;
+      padding: 9px 15px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .materials-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .material-card {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 23px 25px;
+      background: linear-gradient(115deg, #1B3C30, #19372D);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      transition: .25s ease;
+      overflow: hidden;
+      animation: fadeUp .4s ease both;
+    }
+
+    .material-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 3px;
+      border-radius: 0 5px 5px 0;
+      background: #789985;
+      opacity: .75;
+    }
+
+    .material-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(169,189,174,.4);
+      background: linear-gradient(115deg, #214737, #1B3D31);
+      box-shadow: 0 12px 28px rgba(0,0,0,.13);
+    }
+
+    .material-info {
+      min-width: 0;
+    }
+
+    .material-info h3 {
+      color: var(--ivory);
+      font-size: 16px;
+      line-height: 1.5;
+      margin: 0 0 8px;
+    }
+
+    .material-meta {
+      color: #91AA9B;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .material-description {
+      color: #B9CBBF;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 9px;
+    }
+
+    .material-tag {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 6px 10px;
+      border-radius: 30px;
+      background: rgba(169,189,174,.1);
+      color: #C5D6C9;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .8px;
+    }
+
+    .material-actions {
+      display: flex;
+      gap: 9px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .material-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 11px 15px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 750;
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+
+    .primary-button {
+      background: var(--sage);
+      color: var(--forest);
+      border: 1px solid var(--sage);
+    }
+
+    .primary-button:hover {
+      background: #C4D5C7;
+      transform: translateY(-2px);
+    }
+
+    .secondary-button {
+      background: rgba(169,189,174,.07);
+      color: var(--ivory);
+      border: 1px solid var(--line);
+    }
+
+    .secondary-button:hover {
+      background: rgba(169,189,174,.16);
+      transform: translateY(-2px);
+    }
+
+    .empty-state,
+    .loading-state {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(82,119,101,.16), transparent 65%),
+        linear-gradient(135deg, #1A3A2F, #173429);
+      text-align: center;
+      padding: 42px 24px;
+    }
+
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 17px;
+      border-radius: 15px;
+      background: rgba(169,189,174,.1);
+      color: var(--sage);
+    }
+
+    .empty-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .empty-state h3 {
+      color: var(--ivory);
+      font-size: 17px;
+      margin: 0 0 9px;
+    }
+
+    .empty-state p {
+      max-width: 440px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .loading-state {
+      color: var(--sage);
+      font-size: 13px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      margin-top: 25px;
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      color: var(--sage);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--ivory);
+      background: rgba(169,189,174,.08);
+      transform: translateX(-3px);
+    }
+
+    .error-text {
+      color: #E7A6A9 !important;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      .collection-hero {
+        padding: 42px 6% 34px;
+      }
+
+      .breadcrumb,
+      .collection-section {
+        padding-left: 6%;
+        padding-right: 6%;
+      }
+
+      .collection-heading {
+        align-items: flex-start;
+      }
+
+      .material-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 21px;
+      }
+
+      .material-actions {
+        width: 100%;
+      }
+
+      .material-button {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .collection-heading {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .material-actions {
+        flex-direction: column;
+      }
+
+      .material-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">LOCK<span>edIn</span>SPM27</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pendidikan-islam.html">Subjek</a>
+      <a href="tingkatan-4.html">Tingkatan 4</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="collection-hero">
+      <div class="hero-inner">
+        <div class="eyebrow">PRACTICE MATERIALS · TINGKATAN 4</div>
+        <h1>Latihan Al-Quran</h1>
+        <p>
+          Koleksi latihan, kuiz dan soalan Al-Quran untuk bantu awak
+          semak kefahaman dan buat persediaan dengan lebih yakin.
+        </p>
+      </div>
+    </section>
+
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> /
+      <a href="pendidikan-islam.html">Pendidikan Islam</a> /
+      <a href="tingkatan-4.html">Tingkatan 4</a> /
+      <a href="t4-al-quran.html">Al-Quran</a> /
+      Latihan
+    </div>
+
+    <section class="collection-section">
+      <div class="collection-heading">
+        <div>
+          <h2>Koleksi Latihan</h2>
+          <p>Pilih latihan yang awak nak cuba.</p>
+        </div>
+        <span class="count-pill" id="materialCount">Memuatkan...</span>
+      </div>
+
+      <div class="materials-list" id="materialsList">
+        <div class="loading-state">Sedang memuatkan latihan Al-Quran...</div>
+      </div>
+
+      <a href="t4-al-quran.html" class="back-link">
+        ← Kembali ke Bidang Al-Quran
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 LOCKedInSPM27 · By Auni &amp; Rish</p>
+  </footer>
+
+  <script type="module">
+    import { supabase } from './supabase.js';
+
+    const list = document.getElementById('materialsList');
+    const count = document.getElementById('materialCount');
+    const BUCKET = 'learning-materials';
+
+    function formatDate(date) {
+      if (!date) return '';
+      return new Date(date).toLocaleDateString('ms-MY', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function getPublicUrl(path) {
+      return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    }
+
+    function createCard(item) {
+      const uploaded = item.source_type !== 'link' && Boolean(item.file_path);
+      const sourceUrl = uploaded ? getPublicUrl(item.file_path) : item.external_url;
+
+      const card = document.createElement('article');
+      card.className = 'material-card';
+
+      const info = document.createElement('div');
+      info.className = 'material-info';
+
+      const title = document.createElement('h3');
+      title.textContent = item.title;
+
+      const meta = document.createElement('div');
+      meta.className = 'material-meta';
+      meta.textContent = 'Tingkatan 4 · Al-Quran' +
+        (item.created_at ? ' · ' + formatDate(item.created_at) : '');
+
+      info.append(title, meta);
+
+      if (item.description) {
+        const desc = document.createElement('p');
+        desc.className = 'material-description';
+        desc.textContent = item.description;
+        info.append(desc);
+      }
+
+      const tag = document.createElement('span');
+      tag.className = 'material-tag';
+      tag.textContent = uploaded ? 'FAIL DIMUAT NAIK' : 'PAUTAN LUAR';
+      info.append(tag);
+
+      const actions = document.createElement('div');
+      actions.className = 'material-actions';
+
+      if (uploaded) {
+        const preview = document.createElement('a');
+        preview.className = 'material-button primary-button';
+        preview.href = `t4-pdf-viewer.html?id=${encodeURIComponent(item.id)}`;
+        preview.textContent = 'Preview Latihan';
+        actions.append(preview);
+      }
+
+      if (sourceUrl) {
+        const direct = document.createElement('a');
+        direct.className = 'material-button secondary-button';
+        direct.href = sourceUrl;
+        direct.target = '_blank';
+        direct.rel = 'noopener noreferrer';
+        direct.textContent = 'Buka Bahan ↗';
+        actions.append(direct);
+      }
+
+      card.append(info, actions);
+      return card;
+    }
+
+    async function loadMaterials() {
+      try {
+        const { data, error } = await supabase
+          .from('learning_materials')
+          .select('*')
+          .eq('form', 'Tingkatan 4')
+          .eq('field', 'Al-Quran')
+          .eq('resource_type', 'Latihan')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        list.innerHTML = '';
+        count.textContent = `${data.length} bahan`;
+
+        if (!data.length) {
+          list.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="2"/>
+                  <path d="M8 8h8M8 12h5M8 16h3"/>
+                  <path d="m15 15 1.5 1.5L20 13"/>
+                </svg>
+              </div>
+              <h3>Latihan Belum Tersedia</h3>
+              <p>
+                Latihan Al-Quran akan dimuat naik dari semasa ke semasa.
+                Nantikan bahan latihan dan kuiz yang seterusnya!
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        data.forEach(item => list.appendChild(createCard(item)));
+
+      } catch (error) {
+        console.error(error);
+        count.textContent = 'Ralat';
+
+        list.innerHTML = `
+          <div class="empty-state">
+            <h3>Latihan Tak Dapat Dimuatkan</h3>
+            <p class="error-text">${String(error.message || 'Sila cuba lagi.')}</p>
+          </div>
+        `;
+      }
+    }
+
+    loadMaterials();
+  </script>
+
+</body>
+</html>

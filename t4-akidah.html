@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Akidah Tingkatan 4 | LOCKedInSPM27</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .akidah-hero {
+            padding: 65px 8% 55px;
+            background: linear-gradient(135deg, #18382D, #285443);
+            border-bottom: 1px solid rgba(169,189,174,.15);
+        }
+
+        .akidah-hero-inner {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .akidah-hero .eyebrow {
+            color: #A9BDAE;
+        }
+
+        .akidah-hero h1 {
+            color: #E8EEE8;
+            font-size: clamp(34px, 5vw, 52px);
+            margin: 15px 0;
+        }
+
+        .akidah-hero p {
+            color: #C3D0C7;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .breadcrumb {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 8%;
+            color: #A8B8AE;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #A9BDAE;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #E8EEE8;
+        }
+
+        .materials-section {
+            max-width: 1100px;
+            margin: 55px auto;
+            padding: 0 8%;
+        }
+
+        .materials-section .section-heading {
+            margin-bottom: 30px;
+        }
+
+        .materials-section h2 {
+            color: #E8EEE8;
+        }
+
+        .materials-section .section-heading p {
+            color: #A8B8AE;
+        }
+
+        .akidah-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .akidah-card {
+            display: block;
+            padding: 28px;
+            background: #18382D;
+            border: 1px solid rgba(169,189,174,.18);
+            border-radius: 18px;
+            text-decoration: none;
+            transition: .25s ease;
+        }
+
+        .akidah-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(169,189,174,.5);
+            background: #1D4234;
+        }
+
+        .akidah-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(169,189,174,.12);
+            border-radius: 14px;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .akidah-card h3 {
+            color: #E8EEE8;
+            font-size: 19px;
+            margin: 0 0 12px;
+        }
+
+        .akidah-card p {
+            color: #A8B8AE;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 27px;
+        }
+
+        .akidah-card span:last-child {
+            color: #B8CBBE;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back-section {
+            max-width: 1100px;
+            margin: 0 auto 55px;
+            padding: 0 8%;
+        }
+
+        .back-section a {
+            color: #A9BDAE;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .back-section a:hover {
+            color: #E8EEE8;
+        }
+
+        @media(max-width: 650px) {
+            .akidah-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .akidah-card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SHARED NAVBAR -->
+    <div id="site-navbar"></div>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="akidah-hero">
+            <div class="akidah-hero-inner">
+
+                <p class="eyebrow">
+                    PENDIDIKAN ISLAM · TINGKATAN 4
+                </p>
+
+                <h1>Bidang Akidah</h1>
+
+                <p>
+                    Terokai bahan pembelajaran bagi bidang Akidah.
+                    Pilih bahan yang ingin diterokai untuk memulakan
+                    ulang kaji.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> /
+            <a href="pendidikan-islam.html">Pendidikan Islam</a> /
+            <a href="tingkatan-4.html">Tingkatan 4</a> /
+            Akidah
+        </div>
+
+        <!-- LEARNING MATERIALS -->
+        <section class="materials-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">STUDY YOUR WAY</p>
+
+                <h2>Bahan Pembelajaran</h2>
+
+                <p>
+                    Pilih bahan pembelajaran yang ingin diterokai.
+                </p>
+            </div>
+
+            <div class="akidah-grid">
+
+                <!-- NOTA -->
+                <a href="t4-akidah-nota.html" class="akidah-card">
+
+                    <div class="akidah-icon">📘</div>
+
+                    <h3>Nota Pembelajaran</h3>
+
+                    <p>
+                        Nota lengkap dan nota ringkas untuk ulang kaji.
+                    </p>
+
+                    <span>Explore Notes →</span>
+
+                </a>
+
+                <!-- INFOGRAFIK -->
+                <a href="t4-akidah-infografik.html" class="akidah-card">
+
+                    <div class="akidah-icon">🎨</div>
+
+                    <h3>Infografik</h3>
+
+                    <p>
+                        Ringkasan visual bagi membantu pemahaman.
+                    </p>
+
+                    <span>Explore Infografik →</span>
+
+                </a>
+
+                <!-- KOMIK -->
+                <a href="t4-akidah-komik.html" class="akidah-card">
+
+                    <div class="akidah-icon">📚</div>
+
+                    <h3>Komik Pembelajaran</h3>
+
+                    <p>
+                        Pembelajaran melalui komik yang kreatif.
+                    </p>
+
+                    <span>Explore Comics →</span>
+
+                </a>
+
+                <!-- LATIHAN -->
+                <a href="t4-akidah-latihan.html" class="akidah-card">
+
+                    <div class="akidah-icon">✏️</div>
+
+                    <h3>Latihan &amp; Kuiz</h3>
+
+                    <p>
+                        Latihan pengukuhan dan kuiz kefahaman.
+                    </p>
+
+                    <span>Explore Exercises →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- BACK -->
+        <section class="back-section">
+            <a href="tingkatan-4.html">
+                ← Kembali ke Tingkatan 4
+            </a>
+        </section>
+
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <div id="site-footer"></div>
+
+    <!-- SHARED COMPONENTS -->
+    <script src="navbar.js"></script>
+    <script src="footer.js"></script>
+
+</body>
+</html>

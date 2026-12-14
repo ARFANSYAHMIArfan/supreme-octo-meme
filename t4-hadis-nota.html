@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nota Hadis | LOCKedInSPM27</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .notes-hero {
+      padding: 65px 8% 55px;
+      background: linear-gradient(135deg, #18382D, #285443);
+      border-bottom: 1px solid rgba(169,189,174,.15);
+    }
+
+    .notes-hero-content {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .notes-label {
+      display: inline-block;
+      color: #A9BDAE;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .notes-hero h1 {
+      color: #E8EEE8;
+      font-size: clamp(32px, 5vw, 52px);
+      margin: 0 0 15px;
+    }
+
+    .notes-hero p {
+      color: #C3D0C7;
+      max-width: 550px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .book-illustration {
+      width: 190px;
+      min-width: 150px;
+      color: #A9BDAE;
+    }
+
+    .breadcrumb {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 0 8%;
+      color: #A8B8AE;
+      font-size: 14px;
+    }
+
+    .breadcrumb a {
+      color: #A9BDAE;
+      text-decoration: none;
+    }
+
+    .notes-section {
+      max-width: 1100px;
+      margin: 55px auto;
+      padding: 0 8%;
+      min-height: 300px;
+    }
+
+    .notes-section h2 {
+      color: #E8EEE8;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .notes-description {
+      color: #A8B8AE;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    /* EMPTY STATE */
+    .empty-notes {
+      background: #18382D;
+      border: 1px dashed rgba(169,189,174,.35);
+      border-radius: 18px;
+      padding: 45px 25px;
+      text-align: center;
+      color: #A8B8AE;
+    }
+
+    .empty-notes h3 {
+      color: #E8EEE8;
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
+    .empty-notes p {
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* NOTES GRID */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .note-card {
+      background: #18382D;
+      border: 1px solid rgba(169,189,174,.18);
+      border-radius: 16px;
+      padding: 25px;
+      transition: .25s ease;
+    }
+
+    .note-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(169,189,174,.45);
+    }
+
+    .note-type {
+      display: inline-block;
+      color: #A9BDAE;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .note-card h3 {
+      color: #E8EEE8;
+      font-size: 19px;
+      margin: 0 0 10px;
+    }
+
+    .note-card p {
+      color: #A8B8AE;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0 0 15px;
+    }
+
+    .note-date {
+      color: #82988A;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .note-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .note-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .2s ease;
+    }
+
+    .preview-button {
+      background: #A9BDAE;
+      color: #10251F;
+    }
+
+    .preview-button:hover {
+      background: #C3D0C7;
+    }
+
+    .pdf-button {
+      border: 1px solid rgba(169,189,174,.35);
+      color: #D5E0D8;
+    }
+
+    .pdf-button:hover {
+      background: rgba(169,189,174,.1);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 28px;
+      color: #A9BDAE;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    .back-link:hover {
+      color: #E8EEE8;
+    }
+
+    .loading-message,
+    .error-message {
+      background: #18382D;
+      border: 1px solid rgba(169,189,174,.2);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      color: #A8B8AE;
+      line-height: 1.7;
+    }
+
+    .error-message {
+      border-color: rgba(220,130,110,.35);
+    }
+
+    @media (max-width: 650px) {
+      .notes-hero-content {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+
+      .book-illustration {
+        width: 125px;
+      }
+
+      .note-actions {
+        flex-direction: column;
+      }
+
+      .note-button {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">LOCK<span>edIn</span>SPM27</a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pendidikan-islam.html">Subjek</a>
+      <a href="study-room.html">Study Room</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="notes-hero">
+      <div class="notes-hero-content">
+
+        <div>
+          <span class="notes-label">
+            Pendidikan Islam · Tingkatan 4
+          </span>
+
+          <h1>Nota Hadis</h1>
+
+          <p>
+            Koleksi nota pembelajaran bagi bidang Hadis.
+            Belajar dan fahami setiap topik dengan lebih mudah
+            melalui bahan yang disediakan.
+          </p>
+        </div>
+
+        <div class="book-illustration">
+          <svg viewBox="0 0 200 160" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <path d="M100 42C77 25 43 25 18 36V126C45 115 77 117 100 135V42Z"
+              fill="#A9BDAE" fill-opacity=".16"
+              stroke="currentColor" stroke-width="3"/>
+
+            <path d="M100 42C123 25 157 25 182 36V126C155 115 123 117 100 135V42Z"
+              fill="#A9BDAE" fill-opacity=".25"
+              stroke="currentColor" stroke-width="3"/>
+
+            <path d="M100 42V135"
+              stroke="currentColor" stroke-width="3"/>
+
+            <path d="M35 55C52 49 69 51 84 59M35 72C52 66 69 68 84 76M35 89C52 83 69 85 84 93"
+              stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" opacity=".8"/>
+
+            <path d="M116 59C131 51 148 49 165 55M116 76C131 68 148 66 165 72M116 93C131 85 148 83 165 89"
+              stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" opacity=".8"/>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> /
+      <a href="pendidikan-islam.html">Pendidikan Islam</a> /
+      <a href="tingkatan-4.html">Tingkatan 4</a> /
+      <a href="t4-hadis.html">Hadis</a> /
+      Nota Hadis
+    </div>
+
+    <!-- NOTES -->
+    <section class="notes-section">
+
+      <h2>Koleksi Nota</h2>
+
+      <p class="notes-description">
+        Pilih bahan nota yang tersedia untuk mula belajar.
+      </p>
+
+      <div id="notesContainer">
+        <div class="loading-message">
+          Sedang memuatkan koleksi nota...
+        </div>
+      </div>
+
+      <a href="t4-hadis.html" class="back-link">
+        ← Kembali ke Bidang Hadis
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 LOCKedInSPM27 · By Auni &amp; Rish</p>
+  </footer>
+
+  <!-- SUPABASE -->
+  <script type="module">
+    import { supabase } from './supabase.js';
+
+    const notesContainer = document.getElementById('notesContainer');
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[char]);
+    }
+
+    function formatDate(dateValue) {
+      if (!dateValue) return '';
+
+      const date = new Date(dateValue);
+
+      if (Number.isNaN(date.getTime())) return '';
+
+      return date.toLocaleDateString('ms-MY', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function showEmptyState() {
+      notesContainer.innerHTML = `
+        <div class="empty-notes">
+          <h3>Nota belum tersedia</h3>
+          <p>
+            Bahan pembelajaran sedang disediakan oleh team
+            LOCKedInSPM27. Nantikan kemas kini seterusnya!
+          </p>
+        </div>
+      `;
+    }
+
+    function showError() {
+      notesContainer.innerHTML = `
+        <div class="error-message">
+          <h3>Nota tidak dapat dimuatkan</h3>
+          <p>
+            Terdapat masalah ketika mendapatkan bahan pembelajaran.
+            Sila cuba semula sebentar lagi.
+          </p>
+        </div>
+      `;
+    }
+
+    function createNoteCard(note) {
+      const title = escapeHTML(note.title || 'Nota Hadis');
+      const description = escapeHTML(note.description || 'Bahan pembelajaran Hadis Tingkatan 4.');
+      const date = formatDate(note.created_at);
+
+      let actions = '';
+
+      if (note.source_type === 'link' && note.external_url) {
+        actions = `
+          <a
+            href="${escapeHTML(note.external_url)}"
+            class="note-button preview-button"
+            target="_blank"
+            rel="noopener noreferrer">
+            Buka Pautan ↗
+          </a>
+        `;
+      } else if (note.file_path) {
+        const { data } = supabase.storage
+          .from('learning-materials')
+          .getPublicUrl(note.file_path);
+
+        const pdfUrl = data?.publicUrl;
+
+        if (pdfUrl) {
+          actions = `
+            <a
+              href="t4-hadis-pdf-viewer.html?id=${encodeURIComponent(note.id)}"
+              class="note-button preview-button">
+              Preview di Website
+            </a>
+
+            <a
+              href="${escapeHTML(pdfUrl)}"
+              class="note-button pdf-button"
+              target="_blank"
+              rel="noopener noreferrer">
+              Buka Fail PDF ↗
+            </a>
+          `;
+        }
+      }
+
+      return `
+        <article class="note-card">
+
+          <span class="note-type">NOTA PEMBELAJARAN</span>
+
+          <h3>${title}</h3>
+
+          <p>${description}</p>
+
+          ${date ? `<div class="note-date">Dikemas kini: ${date}</div>` : ''}
+
+          <div class="note-actions">
+            ${actions}
+          </div>
+
+        </article>
+      `;
+    }
+
+    async function loadNotes() {
+      try {
+        const { data, error } = await supabase
+          .from('learning_materials')
+          .select('*')
+          .eq('form', 'Tingkatan 4')
+          .eq('field', 'Hadis')
+          .eq('resource_type', 'Nota')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          console.error('Supabase error:', error);
+          showError();
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          showEmptyState();
+          return;
+        }
+
+        const validNotes = data.filter(note =>
+          (note.source_type === 'link' && note.external_url) ||
+          (note.source_type !== 'link' && note.file_path)
+        );
+
+        if (validNotes.length === 0) {
+          showEmptyState();
+          return;
+        }
+
+        notesContainer.innerHTML = `
+          <div class="notes-grid">
+            ${validNotes.map(createNoteCard).join('')}
+          </div>
+        `;
+
+      } catch (error) {
+        console.error('Unexpected error:', error);
+        showError();
+      }
+    }
+
+    loadNotes();
+  </script>
+
+</body>
+</html>

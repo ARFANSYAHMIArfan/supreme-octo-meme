@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemahaman & Tatabahasa | Bahasa Melayu | LOCKedInSPM27</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+    --night: #10251F;
+    --forest: #18382D;
+    --emerald: #285443;
+    --sage: #A9BDAE;
+    --ivory: #E8EEE8;
+    --muted: #B4C4B9;
+    --line: rgba(169,189,174,.16);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--night);
+    color: var(--ivory);
+    font-family: "DM Sans", "Inter", sans-serif;
+}
+
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 70px 8% 62px;
+    background:
+        radial-gradient(ellipse at 83% 30%, rgba(82,119,101,.23), transparent 40%),
+        linear-gradient(125deg, #10251F 0%, #18382D 65%, #204535 100%);
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-inner {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    position: relative;
+}
+
+.hero-copy { max-width: 680px; }
+
+.eyebrow {
+    color: var(--sage);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.page-hero h1 {
+    margin: 14px 0 12px;
+    color: var(--ivory);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(36px, 5vw, 54px);
+    line-height: 1.15;
+}
+
+.page-hero h1 span { color: var(--sage); }
+
+.page-hero p {
+    max-width: 590px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.level-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 9px 14px;
+    border: 1px solid rgba(169,189,174,.2);
+    border-radius: 30px;
+    background: rgba(169,189,174,.07);
+    color: var(--sage);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.level-tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+}
+
+.hero-visual {
+    width: 135px;
+    height: 125px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(169,189,174,.17);
+    border-radius: 24px;
+    background: rgba(232,238,232,.055);
+}
+
+.hero-visual svg {
+    width: 72px;
+    height: 72px;
+    stroke: var(--sage);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.breadcrumb {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 23px 0;
+    color: #82998D;
+    font-size: 11px;
+}
+
+.breadcrumb a {
+    color: var(--sage);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover { color: var(--ivory); }
+
+.breadcrumb .separator { color: #526C5E; }
+
+.section { padding: 45px 8% 80px; }
+
+.section-inner {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.section-heading { margin-bottom: 28px; }
+
+.section-heading h2 {
+    margin: 10px 0 7px;
+    color: var(--ivory);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(26px, 4vw, 34px);
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.choice-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 235px;
+    padding: 27px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    background: linear-gradient(145deg, #204735 0%, #19392D 100%);
+    color: var(--ivory);
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.choice-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(169,189,174,.4);
+    box-shadow: 0 16px 30px rgba(0,0,0,.15);
+}
+
+.choice-card::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    right: -65px;
+    bottom: -90px;
+    border: 1px solid rgba(169,189,174,.09);
+    border-radius: 50%;
+    box-shadow: 0 0 0 22px rgba(169,189,174,.025);
+    pointer-events: none;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-label {
+    color: var(--sage);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.card-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(169,189,174,.15);
+    border-radius: 14px;
+    background: rgba(169,189,174,.08);
+    color: var(--sage);
+}
+
+.card-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.choice-card h3 {
+    margin: 0 0 10px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+}
+
+.choice-card p {
+    max-width: 350px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 25px;
+    color: var(--sage);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.card-arrow {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(169,189,174,.2);
+    border-radius: 50%;
+    transition: .25s ease;
+}
+
+.choice-card:hover .card-arrow {
+    background: var(--sage);
+    color: var(--night);
+    transform: translateX(3px);
+}
+
+.back-section {
+    display: flex;
+    justify-content: center;
+    padding: 30px 8% 65px;
+    border-top: 1px solid rgba(169,189,174,.08);
+    background: #0F241D;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 19px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: rgba(169,189,174,.07);
+    color: var(--ivory);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.back-button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(169,189,174,.35);
+    background: var(--emerald);
+}
+
+.footer {
+    padding: 35px 8%;
+    text-align: center;
+    background: #0B1B16;
+    border-top: 1px solid var(--line);
+}
+
+.footer p {
+    margin: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer a {
+    color: var(--sage);
+    text-decoration: none;
+}
+
+.footer a:hover { color: var(--ivory); }
+
+@media (max-width: 850px) {
+    .page-hero {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .breadcrumb {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .section {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-hero { padding: 53px 6% 48px; }
+
+    .hero-inner { gap: 15px; }
+
+    .page-hero h1 { font-size: 36px; }
+
+    .page-hero p { font-size: 12px; }
+
+    .hero-visual {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+    }
+
+    .hero-visual svg {
+        width: 42px;
+        height: 42px;
+    }
+
+    .breadcrumb {
+        padding: 19px 6%;
+        font-size: 10px;
+    }
+
+    .section { padding: 40px 6% 55px; }
+
+    .choice-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .choice-card { min-height: 215px; }
+
+    .back-section { padding: 30px 6% 45px; }
+
+    .footer { padding: 30px 6%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="site-navbar" data-page="bm-tatabahasa"></div>
+<script src="navbar.js"></script>
+
+<section class="page-hero">
+    <div class="hero-inner">
+
+        <div class="hero-copy">
+            <div class="eyebrow">BAHASA MELAYU · KATEGORI 02</div>
+
+            <h1>Pemahaman <span>& Tatabahasa</span></h1>
+
+            <p>
+                Kuasai aspek bahasa dan kemahiran memahami teks
+                melalui nota serta latihan yang disediakan
+                untuk persediaan SPM.
+            </p>
+
+            <span class="level-tag">NOTA & LATIHAN · SPM</span>
+        </div>
+
+        <div class="hero-visual">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+                <path d="M4 5.5v16"/>
+                <path d="M8 7h8M8 11h8M8 15h5"/>
+            </svg>
+        </div>
+
+    </div>
+</section>
+
+<div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="separator">/</span>
+    <a href="bahasa-melayu.html">Bahasa Melayu</a>
+    <span class="separator">/</span>
+    <span>Pemahaman & Tatabahasa</span>
+</div>
+
+<section class="section">
+    <div class="section-inner">
+
+        <div class="section-heading">
+            <div class="eyebrow">PILIH BAHAN PEMBELAJARAN</div>
+            <h2>Mula belajar di sini</h2>
+            <p>
+                Pilih jenis bahan yang awak nak gunakan
+                untuk ulang kaji dan latihan.
+            </p>
+        </div>
+
+        <div class="choice-grid">
+
+            <a href="bm-tatabahasa-nota.html" class="choice-card">
+                <div class="card-top">
+                    <span class="card-label">BAHAN RUJUKAN</span>
+
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+                            <path d="M4 5.5v16"/>
+                            <path d="M8 7h8M8 11h8M8 15h5"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3>Nota</h3>
+
+                <p>
+                    Rujuk nota pembelajaran berkaitan morfologi,
+                    sintaksis, peribahasa, penyuntingan dan
+                    Bahasa Melayu klasik.
+                </p>
+
+                <div class="card-bottom">
+                    <span>Lihat nota</span>
+                    <span class="card-arrow">→</span>
+                </div>
+            </a>
+
+            <a href="bm-tatabahasa-latihan.html" class="choice-card">
+                <div class="card-top">
+                    <span class="card-label">UJI KEFAHAMAN</span>
+
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8 5h12M8 12h12M8 19h12"/>
+                            <path d="m3 5 1.5 1.5L7 4"/>
+                            <path d="m3 12 1.5 1.5L7 11"/>
+                            <path d="m3 19 1.5 1.5L7 18"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3>Latihan</h3>
+
+                <p>
+                    Cuba pelbagai latihan untuk menguji
+                    penguasaan aspek bahasa dan meningkatkan
+                    kefahaman sebelum menghadapi SPM.
+                </p>
+
+                <div class="card-bottom">
+                    <span>Lihat latihan</span>
+                    <span class="card-arrow">→</span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<section class="back-section">
+    <a href="bahasa-melayu.html" class="back-button">
+        <span>←</span> Kembali ke Bahasa Melayu
+    </a>
+</section>
+
+<footer class="footer">
+    <a href="index.html" class="logo">LOCK<span>ed</span>InSPM27</a>
+    <p>Belajar sama-sama, berjaya bersama.</p>
+    <p>Dibina oleh Auni &amp; Rish.</p>
+    <p>
+        <a href="https://t.me/LOCKedSPM27" target="_blank" rel="noopener noreferrer">
+            Group LOCKed ↗
+        </a>
+    </p>
+    <p>© 2026 LOCKedInSPM27. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumusan | Bahasa Melayu | LOCKedInSPM27</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+    --night: #10251F;
+    --forest: #18382D;
+    --emerald: #285443;
+    --sage: #A9BDAE;
+    --ivory: #E8EEE8;
+    --muted: #B4C4B9;
+    --line: rgba(169,189,174,.16);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--night);
+    color: var(--ivory);
+    font-family: "DM Sans", "Inter", sans-serif;
+}
+
+/* NAVIGATION */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(16,37,31,.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+}
+
+.navbar nav a {
+    padding: 9px 13px;
+    border-radius: 30px;
+    transition: .25s ease;
+}
+
+.navbar nav a:hover {
+    background: rgba(169,189,174,.12);
+}
+
+/* HERO */
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 76px 8% 68px;
+    background:
+        radial-gradient(ellipse at 83% 30%, rgba(82,119,101,.23), transparent 40%),
+        linear-gradient(125deg, #10251F 0%, #18382D 65%, #204535 100%);
+    border-bottom: 1px solid var(--line);
+}
+
+.page-hero::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: 10%;
+    top: -190px;
+    border-radius: 50%;
+    border: 1px solid rgba(169,189,174,.09);
+    box-shadow:
+        0 0 0 35px rgba(169,189,174,.025),
+        0 0 0 75px rgba(169,189,174,.02);
+    pointer-events: none;
+}
+
+.hero-inner {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-copy { max-width: 650px; }
+
+.eyebrow {
+    color: var(--sage);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.page-hero h1 {
+    margin: 14px 0 12px;
+    color: var(--ivory);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(38px, 5vw, 56px);
+    line-height: 1.15;
+}
+
+.page-hero h1 span { color: var(--sage); }
+
+.page-hero p {
+    max-width: 570px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.level-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 9px 14px;
+    border: 1px solid rgba(169,189,174,.2);
+    border-radius: 30px;
+    background: rgba(169,189,174,.07);
+    color: var(--sage);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.level-tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+}
+
+/* HERO VISUAL */
+.hero-visual {
+    width: 135px;
+    height: 125px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(169,189,174,.17);
+    border-radius: 24px;
+    background: rgba(232,238,232,.055);
+    box-shadow: 0 15px 35px rgba(0,0,0,.09);
+}
+
+.hero-visual svg {
+    width: 72px;
+    height: 72px;
+    stroke: var(--sage);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* BREADCRUMB */
+.breadcrumb {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 23px 0;
+    color: #82998D;
+    font-size: 11px;
+}
+
+.breadcrumb a {
+    color: var(--sage);
+    text-decoration: none;
+    transition: .2s;
+}
+
+.breadcrumb a:hover { color: var(--ivory); }
+
+.breadcrumb .separator { color: #526C5E; }
+
+/* SECTION */
+.section { padding: 58px 8% 75px; }
+
+.section-inner {
+    max-width: 850px;
+    margin: auto;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.section-heading .eyebrow { margin: 0 0 12px; }
+
+.section-heading h2 {
+    margin: 0 0 11px;
+    color: var(--ivory);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(27px, 4vw, 36px);
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* RESOURCE CARDS */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.resource-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 245px;
+    padding: 25px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    background: linear-gradient(145deg, #204735 0%, #19392D 100%);
+    text-decoration: none;
+    transition:
+        transform .28s ease,
+        border-color .28s ease,
+        box-shadow .28s ease,
+        background .28s ease;
+}
+
+.resource-card::after {
+    content: "";
+    position: absolute;
+    width: 165px;
+    height: 165px;
+    right: -95px;
+    bottom: -110px;
+    border-radius: 50%;
+    background: rgba(169,189,174,.045);
+    transition: transform .35s ease;
+    pointer-events: none;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(169,189,174,.38);
+    background: linear-gradient(145deg, #285443 0%, #1D4032 100%);
+    box-shadow: 0 16px 32px rgba(0,0,0,.13);
+}
+
+.resource-card:hover::after { transform: scale(1.35); }
+
+.resource-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.resource-number {
+    color: var(--sage);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.resource-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(169,189,174,.12);
+    border-radius: 14px;
+    background: rgba(169,189,174,.1);
+    color: #C3D0C7;
+    transition: .25s ease;
+}
+
+.resource-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.resource-card:hover .resource-icon {
+    background: rgba(169,189,174,.17);
+    transform: translateY(-2px);
+}
+
+.resource-card h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 9px;
+    color: var(--ivory);
+    font-size: 17px;
+}
+
+.resource-card p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.resource-card-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 22px;
+}
+
+.resource-status {
+    color: #82998D;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.resource-arrow {
+    color: var(--sage);
+    font-size: 18px;
+    transition: transform .25s ease;
+}
+
+.resource-card:hover .resource-arrow {
+    transform: translateX(5px);
+}
+
+/* BACK BUTTON */
+.back-section {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 30px 8% 65px;
+    border-top: 1px solid rgba(169,189,174,.08);
+    background: #0F241D;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 19px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: rgba(169,189,174,.07);
+    color: var(--ivory);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.back-button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(169,189,174,.35);
+    background: var(--emerald);
+}
+
+/* FOOTER */
+.footer {
+    padding: 35px 8%;
+    text-align: center;
+    background: #0B1B16;
+    border-top: 1px solid var(--line);
+}
+
+.footer .logo {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    margin: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer a {
+    color: var(--sage);
+    text-decoration: none;
+}
+
+.footer a:hover { color: var(--ivory); }
+
+/* TABLET */
+@media (max-width: 850px) {
+    .breadcrumb {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .section {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .page-hero {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    .page-hero { padding: 53px 6% 48px; }
+
+    .hero-inner { gap: 15px; }
+
+    .page-hero h1 { font-size: 36px; }
+
+    .page-hero p { font-size: 12px; }
+
+    .hero-visual {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+    }
+
+    .hero-visual svg {
+        width: 42px;
+        height: 42px;
+    }
+
+    .breadcrumb {
+        padding: 19px 6%;
+        font-size: 10px;
+    }
+
+    .section { padding: 45px 6% 55px; }
+
+    .section-heading { margin-bottom: 27px; }
+
+    .section-heading h2 { font-size: 26px; }
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .resource-card {
+        min-height: 205px;
+        padding: 21px;
+    }
+
+    .back-section { padding: 30px 6% 45px; }
+
+    .footer { padding: 30px 6%; }
+}
+
+@media (max-width: 360px) {
+    .hero-visual {
+        width: 60px;
+        height: 60px;
+    }
+
+    .hero-visual svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .page-hero h1 { font-size: 31px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="site-navbar" data-page="bm-rumusan"></div>
+<script src="navbar.js"></script>
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="hero-inner">
+
+        <div class="hero-copy">
+            <div class="eyebrow">BAHASA MELAYU · KEMAHIRAN MERUMUS</div>
+
+            <h1><span>Rumusan</span></h1>
+
+            <p>
+                Kuasai kemahiran menghasilkan rumusan dengan memahami
+                teknik mengenal pasti isi, menyusun maklumat dan menulis
+                rumusan yang tepat berdasarkan petikan. Pilih bahan yang awak perlukan!
+            </p>
+
+            <span class="level-tag">PEMAHAMAN · SPM</span>
+        </div>
+
+        <div class="hero-visual">
+            <svg viewBox="0 0 24 24">
+                <path d="M5 3h10l4 4v14H5z"/>
+                <path d="M15 3v5h4"/>
+                <path d="M8 12h8M8 16h5"/>
+                <path d="m8 8 1 1 2-2"/>
+            </svg>
+        </div>
+
+    </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="separator">/</span>
+    <a href="bahasa-melayu.html">Bahasa Melayu</a>
+    <span class="separator">/</span>
+    <span>Rumusan</span>
+</div>
+
+<!-- SECTION -->
+<section class="section">
+    <div class="section-inner">
+
+        <div class="section-heading">
+            <div class="eyebrow">BAHAN PEMBELAJARAN</div>
+            <h2>Pilih Bahan</h2>
+            <p>
+                Pilih nota untuk memahami teknik menghasilkan rumusan
+                atau latihan untuk menguji penguasaan kemahiran awak.
+            </p>
+        </div>
+
+        <div class="resource-grid">
+
+            <!-- NOTA -->
+            <a href="bm-rumusan-nota.html" class="resource-card">
+                <div class="resource-card-top">
+                    <span class="resource-number">01</span>
+
+                    <div class="resource-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 3h10l4 4v14H5z"/>
+                            <path d="M15 3v5h4"/>
+                            <path d="M8 12h8M8 16h8"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3>Nota</h3>
+
+                <p>
+                    Rujuk nota, teknik dan panduan untuk membantu
+                    awak memahami format serta cara menjawab soalan rumusan.
+                </p>
+
+                <div class="resource-card-bottom">
+                    <span class="resource-status">Nota pembelajaran</span>
+                    <span class="resource-arrow">→</span>
+                </div>
+            </a>
+
+            <!-- LATIHAN -->
+            <a href="bm-rumusan-latihan.html" class="resource-card">
+                <div class="resource-card-top">
+                    <span class="resource-number">02</span>
+
+                    <div class="resource-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8 5h12M8 12h12M8 19h12"/>
+                            <path d="m3 5 1.5 1.5L7 4"/>
+                            <path d="m3 12 1.5 1.5L7 11"/>
+                            <path d="m3 19 1.5 1.5L7 18"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3>Latihan</h3>
+
+                <p>
+                    Asah kemahiran merumus melalui latihan dan
+                    soalan berbentuk SPM untuk menguji pemahaman awak.
+                </p>
+
+                <div class="resource-card-bottom">
+                    <span class="resource-status">Uji penguasaan</span>
+                    <span class="resource-arrow">→</span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- BACK BUTTON -->
+<section class="back-section">
+    <a href="bahasa-melayu.html" class="back-button">
+        <span>←</span> Kembali ke Bahasa Melayu
+    </a>
+
+    <a href="index.html" class="back-button">
+        Kembali ke Home
+    </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <a href="index.html" class="logo">LOCK<span>ed</span>InSPM27</a>
+    <p>Belajar sama-sama, berjaya bersama.</p>
+    <p>Dibina oleh Auni &amp; Rish.</p>
+
+    <p>
+        <a href="https://t.me/LOCKedSPM27" target="_blank" rel="noopener noreferrer">
+            Group LOCKed ↗
+        </a>
+    </p>
+
+    <p>© 2026 LOCKedInSPM27. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

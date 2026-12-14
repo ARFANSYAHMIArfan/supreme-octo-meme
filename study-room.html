@@ -1,0 +1,1700 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251F">
+<title>Study Room | LOCKedInSPM27</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+    --night: #10251F;
+    --forest: #18382D;
+    --emerald: #285443;
+    --moss: #527765;
+    --sage: #A9BDAE;
+    --ivory: #E8EEE8;
+    --muted: #AABBB0;
+    --line: rgba(169,189,174,.17);
+    --panel: #19382D;
+    --panel-light: #204735;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--night);
+    color: var(--ivory);
+    font-family: "DM Sans", "Inter", sans-serif;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 7%;
+    background: rgba(16,37,31,.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.navbar nav a {
+    padding: 9px 13px;
+    border-radius: 30px;
+    color: var(--muted);
+    font-size: 12px;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    background: rgba(169,189,174,.12);
+    color: var(--ivory);
+}
+
+.logo {
+    color: var(--ivory);
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--sage);
+}
+
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 7% 35px;
+    background:
+        radial-gradient(ellipse at 80% 20%, rgba(82,119,101,.25), transparent 45%),
+        linear-gradient(130deg, #10251F, #18382D);
+}
+
+.eyebrow {
+    color: var(--sage);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.page-hero h1 {
+    margin: 14px 0 10px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 600;
+}
+
+.page-hero p {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.room-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    color: var(--sage);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.room-tag::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8FB89A;
+    box-shadow: 0 0 10px rgba(143,184,154,.5);
+}
+
+.main-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 6% 80px;
+}
+
+.section-label {
+    margin-bottom: 18px;
+    color: var(--sage);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.room-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.panel {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #1B3B2F, #152F26);
+    box-shadow: 0 15px 35px rgba(0,0,0,.12);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.panel-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.small-tag {
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    color: var(--sage);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* POMODORO */
+
+.mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(0,0,0,.12);
+}
+
+.mode-btn {
+    padding: 10px 5px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.mode-btn.active {
+    background: var(--emerald);
+    color: var(--ivory);
+}
+
+.timer-display {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 10px 25px;
+}
+
+.timer-ring {
+    position: relative;
+    display: grid;
+    width: 235px;
+    height: 235px;
+    place-items: center;
+}
+
+.timer-ring svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-ring circle {
+    fill: none;
+    stroke-width: 5;
+}
+
+.ring-bg {
+    stroke: rgba(169,189,174,.12);
+}
+
+.ring-progress {
+    stroke: var(--sage);
+    stroke-linecap: round;
+    stroke-dasharray: 565.49;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset .5s linear;
+}
+
+.timer-content {
+    text-align: center;
+}
+
+.timer-time {
+    font-size: 49px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-status {
+    margin-top: 4px;
+    color: var(--sage);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.session-info {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.primary-btn {
+    min-width: 125px;
+    padding: 13px 23px;
+    border: 1px solid var(--sage);
+    border-radius: 30px;
+    background: var(--sage);
+    color: var(--night);
+    font-size: 12px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.primary-btn:hover {
+    background: var(--ivory);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: rgba(169,189,174,.07);
+    color: var(--ivory);
+    font-size: 11px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.secondary-btn:hover {
+    background: rgba(169,189,174,.15);
+}
+
+.rounds {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin: 23px 0 5px;
+}
+
+.round-dot {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--sage);
+    border-radius: 50%;
+    background: transparent;
+}
+
+.round-dot.done {
+    background: var(--sage);
+}
+
+.timer-settings {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.settings-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.setting-item label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.setting-item input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(0,0,0,.15);
+    color: var(--ivory);
+    font-size: 12px;
+}
+
+.setting-item input:focus {
+    border-color: var(--sage);
+}
+
+.toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.toggle-row span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 39px;
+    height: 22px;
+}
+
+.switch input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #385347;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.switch-slider::before {
+    position: absolute;
+    bottom: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--ivory);
+    content: "";
+    transition: .2s;
+}
+
+.switch input:checked + .switch-slider {
+    background: var(--moss);
+}
+
+.switch input:checked + .switch-slider::before {
+    transform: translateX(17px);
+}
+
+/* MUSIC */
+
+.music-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.music-player {
+    display: flex;
+    flex-direction: column;
+    min-height: 235px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(0,0,0,.15);
+}
+
+.music-placeholder {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 235px;
+    padding: 25px;
+    text-align: center;
+}
+
+.music-placeholder-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 15px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(169,189,174,.08);
+    color: var(--sage);
+    font-size: 24px;
+}
+
+.music-placeholder h3 {
+    margin: 0 0 7px;
+    font-size: 13px;
+}
+
+.music-placeholder p {
+    max-width: 240px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.music-embed {
+    display: none;
+    width: 100%;
+    min-height: 235px;
+    border: 0;
+    background: #101D18;
+}
+
+.music-embed.visible {
+    display: block;
+}
+
+.music-add {
+    margin-top: 20px;
+}
+
+.music-add label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.music-form {
+    display: flex;
+    gap: 8px;
+}
+
+.music-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(0,0,0,.15);
+    color: var(--ivory);
+    font-size: 11px;
+}
+
+.music-form input:focus {
+    border-color: var(--sage);
+}
+
+.add-btn {
+    flex-shrink: 0;
+    padding: 0 17px;
+    border: none;
+    border-radius: 10px;
+    background: var(--sage);
+    color: var(--night);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.add-btn:hover {
+    background: var(--ivory);
+}
+
+.music-hint {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+.music-list-section {
+    margin-top: 24px;
+}
+
+.music-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.music-list-heading h3 {
+    margin: 0;
+    font-size: 12px;
+}
+
+.music-count {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.music-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.music-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: rgba(169,189,174,.04);
+}
+
+.music-item.active {
+    border-color: rgba(169,189,174,.5);
+    background: rgba(169,189,174,.09);
+}
+
+.music-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-item-info strong {
+    display: block;
+    overflow: hidden;
+    color: var(--ivory);
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.music-item-info span {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.music-select-btn,
+.music-delete-btn {
+    flex-shrink: 0;
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sage);
+    font-size: 10px;
+}
+
+.music-delete-btn {
+    color: #D49A9A;
+}
+
+.music-empty {
+    padding: 18px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* EXTRA */
+
+.bottom-note {
+    margin-top: 25px;
+    padding: 17px 20px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: rgba(169,189,174,.045);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.bottom-note strong {
+    color: var(--sage);
+}
+
+.footer {
+    padding: 30px 7%;
+    border-top: 1px solid var(--line);
+    background: #0B1B16;
+    text-align: center;
+}
+
+.footer .logo {
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    margin: 6px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.footer a:not(.logo) {
+    color: var(--sage);
+}
+
+@media(max-width:850px) {
+    .room-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:550px) {
+    .navbar {
+        position: relative;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 5%;
+    }
+
+    .navbar nav {
+        justify-content: center;
+        gap: 2px;
+    }
+
+    .navbar nav a {
+        padding: 8px 9px;
+        font-size: 10px;
+    }
+
+    .page-hero {
+        padding: 50px 7% 30px;
+    }
+
+    .main-container {
+        padding: 25px 5% 60px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .timer-ring {
+        width: 210px;
+        height: 210px;
+    }
+
+    .timer-time {
+        font-size: 43px;
+    }
+
+    .settings-grid {
+        gap: 7px;
+    }
+
+    .setting-item input {
+        padding: 9px 6px;
+    }
+
+    .music-form {
+        flex-wrap: wrap;
+    }
+
+    .add-btn {
+        min-height: 40px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">LOCK<span>ed</span>InSPM27</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="pendidikan-islam.html">Subjek</a>
+        <a href="tingkatan-4.html">Tingkatan 4</a>
+        <a href="tingkatan-5.html">Tingkatan 5</a>
+        <a href="study-room.html" class="active">Study Room</a>
+    </nav>
+</header>
+
+<section class="page-hero">
+    <div class="eyebrow">YOUR PERSONAL STUDY SPACE</div>
+    <h1>Study Room.</h1>
+    <p>
+        Sediakan ruang yang tenang untuk fokus, belajar dan berehat.
+        Urus masa belajar dengan Pomodoro dan dengar muzik pilihan sendiri.
+    </p>
+    <span class="room-tag">YOUR SPACE · YOUR PACE</span>
+</section>
+
+<main class="main-container">
+
+    <div class="section-label">01 — STUDY TIMER & MUSIC</div>
+
+    <div class="room-grid">
+
+        <!-- POMODORO TIMER -->
+        <section class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Pomodoro Timer</h2>
+                    <p>One session at a time. Stay focused.</p>
+                </div>
+                <span class="small-tag">FOCUS MODE</span>
+            </div>
+
+            <div class="mode-tabs">
+                <button class="mode-btn active" data-mode="focus">Focus</button>
+                <button class="mode-btn" data-mode="short">Short Break</button>
+                <button class="mode-btn" data-mode="long">Long Break</button>
+            </div>
+
+            <div class="timer-display">
+
+                <div class="timer-ring">
+                    <svg viewBox="0 0 200 200">
+                        <circle class="ring-bg" cx="100" cy="100" r="90"/>
+                        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="90"/>
+                    </svg>
+
+                    <div class="timer-content">
+                        <div class="timer-time" id="timerDisplay">25:00</div>
+                        <div class="timer-status" id="timerStatus">FOCUS TIME</div>
+                        <div class="session-info" id="sessionInfo">Session 1 of 4</div>
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="primary-btn" id="startBtn">Start Focus</button>
+                    <button class="secondary-btn" id="resetBtn">Reset</button>
+                </div>
+
+                <div class="rounds" id="roundDots">
+                    <span class="round-dot"></span>
+                    <span class="round-dot"></span>
+                    <span class="round-dot"></span>
+                    <span class="round-dot"></span>
+                </div>
+
+            </div>
+
+            <div class="timer-settings">
+
+                <div class="settings-title">
+                    <span>Timer Settings</span>
+                    <span class="small-tag">CUSTOM</span>
+                </div>
+
+                <div class="settings-grid">
+
+                    <div class="setting-item">
+                        <label for="focusMinutes">Focus (min)</label>
+                        <input type="number" id="focusMinutes" min="1" max="180" value="25">
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="shortMinutes">Short Break</label>
+                        <input type="number" id="shortMinutes" min="1" max="60" value="5">
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="longMinutes">Long Break</label>
+                        <input type="number" id="longMinutes" min="1" max="120" value="15">
+                    </div>
+
+                </div>
+
+                <div class="toggle-row">
+                    <span>Auto-start next session</span>
+                    <label class="switch">
+                        <input type="checkbox" id="autoMode" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <span>Browser notifications</span>
+                    <button class="secondary-btn" id="notificationBtn">Enable</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MY MUSIC -->
+        <section class="panel music-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>My Music</h2>
+                    <p>Your playlist, your study atmosphere.</p>
+                </div>
+                <span class="small-tag">PERSONAL</span>
+            </div>
+
+            <div class="music-player" id="musicPlayer">
+
+                <div class="music-placeholder" id="musicPlaceholder">
+                    <div class="music-placeholder-icon">♫</div>
+                    <h3>Your music space</h3>
+                    <p>
+                        Add a Spotify or YouTube link below.
+                        Your selected player will appear here.
+                    </p>
+                </div>
+
+                <iframe
+                    class="music-embed"
+                    id="musicEmbed"
+                    title="My Music Player"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+            <div class="music-add">
+
+                <label for="musicName">Playlist / Song Name</label>
+                <div class="music-form">
+                    <input
+                        type="text"
+                        id="musicName"
+                        placeholder="e.g. Study Playlist"
+                        maxlength="60">
+                </div>
+
+                <label for="musicUrl" style="margin-top:13px;">Spotify / YouTube Link</label>
+                <div class="music-form">
+                    <input
+                        type="url"
+                        id="musicUrl"
+                        placeholder="Paste your music link here">
+                    <button class="add-btn" id="addMusicBtn">+ Add</button>
+                </div>
+
+                <p class="music-hint">
+                    Supported: Spotify, YouTube and YouTube Music.
+                    Only official embedded players are used.
+                </p>
+
+            </div>
+
+            <div class="music-list-section">
+
+                <div class="music-list-heading">
+                    <h3>My Playlist</h3>
+                    <span class="music-count" id="musicCount">0 items</span>
+                </div>
+
+                <div class="music-list" id="musicList">
+                    <div class="music-empty">
+                        Belum ada muzik disimpan. Tambah pautan pertama awak di atas.
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="bottom-note">
+        <strong>Little reminder:</strong>
+        Take your time, stay consistent and remember to rest.
+        Progress is built one session at a time.
+    </div>
+
+</main>
+
+<footer class="footer">
+    <a href="index.html" class="logo">LOCK<span>ed</span>InSPM27</a>
+    <p>Belajar sama-sama, berjaya bersama.</p>
+    <p>Dibina oleh Auni & Rish.</p>
+    <p>
+        <a href="https://t.me/LOCKedSPM27" target="_blank" rel="noopener noreferrer">
+            Group LOCKed ↗
+        </a>
+    </p>
+    <p>© 2026 LOCKedInSPM27. All rights reserved.</p>
+</footer>
+
+<script>
+/* =========================================
+   POMODORO TIMER
+========================================= */
+
+const TIMER_STORAGE = "lockedin_study_timer_v1";
+const MUSIC_STORAGE = "lockedin_my_music_v1";
+
+const durations = {
+    focus: 25,
+    short: 5,
+    long: 15
+};
+
+const modeLabels = {
+    focus: "FOCUS TIME",
+    short: "SHORT BREAK",
+    long: "LONG BREAK"
+};
+
+let timer = {
+    mode: "focus",
+    remaining: 25 * 60,
+    running: false,
+    endAt: null,
+    completed: 0
+};
+
+let tickInterval = null;
+
+const timerDisplay = document.getElementById("timerDisplay");
+const timerStatus = document.getElementById("timerStatus");
+const sessionInfo = document.getElementById("sessionInfo");
+const ringProgress = document.getElementById("ringProgress");
+const startBtn = document.getElementById("startBtn");
+const resetBtn = document.getElementById("resetBtn");
+const modeButtons = document.querySelectorAll(".mode-btn");
+const autoMode = document.getElementById("autoMode");
+
+const CIRCUMFERENCE = 2 * Math.PI * 90;
+
+ringProgress.style.strokeDasharray = CIRCUMFERENCE;
+
+function getDuration(mode) {
+    return durations[mode] * 60;
+}
+
+function readSettings() {
+    const focus = Number(document.getElementById("focusMinutes").value);
+    const short = Number(document.getElementById("shortMinutes").value);
+    const long = Number(document.getElementById("longMinutes").value);
+
+    if (
+        !Number.isInteger(focus) || focus < 1 || focus > 180 ||
+        !Number.isInteger(short) || short < 1 || short > 60 ||
+        !Number.isInteger(long) || long < 1 || long > 120
+    ) {
+        alert("Sila masukkan tempoh yang sah.");
+        return false;
+    }
+
+    durations.focus = focus;
+    durations.short = short;
+    durations.long = long;
+
+    return true;
+}
+
+function saveTimer() {
+    try {
+        localStorage.setItem(TIMER_STORAGE, JSON.stringify({
+            ...timer,
+            durations,
+            auto: autoMode.checked
+        }));
+    } catch (error) {
+        console.warn("Timer state could not be saved.", error);
+    }
+}
+
+function restoreTimer() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(TIMER_STORAGE));
+
+        if (!saved) return;
+
+        if (
+            saved.durations &&
+            Number.isInteger(saved.durations.focus) &&
+            Number.isInteger(saved.durations.short) &&
+            Number.isInteger(saved.durations.long)
+        ) {
+            durations.focus = saved.durations.focus;
+            durations.short = saved.durations.short;
+            durations.long = saved.durations.long;
+        }
+
+        if (["focus", "short", "long"].includes(saved.mode)) {
+            timer.mode = saved.mode;
+        }
+
+        if (
+            Number.isFinite(saved.remaining) &&
+            saved.remaining >= 0
+        ) {
+            timer.remaining = saved.remaining;
+        }
+
+        timer.completed = Math.max(
+            0,
+            Math.floor(Number(saved.completed) || 0)
+        );
+
+        if (typeof saved.auto === "boolean") {
+            autoMode.checked = saved.auto;
+        }
+
+        if (saved.running && Number.isFinite(saved.endAt)) {
+            timer.running = true;
+            timer.endAt = saved.endAt;
+
+            if (timer.endAt <= Date.now()) {
+                timer.remaining = 0;
+                timer.running = false;
+                timer.endAt = null;
+                handleTimerComplete();
+            } else {
+                updateTimerFromClock();
+                startTicking();
+            }
+        } else {
+            timer.running = false;
+            timer.endAt = null;
+        }
+
+        document.getElementById("focusMinutes").value = durations.focus;
+        document.getElementById("shortMinutes").value = durations.short;
+        document.getElementById("longMinutes").value = durations.long;
+
+    } catch (error) {
+        console.warn("Could not restore timer.", error);
+    }
+}
+
+function formatTime(seconds) {
+    const safeSeconds = Math.max(0, Math.ceil(seconds));
+    const minutes = Math.floor(safeSeconds / 60);
+    const remainingSeconds = safeSeconds % 60;
+
+    return (
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainingSeconds).padStart(2, "0")
+    );
+}
+
+function updateDisplay() {
+    timerDisplay.textContent = formatTime(timer.remaining);
+    timerStatus.textContent = modeLabels[timer.mode];
+
+    const round = (timer.completed % 4) + 1;
+    sessionInfo.textContent = `Session ${round} of 4`;
+
+    const total = getDuration(timer.mode);
+    const progress = total > 0 ? timer.remaining / total : 0;
+
+    ringProgress.style.strokeDashoffset =
+        CIRCUMFERENCE * (1 - Math.max(0, Math.min(1, progress)));
+
+    modeButtons.forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.mode === timer.mode
+        );
+    });
+
+    const dots = document.querySelectorAll(".round-dot");
+
+    dots.forEach((dot, index) => {
+        dot.classList.toggle(
+            "done",
+            index < (timer.completed % 4)
+        );
+    });
+
+    if (timer.running) {
+        startBtn.textContent = "Pause";
+    } else if (timer.remaining < getDuration(timer.mode)) {
+        startBtn.textContent = "Resume";
+    } else {
+        startBtn.textContent =
+            timer.mode === "focus" ? "Start Focus" : "Start Break";
+    }
+}
+
+function updateTimerFromClock() {
+    if (!timer.running || !timer.endAt) return;
+
+    timer.remaining = Math.max(
+        0,
+        Math.ceil((timer.endAt - Date.now()) / 1000)
+    );
+
+    if (timer.remaining <= 0) {
+        timer.remaining = 0;
+        timer.running = false;
+        timer.endAt = null;
+        stopTicking();
+        handleTimerComplete();
+        return;
+    }
+
+    updateDisplay();
+    saveTimer();
+}
+
+function startTicking() {
+    stopTicking();
+
+    tickInterval = setInterval(() => {
+        updateTimerFromClock();
+    }, 250);
+}
+
+function stopTicking() {
+    if (tickInterval) {
+        clearInterval(tickInterval);
+        tickInterval = null;
+    }
+}
+
+function startTimer() {
+    if (timer.running) {
+        timer.remaining = Math.max(
+            0,
+            Math.ceil((timer.endAt - Date.now()) / 1000)
+        );
+
+        timer.running = false;
+        timer.endAt = null;
+        stopTicking();
+    } else {
+        if (timer.remaining <= 0) {
+            timer.remaining = getDuration(timer.mode);
+        }
+
+        timer.running = true;
+        timer.endAt = Date.now() + timer.remaining * 1000;
+        startTicking();
+    }
+
+    updateDisplay();
+    saveTimer();
+}
+
+function resetTimer() {
+    timer.running = false;
+    timer.endAt = null;
+    timer.remaining = getDuration(timer.mode);
+
+    stopTicking();
+    updateDisplay();
+    saveTimer();
+}
+
+function selectMode(mode) {
+    if (!["focus", "short", "long"].includes(mode)) return;
+
+    timer.running = false;
+    timer.endAt = null;
+    timer.mode = mode;
+    timer.remaining = getDuration(mode);
+
+    stopTicking();
+    updateDisplay();
+    saveTimer();
+}
+
+function handleTimerComplete() {
+    playNotificationSound();
+
+    if ("Notification" in window && Notification.permission === "granted") {
+        try {
+            new Notification("LOCKedInSPM27 Study Room", {
+                body: `${modeLabels[timer.mode]} selesai!`,
+                tag: "lockedin-pomodoro"
+            });
+        } catch (error) {
+            console.warn("Notification unavailable.", error);
+        }
+    }
+
+    if (timer.mode === "focus") {
+        timer.completed++;
+
+        if (autoMode.checked) {
+            timer.mode = timer.completed % 4 === 0 ? "long" : "short";
+        }
+    } else if (autoMode.checked) {
+        timer.mode = "focus";
+    }
+
+    if (autoMode.checked) {
+        timer.remaining = getDuration(timer.mode);
+        timer.running = true;
+        timer.endAt = Date.now() + timer.remaining * 1000;
+        startTicking();
+    } else {
+        timer.remaining = getDuration(timer.mode);
+        timer.running = false;
+        timer.endAt = null;
+    }
+
+    updateDisplay();
+    saveTimer();
+}
+
+function playNotificationSound() {
+    try {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        const context = new AudioContextClass();
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+
+        oscillator.frequency.value = 660;
+        oscillator.type = "sine";
+
+        gain.gain.setValueAtTime(0.001, context.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.12,
+            context.currentTime + 0.04
+        );
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            context.currentTime + 0.5
+        );
+
+        oscillator.start();
+        oscillator.stop(context.currentTime + 0.5);
+
+        oscillator.onended = () => context.close();
+
+    } catch (error) {
+        console.warn("Notification sound unavailable.", error);
+    }
+}
+
+startBtn.addEventListener("click", startTimer);
+resetBtn.addEventListener("click", resetTimer);
+
+modeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        selectMode(button.dataset.mode);
+    });
+});
+
+["focusMinutes", "shortMinutes", "longMinutes"].forEach(id => {
+    document.getElementById(id).addEventListener("change", () => {
+        if (!readSettings()) {
+            document.getElementById(id).value = durations[
+                id === "focusMinutes" ? "focus" :
+                id === "shortMinutes" ? "short" : "long"
+            ];
+            return;
+        }
+
+        if (!timer.running && timer.remaining === getDuration(timer.mode)) {
+            timer.remaining = getDuration(timer.mode);
+        }
+
+        updateDisplay();
+        saveTimer();
+    });
+});
+
+autoMode.addEventListener("change", saveTimer);
+
+document.getElementById("notificationBtn").addEventListener("click", async () => {
+    if (!("Notification" in window)) {
+        alert("Browser ini tidak menyokong notifications.");
+        return;
+    }
+
+    try {
+        const permission = await Notification.requestPermission();
+
+        if (permission === "granted") {
+            document.getElementById("notificationBtn").textContent = "Enabled";
+            alert("Notifications berjaya diaktifkan!");
+        } else {
+            alert("Notifications tidak diaktifkan. Awak boleh ubah kebenaran melalui tetapan browser.");
+        }
+    } catch (error) {
+        alert("Notifications tidak dapat diaktifkan pada browser ini.");
+    }
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && timer.running) {
+        updateTimerFromClock();
+    }
+});
+
+window.addEventListener("beforeunload", saveTimer);
+
+
+/* =========================================
+   MY MUSIC
+========================================= */
+
+const musicName = document.getElementById("musicName");
+const musicUrl = document.getElementById("musicUrl");
+const addMusicBtn = document.getElementById("addMusicBtn");
+const musicList = document.getElementById("musicList");
+const musicCount = document.getElementById("musicCount");
+const musicEmbed = document.getElementById("musicEmbed");
+const musicPlaceholder = document.getElementById("musicPlaceholder");
+
+let musicItems = [];
+let selectedMusicId = null;
+
+function loadMusic() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(MUSIC_STORAGE));
+
+        if (Array.isArray(saved)) {
+            musicItems = saved.filter(item =>
+                item &&
+                typeof item.id === "string" &&
+                typeof item.name === "string" &&
+                typeof item.url === "string" &&
+                getEmbedUrl(item.url)
+            );
+        }
+    } catch (error) {
+        musicItems = [];
+    }
+
+    renderMusicList();
+}
+
+function saveMusic() {
+    try {
+        localStorage.setItem(MUSIC_STORAGE, JSON.stringify(musicItems));
+    } catch (error) {
+        alert("Playlist tidak dapat disimpan. Semak ruang storan browser awak.");
+    }
+}
+
+function getEmbedUrl(rawUrl) {
+    try {
+        const url = new URL(rawUrl.trim());
+
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+            return null;
+        }
+
+        const host = url.hostname.toLowerCase();
+
+        // YOUTUBE VIDEO / PLAYLIST
+        if (
+            host === "youtube.com" ||
+            host === "www.youtube.com" ||
+            host === "m.youtube.com" ||
+            host === "music.youtube.com"
+        ) {
+            const videoId = url.searchParams.get("v");
+            const playlistId = url.searchParams.get("list");
+
+            if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+                return `https://www.youtube-nocookie.com/embed/${videoId}`;
+            }
+
+            if (playlistId && /^[a-zA-Z0-9_-]+$/.test(playlistId)) {
+                return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistId)}`;
+            }
+
+            return null;
+        }
+
+        if (host === "youtu.be") {
+            const videoId = url.pathname.split("/").filter(Boolean)[0];
+
+            if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+                return `https://www.youtube-nocookie.com/embed/${videoId}`;
+            }
+
+            return null;
+        }
+
+        // SPOTIFY
+        if (
+            host === "open.spotify.com" ||
+            host === "www.open.spotify.com"
+        ) {
+            const parts = url.pathname.split("/").filter(Boolean);
+
+            const allowedTypes = [
+                "track",
+                "album",
+                "playlist",
+                "episode",
+                "show"
+            ];
+
+            if (
+                parts.length >= 2 &&
+                allowedTypes.includes(parts[0]) &&
+                /^[a-zA-Z0-9]+$/.test(parts[1])
+            ) {
+                return `https://open.spotify.com/embed/${parts[0]}/${parts[1]}`;
+            }
+
+            return null;
+        }
+
+        return null;
+
+    } catch (error) {
+        return null;
+    }
+}
+
+function getMusicProvider(url) {
+    const host = new URL(url).hostname.toLowerCase();
+
+    if (host.includes("spotify")) return "Spotify";
+    if (host.includes("youtube") || host === "youtu.be") return "YouTube";
+
+    return "Music";
+}
+
+function addMusic() {
+    const name = musicName.value.trim();
+    const url = musicUrl.value.trim();
+
+    if (!name || !url) {
+        alert("Sila isi nama muzik dan pautan terlebih dahulu.");
+        return;
+    }
+
+    const embed = getEmbedUrl(url);
+
+    if (!embed) {
+        alert("Pautan tidak sah atau tidak disokong. Gunakan pautan Spotify atau YouTube yang betul.");
+        return;
+    }
+
+    if (musicItems.length >= 50) {
+        alert("Playlist dihadkan kepada 50 item.");
+        return;
+    }
+
+    const item = {
+        id: crypto.randomUUID
+            ? crypto.randomUUID()
+            : String(Date.now()) + Math.random().toString(36).slice(2),
+        name: name,
+        url: url,
+        provider: getMusicProvider(url)
+    };
+
+    musicItems.push(item);
+    saveMusic();
+
+    musicName.value = "";
+    musicUrl.value = "";
+
+    renderMusicList();
+    selectMusic(item.id);
+}
+
+function selectMusic(id) {
+    const item = musicItems.find(music => music.id === id);
+
+    if (!item) return;
+
+    const embedUrl = getEmbedUrl(item.url);
+
+    if (!embedUrl) return;
+
+    selectedMusicId = id;
+
+    musicPlaceholder.style.display = "none";
+    musicEmbed.classList.add("visible");
+
+    musicEmbed.src = embedUrl;
+
+    renderMusicList();
+}
+
+function deleteMusic(id) {
+    const item = musicItems.find(music => music.id === id);
+
+    if (!item) return;
+
+    const confirmed = confirm(`Padam "${item.name}" daripada playlist?`);
+
+    if (!confirmed) return;
+
+    musicItems = musicItems.filter(music => music.id !== id);
+
+    if (selectedMusicId === id) {
+        selectedMusicId = null;
+        musicEmbed.src = "";
+        musicEmbed.classList.remove("visible");
+        musicPlaceholder.style.display = "flex";
+    }
+
+    saveMusic();
+    renderMusicList();
+}
+
+function renderMusicList() {
+    musicCount.textContent = `${musicItems.length} items`;
+
+    if (!musicItems.length) {
+        musicList.innerHTML = `
+            <div class="music-empty">
+                Belum ada muzik disimpan. Tambah pautan pertama awak di atas.
+            </div>
+        `;
+        return;
+    }
+
+    musicList.innerHTML = "";
+
+    musicItems.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "music-item";
+
+        if (item.id === selectedMusicId) {
+            row.classList.add("active");
+        }
+
+        const info = document.createElement("div");
+        info.className = "music-item-info";
+
+        const title = document.createElement("strong");
+        title.textContent = item.name;
+
+        const provider = document.createElement("span");
+        provider.textContent = item.provider || "Music";
+
+        info.appendChild(title);
+        info.appendChild(provider);
+
+        const selectButton = document.createElement("button");
+        selectButton.className = "music-select-btn";
+        selectButton.textContent =
+            item.id === selectedMusicId ? "Selected" : "Play";
+
+        selectButton.addEventListener("click", () => {
+            selectMusic(item.id);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "music-delete-btn";
+        deleteButton.textContent = "✕";
+        deleteButton.setAttribute("aria-label", `Padam ${item.name}`);
+
+        deleteButton.addEventListener("click", () => {
+            deleteMusic(item.id);
+        });
+
+        row.appendChild(info);
+        row.appendChild(selectButton);
+        row.appendChild(deleteButton);
+
+        musicList.appendChild(row);
+    });
+}
+
+addMusicBtn.addEventListener("click", addMusic);
+
+musicUrl.addEventListener("keydown", event => {
+    if (event.key === "Enter") addMusic();
+});
+
+musicName.addEventListener("keydown", event => {
+    if (event.key === "Enter") addMusic();
+});
+
+
+/* =========================================
+   INITIALISE
+========================================= */
+
+restoreTimer();
+updateDisplay();
+loadMusic();
+
+</script>
+
+</body>
+</html>

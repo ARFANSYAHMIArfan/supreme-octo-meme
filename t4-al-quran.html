@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bidang Al-Quran | LOCKedInSPM27</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* AL-QURAN PAGE - ISOLATED DESIGN */
+.quran-page {
+    --q-bg: #10251F;
+    --q-card: #1B3B30;
+    --q-card-hover: #244A39;
+    --q-sage: #A9BDAE;
+    --q-white: #E8EEE8;
+    --q-muted: #B4C4B9;
+    --q-border: rgba(169,189,174,.17);
+
+    background: var(--q-bg);
+    color: var(--q-white);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.quran-page *,
+.quran-page *::before,
+.quran-page *::after {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+.quran-page .q-header {
+    position: relative;
+    overflow: hidden;
+    padding: 64px 8% 58px;
+    background:
+        radial-gradient(ellipse at 85% 35%, rgba(82,119,101,.25), transparent 38%),
+        linear-gradient(120deg, #10251F, #18382D 65%, #204535);
+    border-bottom: 1px solid var(--q-border);
+}
+
+.quran-page .q-header::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: 8%;
+    top: -215px;
+    border: 1px solid rgba(169,189,174,.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(169,189,174,.025),
+        0 0 0 75px rgba(169,189,174,.02);
+    pointer-events: none;
+}
+
+.quran-page .q-header-inner {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    position: relative;
+    z-index: 1;
+}
+
+.quran-page .q-header-text {
+    max-width: 650px;
+}
+
+.quran-page .q-eyebrow {
+    margin: 0 0 15px;
+    color: var(--q-sage);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.quran-page .q-title {
+    margin: 0 0 14px;
+    color: var(--q-white);
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 54px);
+    line-height: 1.15;
+}
+
+.quran-page .q-title span {
+    color: var(--q-sage);
+}
+
+.quran-page .q-description {
+    max-width: 550px;
+    margin: 0;
+    color: var(--q-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.quran-page .q-level {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 9px 14px;
+    border: 1px solid var(--q-border);
+    border-radius: 30px;
+    background: rgba(169,189,174,.07);
+    color: var(--q-sage);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.quran-page .q-level::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--q-sage);
+}
+
+/* BOOK ILLUSTRATION */
+.quran-page .q-book-art {
+    width: 125px;
+    height: 115px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(169,189,174,.18);
+    border-radius: 23px;
+    background: rgba(232,238,232,.055);
+    box-shadow: 0 15px 35px rgba(0,0,0,.10);
+}
+
+.quran-page .q-book-art svg {
+    width: 61px;
+    height: 61px;
+    fill: none;
+    stroke: var(--q-sage);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* BREADCRUMB */
+.quran-page .q-breadcrumb {
+    max-width: 1050px;
+    margin: auto;
+    padding: 23px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    color: #82998D;
+    font-size: 11px;
+}
+
+.quran-page .q-breadcrumb a {
+    color: var(--q-sage);
+    text-decoration: none;
+}
+
+.quran-page .q-breadcrumb a:hover {
+    color: var(--q-white);
+}
+
+.quran-page .q-slash {
+    color: #526C5E;
+}
+
+/* CONTENT */
+.quran-page .q-content {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 30px 0 65px;
+}
+
+.quran-page .q-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.quran-page .q-heading-label {
+    margin: 0 0 12px;
+    color: var(--q-sage);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.quran-page .q-heading h2 {
+    margin: 0 0 11px;
+    color: var(--q-white);
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 4vw, 34px);
+}
+
+.quran-page .q-heading > p:last-child {
+    margin: 0;
+    color: var(--q-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* TWO CATEGORY CARDS */
+.quran-page .q-category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.quran-page .q-category {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 245px;
+    padding: 27px;
+    overflow: hidden;
+    border: 1px solid var(--q-border);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #204735, #19392D);
+    text-decoration: none;
+    transition: .28s ease;
+}
+
+.quran-page .q-category::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -110px;
+    bottom: -115px;
+    border: 1px solid rgba(169,189,174,.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 22px rgba(169,189,174,.025);
+    transition: .35s ease;
+}
+
+.quran-page .q-category:hover {
+    transform: translateY(-5px);
+    border-color: rgba(169,189,174,.4);
+    background: linear-gradient(145deg, #285443, #1D4032);
+    box-shadow: 0 18px 35px rgba(0,0,0,.13);
+}
+
+.quran-page .q-category:hover::before {
+    transform: scale(1.2);
+}
+
+.quran-page .q-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+    position: relative;
+    z-index: 1;
+}
+
+.quran-page .q-card-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(169,189,174,.13);
+    border-radius: 14px;
+    background: rgba(169,189,174,.10);
+    transition: .25s ease;
+}
+
+.quran-page .q-card-icon svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: #C3D0C7;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.quran-page .q-category:hover .q-card-icon {
+    background: rgba(169,189,174,.19);
+    transform: translateY(-2px);
+}
+
+.quran-page .q-card-number {
+    color: rgba(195,208,199,.48);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.quran-page .q-category h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 9px;
+    color: var(--q-white);
+    font-size: 18px;
+}
+
+.quran-page .q-category-description {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 25px;
+    color: var(--q-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.quran-page .q-card-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.quran-page .q-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--q-sage);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.quran-page .q-card-link span {
+    transition: transform .2s ease;
+}
+
+.quran-page .q-category:hover .q-card-link span {
+    transform: translateX(5px);
+}
+
+.quran-page .q-count {
+    padding: 7px 11px;
+    border: 1px solid rgba(169,189,174,.12);
+    border-radius: 30px;
+    background: rgba(169,189,174,.1);
+    color: #C3D0C7;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* BACK */
+.quran-page .q-back {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 0 60px;
+}
+
+.quran-page .q-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: 1px solid var(--q-border);
+    border-radius: 30px;
+    background: rgba(169,189,174,.06);
+    color: var(--q-white);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.quran-page .q-back a:hover {
+    background: var(--q-card-hover);
+    border-color: rgba(169,189,174,.35);
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+.quran-page .q-footer {
+    padding: 34px 8%;
+    background: #0B1B16;
+    border-top: 1px solid var(--q-border);
+    text-align: center;
+}
+
+.quran-page .q-footer-logo {
+    margin: 0 0 12px;
+    color: var(--q-white);
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.quran-page .q-footer-logo span {
+    color: var(--q-sage);
+}
+
+.quran-page .q-footer p {
+    margin: 7px 0;
+    color: var(--q-muted);
+    font-size: 10px;
+}
+
+.quran-page .q-footer a {
+    color: var(--q-sage);
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .quran-page .q-content,
+    .quran-page .q-back,
+    .quran-page .q-breadcrumb {
+        margin-left: 7%;
+        margin-right: 7%;
+    }
+}
+
+@media (max-width: 650px) {
+    .quran-page .q-header {
+        padding: 48px 6%;
+    }
+
+    .quran-page .q-header-inner {
+        gap: 12px;
+    }
+
+    .quran-page .q-title {
+        font-size: 34px;
+    }
+
+    .quran-page .q-description {
+        font-size: 12px;
+    }
+
+    .quran-page .q-book-art {
+        width: 68px;
+        height: 68px;
+        border-radius: 15px;
+    }
+
+    .quran-page .q-book-art svg {
+        width: 37px;
+        height: 37px;
+    }
+
+    .quran-page .q-breadcrumb {
+        margin: 0;
+        padding: 19px 6%;
+        font-size: 10px;
+    }
+
+    .quran-page .q-content {
+        margin: 0;
+        padding: 27px 6% 45px;
+    }
+
+    .quran-page .q-heading {
+        margin-bottom: 26px;
+    }
+
+    .quran-page .q-category-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .quran-page .q-category {
+        min-height: 210px;
+        padding: 23px;
+    }
+
+    .quran-page .q-back {
+        margin: 0;
+        padding: 0 6% 45px;
+    }
+
+    .quran-page .q-footer {
+        padding: 30px 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quran-page *,
+    .quran-page *::before,
+    .quran-page *::after {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="quran-page">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            LOCK<span>ed</span>InSPM27
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pendidikan-islam.html">Subjects</a>
+            <a href="tingkatan-4.html">Tingkatan 4</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="q-header">
+            <div class="q-header-inner">
+
+                <div class="q-header-text">
+                    <p class="q-eyebrow">
+                        PENDIDIKAN ISLAM · TINGKATAN 4
+                    </p>
+
+                    <h1 class="q-title">
+                        Bidang <span>Al-Quran</span>
+                    </h1>
+
+                    <p class="q-description">
+                        Semua bahan pembelajaran Al-Quran ada di sini.
+                        Pilih kategori yang awak nak untuk mula ulang kaji.
+                    </p>
+
+                    <span class="q-level">TINGKATAN 4 · KSSM</span>
+                </div>
+
+                <div class="q-book-art">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 6.5C9.5 4.5 6 4 3 5v14c3-.9 6.5-.5 9 1.5"/>
+                        <path d="M12 6.5C14.5 4.5 18 4 21 5v14c-3-.9-6.5-.5-9 1.5"/>
+                        <path d="M12 6.5v14"/>
+                        <path d="M6 9h3M6 12h3M15 9h3M15 12h3"/>
+                    </svg>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="q-breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="q-slash">/</span>
+            <a href="pendidikan-islam.html">Pendidikan Islam</a>
+            <span class="q-slash">/</span>
+            <a href="tingkatan-4.html">Tingkatan 4</a>
+            <span class="q-slash">/</span>
+            <span>Al-Quran</span>
+        </div>
+
+        <section class="q-content">
+
+            <div class="q-heading">
+                <p class="q-heading-label">LEARNING RESOURCES</p>
+                <h2>Bahan Pembelajaran</h2>
+                <p>Pilih bahan yang awak nak belajar.</p>
+            </div>
+
+            <div class="q-category-grid">
+
+                <!-- NOTA -->
+                <a href="t4-alquran-nota.html" class="q-category">
+
+                    <div class="q-card-top">
+                        <div class="q-card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M6 3h9l4 4v14H6z"/>
+                                <path d="M15 3v5h4"/>
+                                <path d="M9 12h7M9 16h7"/>
+                            </svg>
+                        </div>
+
+                        <span class="q-card-number">01</span>
+                    </div>
+
+                    <h3>Nota</h3>
+
+                    <p class="q-category-description">
+                        Koleksi nota, komik, infografik dan bahan
+                        pembelajaran untuk membantu pemahaman.
+                    </p>
+
+                    <div class="q-card-bottom">
+                        <span class="q-card-link">
+                            Lihat Nota <span>→</span>
+                        </span>
+
+                        <span class="q-count" id="qNotesCount">
+                            Memuatkan...
+                        </span>
+                    </div>
+
+                </a>
+
+                <!-- LATIHAN -->
+                <a href="t4-alquran-latihan.html" class="q-category">
+
+                    <div class="q-card-top">
+                        <div class="q-card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2"/>
+                                <path d="M9 3h6v4H9z"/>
+                                <path d="m8 12 1.5 1.5L12 11"/>
+                                <path d="M14 12h3"/>
+                                <path d="m8 17 1.5 1.5L12 16"/>
+                                <path d="M14 17h3"/>
+                            </svg>
+                        </div>
+
+                        <span class="q-card-number">02</span>
+                    </div>
+
+                    <h3>Latihan</h3>
+
+                    <p class="q-category-description">
+                        Latihan pengukuhan, kuiz dan soalan untuk
+                        menguji tahap kefahaman.
+                    </p>
+
+                    <div class="q-card-bottom">
+                        <span class="q-card-link">
+                            Cuba Latihan <span>→</span>
+                        </span>
+
+                        <span class="q-count" id="qExercisesCount">
+                            Memuatkan...
+                        </span>
+                    </div>
+
+                </a>
+
+            </div>
+        </section>
+
+        <section class="q-back">
+            <a href="tingkatan-4.html">
+                <span>←</span> Kembali ke Tingkatan 4
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="q-footer">
+        <p class="q-footer-logo">
+            LOCK<span>ed</span>InSPM27
+        </p>
+
+        <p>Your Personal Pendidikan Islam Study Space.</p>
+        <p>Created with care by Auni &amp; Rish.</p>
+
+        <p>
+            <a href="https://t.me/LOCKedSPM27" target="_blank" rel="noopener noreferrer">
+                Group LOCKed ↗
+            </a>
+        </p>
+
+        <p>© 2026 LOCKedInSPM27. All rights reserved.</p>
+    </footer>
+
+</div>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+const notesElement = document.getElementById('qNotesCount');
+const exercisesElement = document.getElementById('qExercisesCount');
+
+async function loadQuranCounts() {
+    try {
+        const [notes, exercises] = await Promise.all([
+            supabase
+                .from('learning_materials')
+                .select('*', { count: 'exact', head: true })
+                .eq('form', 'Tingkatan 4')
+                .eq('field', 'Al-Quran')
+                .in('resource_type', ['Nota', 'Infografik', 'Komik']),
+
+            supabase
+                .from('learning_materials')
+                .select('*', { count: 'exact', head: true })
+                .eq('form', 'Tingkatan 4')
+                .eq('field', 'Al-Quran')
+                .eq('resource_type', 'Latihan')
+        ]);
+
+        if (notes.error) throw notes.error;
+        if (exercises.error) throw exercises.error;
+
+        notesElement.textContent = `${notes.count ?? 0} bahan`;
+        exercisesElement.textContent = `${exercises.count ?? 0} bahan`;
+
+    } catch (error) {
+        console.error('Gagal memuatkan bahan Al-Quran:', error);
+        notesElement.textContent = 'Lihat bahan';
+        exercisesElement.textContent = 'Lihat bahan';
+    }
+}
+
+loadQuranCounts();
+</script>
+
+</body>
+</html>

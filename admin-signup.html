@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10251F">
+    <title>Daftar Admin | LOCKedInSPM27</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --forest: #10251F;
+            --deep: #18382D;
+            --moss: #285443;
+            --sage: #A9BDAE;
+            --ivory: #E8EEE8;
+            --muted: #AABBB1;
+            --line: rgba(169, 189, 174, .18);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 18px;
+            display: grid;
+            place-items: center;
+            color: var(--ivory);
+            background-color: var(--forest);
+            background-image:
+                linear-gradient(90deg, rgba(6, 19, 16, .08) 0%, rgba(6, 19, 16, .18) 42%, rgba(6, 19, 16, .42) 100%),
+                url("admin-signup-bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: inherit;
+        }
+
+        .signup-shell {
+            width: min(100%, 470px);
+            margin-left: auto;
+            margin-right: clamp(12px, 4vw, 70px);
+        }
+
+        .brand {
+            display: none; /* The official LOCKed-IN logo is part of the background artwork. */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            color: var(--sage);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(169, 189, 174, .3);
+            border-radius: 11px;
+            background: rgba(169, 189, 174, .08);
+            color: var(--ivory);
+            font-size: 15px;
+            letter-spacing: 0;
+        }
+
+        .signup-card {
+            padding: clamp(24px, 5vw, 38px);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(31, 62, 49, .97), rgba(21, 48, 39, .98));
+            box-shadow: 0 24px 70px rgba(0, 0, 0, .24);
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--sage);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--ivory);
+            font-size: clamp(26px, 5vw, 32px);
+            line-height: 1.2;
+            letter-spacing: -.035em;
+        }
+
+        .intro {
+            margin: 12px 0 25px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            padding: 5px;
+            margin-bottom: 25px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: rgba(10, 29, 23, .42);
+        }
+
+        .tab {
+            min-height: 42px;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--muted);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .tab.active {
+            background: #DCE8DE;
+            color: #18382D;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+        }
+
+        .form-panel[hidden] { display: none; }
+
+        .panel-title {
+            margin: 0 0 6px;
+            color: var(--ivory);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .panel-copy {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .field { margin-bottom: 16px; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #D5E0D7;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            min-height: 48px;
+            padding: 0 14px;
+            border: 1px solid rgba(169, 189, 174, .25);
+            border-radius: 10px;
+            outline: none;
+            background: rgba(8, 25, 19, .48);
+            color: #F4F7F3;
+            font: inherit;
+            font-size: 14px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input::placeholder { color: #82988A; }
+
+        input:focus {
+            border-color: #A9BDAE;
+            box-shadow: 0 0 0 3px rgba(169, 189, 174, .12);
+        }
+
+        .password-wrap { position: relative; }
+
+        .password-wrap input { padding-right: 76px; }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            padding: 5px 3px;
+            border: 0;
+            background: transparent;
+            color: var(--sage);
+            font: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            width: 100%;
+            min-height: 49px;
+            margin-top: 7px;
+            border: 0;
+            border-radius: 10px;
+            background: #DCE8DE;
+            color: #18382D;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform .2s, background .2s, opacity .2s;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-1px);
+            background: #F0F5EF;
+        }
+
+        .primary-button:disabled {
+            cursor: wait;
+            opacity: .65;
+            transform: none;
+        }
+
+        .message {
+            display: none;
+            margin-top: 18px;
+            padding: 13px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: rgba(8, 25, 19, .52);
+            color: #DCE8DE;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .message.show { display: block; }
+        .message.success { border-color: rgba(169, 189, 174, .45); }
+        .message.error { border-color: rgba(235, 151, 151, .45); color: #F0CACA; }
+
+        .helper-note {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+            padding: 13px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .helper-note strong { color: #DCE8DE; }
+
+        .back-link {
+            display: block;
+            width: fit-content;
+            margin: 22px auto 0;
+            color: var(--sage);
+            font-size: 13px;
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .back-link:hover { color: var(--ivory); }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 24px 14px;
+                background-attachment: scroll;
+                background-position: 24% center;
+            }
+            .signup-shell {
+                margin: auto;
+                width: min(100%, 470px);
+            }
+            .signup-card {
+                background: rgba(16, 37, 31, .91);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+            }
+        }
+
+        @media (max-width: 420px) {
+            body { padding: 16px 12px; }
+            .signup-card { border-radius: 18px; }
+        }
+    
+        /* Final page-specific polish */
+        body, body * {
+            font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+        }
+
+        body {
+            min-height: 100svh;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            overflow-x: hidden;
+        }
+
+        .signup-shell {
+            width: min(100%, 440px);
+            margin: 0 clamp(12px, 3.8vw, 58px) 0 0;
+        }
+
+        .signup-card {
+            padding: 25px 28px;
+            border-radius: 19px;
+            background: rgba(16, 37, 31, .88);
+            border: 1px solid rgba(190, 215, 197, .2);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .24);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .eyebrow {
+            margin-bottom: 7px;
+            font-size: 10px;
+            letter-spacing: .16em;
+        }
+
+        h1 {
+            font-size: 27px;
+            line-height: 1.18;
+            letter-spacing: -.025em;
+        }
+
+        .intro {
+            margin: 8px 0 17px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .tabs {
+            margin-bottom: 18px;
+            padding: 4px;
+            border-radius: 11px;
+        }
+
+        .tab {
+            min-height: 38px;
+            font-size: 12px;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .panel-copy {
+            margin-bottom: 14px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        label {
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        input {
+            min-height: 43px;
+            padding: 0 12px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .primary-button {
+            min-height: 44px;
+            margin-top: 4px;
+            font-size: 13px;
+        }
+
+        .helper-note {
+            margin-top: 15px;
+            padding: 10px 11px;
+            gap: 8px;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+
+        .back-link {
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        .message {
+            margin-top: 13px;
+            padding: 10px 12px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                min-height: 100svh;
+                padding: 20px 14px;
+                justify-content: center;
+                background-position: 24% center;
+            }
+
+            .signup-shell {
+                width: min(100%, 440px);
+                margin: 0;
+            }
+
+            .signup-card {
+                padding: 23px 21px;
+                background: rgba(16, 37, 31, .93);
+            }
+        }
+
+        @media (max-height: 720px) and (min-width: 761px) {
+            body { padding-top: 12px; padding-bottom: 12px; }
+            .signup-card { padding-top: 19px; padding-bottom: 19px; }
+            .intro { margin-bottom: 12px; }
+            .tabs { margin-bottom: 13px; }
+            .field { margin-bottom: 9px; }
+            .helper-note { margin-top: 10px; }
+            .back-link { margin-top: 10px; }
+        }
+
+    
+        /* Premium centered layout: logo first, compact form below */
+        body {
+            min-height: 100svh;
+            padding: 34px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse at 50% 12%, rgba(82, 119, 101, .22), transparent 38%),
+                radial-gradient(ellipse at 12% 88%, rgba(40, 84, 67, .24), transparent 34%),
+                linear-gradient(145deg, #0B1D17 0%, #10251F 48%, #142F25 100%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(169, 189, 174, .08), transparent 24%),
+                radial-gradient(circle at 20% 75%, rgba(169, 189, 174, .06), transparent 26%);
+            filter: blur(28px);
+        }
+
+        .signup-shell {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 440px);
+            margin: auto;
+        }
+
+        .official-logo {
+            display: block;
+            width: min(270px, 72%);
+            height: auto;
+            max-height: 145px;
+            object-fit: contain;
+            margin: 0 auto 13px;
+            filter: drop-shadow(0 10px 25px rgba(0,0,0,.24));
+        }
+
+        .signup-card {
+            padding: 26px 29px;
+            border: 1px solid rgba(169, 189, 174, .2);
+            border-radius: 20px;
+            background: linear-gradient(155deg, rgba(30, 57, 45, .88), rgba(16, 37, 31, .94));
+            box-shadow:
+                0 24px 70px rgba(0, 0, 0, .34),
+                inset 0 1px 0 rgba(255,255,255,.045);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .eyebrow { font-size: 10px; letter-spacing: .16em; }
+        h1 { font-size: 27px; }
+        .intro { margin: 8px 0 17px; font-size: 13px; }
+        .tabs { margin-bottom: 17px; }
+        .tab { min-height: 39px; font-size: 12px; }
+        .panel-title { font-size: 16px; }
+        .panel-copy { margin-bottom: 14px; font-size: 12px; }
+        .field { margin-bottom: 12px; }
+        label { font-size: 12px; margin-bottom: 6px; }
+        input { min-height: 44px; font-size: 13px; }
+        .primary-button { min-height: 45px; font-size: 13px; }
+        .helper-note { margin-top: 14px; padding: 10px 11px; font-size: 11px; }
+        .back-link { margin-top: 14px; font-size: 12px; }
+
+        @media (max-width: 480px) {
+            body { padding: 22px 13px; }
+            .official-logo { width: min(235px, 75%); margin-bottom: 10px; }
+            .signup-card { padding: 22px 19px; border-radius: 17px; }
+        }
+
+    </style>
+</head>
+
+<body>
+    <main class="signup-shell">
+        <div class="official-logo" role="img" aria-label="LOCKedInSPM27">LOCK<span style="color:#A9BDAE">ed</span>InSPM27</div>
+        <section class="signup-card">
+            <p class="eyebrow">Admin portal</p>
+            <h1>Permohonan Admin</h1>
+            <p class="intro">
+                Daftar akaun atau log masuk untuk menghantar permohonan
+                akses pentadbir LOCKedInSPM27.
+            </p>
+
+            <div class="tabs" role="tablist" aria-label="Pilihan akaun">
+                <button class="tab active" id="signupTab" type="button"
+                    role="tab" aria-selected="true" aria-controls="signupPanel">
+                    Daftar Akaun
+                </button>
+                <button class="tab" id="loginTab" type="button"
+                    role="tab" aria-selected="false" aria-controls="loginPanel">
+                    Sudah Ada Akaun
+                </button>
+            </div>
+
+            <section class="form-panel" id="signupPanel" role="tabpanel"
+                aria-labelledby="signupTab">
+                <h2 class="panel-title">Cipta akaun baharu</h2>
+                <p class="panel-copy">
+                    Gunakan emel yang aktif. Pautan pengesahan akan dihantar ke emel anda.
+                </p>
+
+                <form id="signupForm">
+                    <div class="field">
+                        <label for="signupEmail">Alamat emel</label>
+                        <input type="email" id="signupEmail"
+                            placeholder="nama@email.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="signupPassword">Kata laluan</label>
+                        <div class="password-wrap">
+                            <input type="password" id="signupPassword"
+                                placeholder="Minimum 6 aksara" minlength="6"
+                                autocomplete="new-password" required>
+                            <button class="toggle-password" type="button"
+                                data-target="signupPassword">Papar</button>
+                        </div>
+                    </div>
+
+                    <button class="primary-button" type="submit" id="signupButton">
+                        Cipta Akaun
+                    </button>
+                </form>
+            </section>
+
+            <section class="form-panel" id="loginPanel" role="tabpanel"
+                aria-labelledby="loginTab" hidden>
+                <h2 class="panel-title">Log masuk akaun</h2>
+                <p class="panel-copy">
+                    Sahkan emel anda terlebih dahulu sebelum menghantar permohonan akses admin.
+                </p>
+
+                <form id="loginForm">
+                    <div class="field">
+                        <label for="loginEmail">Alamat emel</label>
+                        <input type="email" id="loginEmail"
+                            placeholder="nama@email.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="loginPassword">Kata laluan</label>
+                        <div class="password-wrap">
+                            <input type="password" id="loginPassword"
+                                placeholder="Masukkan kata laluan"
+                                autocomplete="current-password" required>
+                            <button class="toggle-password" type="button"
+                                data-target="loginPassword">Papar</button>
+                        </div>
+                    </div>
+
+                    <button class="primary-button" type="submit" id="loginButton">
+                        Log Masuk & Hantar Permohonan
+                    </button>
+                </form>
+            </section>
+
+            <div class="message" id="message" role="status" aria-live="polite"></div>
+
+            <div class="helper-note">
+                <span aria-hidden="true">ⓘ</span>
+                <span><strong>Perhatian:</strong> Akaun baharu tidak terus mendapat akses admin.
+                    Permohonan perlu disemak dan diluluskan terlebih dahulu.</span>
+            </div>
+
+            <a href="admin-login.html" class="back-link">← Kembali ke Admin Login</a>
+        </section>
+    </main>
+
+    <script type="module">
+        import { supabase } from './supabase.js';
+
+        const messageBox = document.getElementById('message');
+        const signupTab = document.getElementById('signupTab');
+        const loginTab = document.getElementById('loginTab');
+        const signupPanel = document.getElementById('signupPanel');
+        const loginPanel = document.getElementById('loginPanel');
+
+        function showMessage(message, type = 'success') {
+            messageBox.textContent = message;
+            messageBox.className = `message show ${type}`;
+        }
+
+        function clearMessage() {
+            messageBox.textContent = '';
+            messageBox.className = 'message';
+        }
+
+        function switchTab(tab) {
+            const showSignup = tab === 'signup';
+            signupPanel.hidden = !showSignup;
+            loginPanel.hidden = showSignup;
+            signupTab.classList.toggle('active', showSignup);
+            loginTab.classList.toggle('active', !showSignup);
+            signupTab.setAttribute('aria-selected', String(showSignup));
+            loginTab.setAttribute('aria-selected', String(!showSignup));
+            clearMessage();
+        }
+
+        signupTab.addEventListener('click', () => switchTab('signup'));
+        loginTab.addEventListener('click', () => switchTab('login'));
+
+        document.querySelectorAll('.toggle-password').forEach((button) => {
+            button.addEventListener('click', () => {
+                const input = document.getElementById(button.dataset.target);
+                const reveal = input.type === 'password';
+                input.type = reveal ? 'text' : 'password';
+                button.textContent = reveal ? 'Sorok' : 'Papar';
+            });
+        });
+
+        async function submitAdminRequest(user) {
+            const { data: existing, error: checkError } = await supabase
+                .from('admin_requests')
+                .select('user_id, status')
+                .eq('user_id', user.id);
+
+            if (checkError) {
+                showMessage('Tidak dapat menyemak permohonan: ' + checkError.message, 'error');
+                return;
+            }
+
+            if (existing && existing.length > 0) {
+                const status = existing[0].status;
+                showMessage(
+                    status === 'pending'
+                        ? 'Permohonan anda sudah dihantar dan sedang menunggu kelulusan.'
+                        : `Permohonan anda sudah wujud. Status: ${status}.`,
+                    'success'
+                );
+                return;
+            }
+
+            const { error } = await supabase
+                .from('admin_requests')
+                .insert({
+                    user_id: user.id,
+                    email: user.email,
+                    status: 'pending'
+                });
+
+            if (error) {
+                showMessage('Permohonan gagal dihantar: ' + error.message, 'error');
+                return;
+            }
+
+            showMessage('Emel berjaya disahkan. Permohonan admin anda telah dihantar dan sedang menunggu kelulusan.');
+        }
+
+        async function checkConfirmedSession() {
+            const { data, error } = await supabase.auth.getSession();
+
+            if (error) {
+                showMessage(error.message, 'error');
+                return;
+            }
+
+            if (data.session?.user) {
+                await submitAdminRequest(data.session.user);
+            }
+        }
+
+        checkConfirmedSession();
+
+        document.getElementById('signupForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const button = document.getElementById('signupButton');
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+
+            button.disabled = true;
+            button.textContent = 'Sedang mencipta akaun...';
+            clearMessage();
+
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        emailRedirectTo: window.location.origin + '/admin-signup.html'
+                    }
+                });
+
+                if (error) throw error;
+
+                if (data.session?.user) {
+                    await submitAdminRequest(data.session.user);
+                } else {
+                    showMessage('Akaun berjaya dicipta! Semak emel anda dan klik pautan pengesahan. Selepas pengesahan, anda akan kembali ke halaman ini.');
+                }
+            } catch (error) {
+                showMessage(error.message || 'Pendaftaran tidak berjaya. Sila cuba lagi.', 'error');
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Cipta Akaun';
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const button = document.getElementById('loginButton');
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            button.disabled = true;
+            button.textContent = 'Sedang log masuk...';
+            clearMessage();
+
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) throw error;
+
+                if (data.user) {
+                    await submitAdminRequest(data.user);
+                }
+            } catch (error) {
+                showMessage(error.message || 'Log masuk tidak berjaya. Sila cuba lagi.', 'error');
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Log Masuk & Hantar Permohonan';
+            }
+        });
+    </script>
+</body>
+</html>

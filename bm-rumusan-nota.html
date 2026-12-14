@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nota Rumusan | LOCKedInSPM27</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --forest: #10251F;
+            --emerald: #18382D;
+            --moss: #285443;
+            --sage: #527765;
+            --soft-sage: #A9BDAE;
+            --ivory: #E8EEE8;
+            --muted: #A8B8AE;
+            --border: rgba(169, 189, 174, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--forest) !important;
+            color: var(--ivory);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* PAGE CONTAINER */
+
+        .page-container {
+            width: min(1100px, 90%);
+            margin: 55px auto 90px;
+        }
+
+        /* BREADCRUMB */
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 28px;
+        }
+
+        .breadcrumb a {
+            color: var(--soft-sage);
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--ivory);
+        }
+
+        /* HERO */
+
+        .page-container .hero {
+            position: relative;
+            overflow: hidden;
+
+            width: 100%;
+            min-height: 300px !important;
+            height: auto !important;
+
+            padding: 48px 42px;
+            margin: 0 0 38px;
+
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            justify-content: center !important;
+
+            gap: 16px !important;
+
+            background:
+                radial-gradient(
+                    circle at 85% 30%,
+                    rgba(82, 119, 101, 0.25),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    125deg,
+                    #10251F,
+                    #18382D
+                ) !important;
+
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            color: var(--ivory);
+            text-align: left !important;
+        }
+
+        .page-container .hero-label {
+            display: inline-block !important;
+            width: fit-content !important;
+
+            padding: 8px 15px;
+            margin: 0 !important;
+
+            border: 1px solid rgba(169, 189, 174, 0.12);
+            border-radius: 30px;
+
+            background: rgba(169, 189, 174, 0.08);
+
+            color: var(--soft-sage);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .page-container .hero h1 {
+            width: 100%;
+            margin: 0 !important;
+            padding: 0;
+
+            color: var(--ivory);
+            font-size: clamp(32px, 5vw, 46px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+
+            text-align: left !important;
+        }
+
+        .page-container .hero p {
+            width: 100%;
+            max-width: 620px;
+
+            margin: 0 !important;
+            padding: 0;
+
+            color: #B4C4B9;
+            font-size: 14px;
+            line-height: 1.9;
+
+            text-align: left !important;
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+
+            gap: 15px;
+            margin: 45px 0 22px;
+
+            text-align: left;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 7px;
+
+            color: var(--ivory);
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: -.6px;
+        }
+
+        .section-heading p {
+            margin: 0;
+
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .material-count {
+            display: inline-flex;
+            align-items: center;
+
+            padding: 7px 13px;
+
+            border: 1px solid var(--border);
+            border-radius: 30px;
+
+            background: rgba(169, 189, 174, 0.07);
+
+            color: var(--soft-sage);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        /* MATERIAL LIST */
+
+        .material-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .material-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+            padding: 23px 25px;
+
+            background: linear-gradient(
+                145deg,
+                #18382D,
+                #1D4033
+            ) !important;
+
+            border: 1px solid var(--border) !important;
+            border-radius: 18px;
+
+            transition:
+                transform .3s ease,
+                border-color .3s ease,
+                background .3s ease,
+                box-shadow .3s ease;
+        }
+
+        .material-card:hover {
+            transform: translateY(-4px);
+
+            background: #285443 !important;
+            border-color: rgba(169, 189, 174, 0.42) !important;
+
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.16);
+        }
+
+        .material-info {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+
+            min-width: 0;
+        }
+
+        .material-icon {
+            display: grid;
+            place-items: center;
+
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+
+            background: rgba(169, 189, 174, 0.12);
+            border: 1px solid rgba(169, 189, 174, 0.10);
+            border-radius: 15px;
+
+            color: var(--soft-sage);
+            font-size: 23px;
+        }
+
+        .material-info h3 {
+            margin: 0 0 6px;
+
+            color: var(--ivory);
+            font-size: 15px;
+            font-weight: 700;
+
+            overflow-wrap: anywhere;
+        }
+
+        .material-info p {
+            margin: 0;
+
+            color: #B4C4B9;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .material-date {
+            display: block;
+
+            margin-top: 8px;
+
+            color: #91A498;
+            font-size: 11px;
+        }
+
+        /* OPEN BUTTON */
+
+        .open-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            padding: 11px 18px;
+
+            background: var(--soft-sage);
+            border: 1px solid transparent;
+            border-radius: 30px;
+
+            color: var(--forest);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+
+            transition: .25s ease;
+        }
+
+        .open-button:hover {
+            background: var(--ivory);
+            transform: translateY(-2px);
+        }
+
+        /* EMPTY / ERROR MESSAGE */
+
+        .state-message {
+            padding: 38px 24px;
+
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    rgba(82, 119, 101, 0.2),
+                    transparent 60%
+                ),
+                linear-gradient(
+                    145deg,
+                    #18382D,
+                    #10251F
+                );
+
+            border: 1px dashed rgba(169, 189, 174, 0.25);
+            border-radius: 18px;
+
+            color: #B4C4B9;
+            font-size: 13px;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .state-message strong {
+            display: block;
+            margin-bottom: 5px;
+
+            color: var(--ivory);
+            font-size: 15px;
+        }
+
+        /* BACK LINK */
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+
+            margin-top: 32px;
+
+            color: var(--soft-sage);
+            font-size: 13px;
+            text-decoration: none;
+
+            transition: .2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--ivory);
+            transform: translateX(-3px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+            .page-container {
+                width: 90%;
+                margin: 35px auto 65px;
+            }
+
+            .page-container .hero {
+                min-height: 260px !important;
+                padding: 35px 27px;
+                border-radius: 20px;
+            }
+
+            .page-container .hero h1 {
+                font-size: 34px;
+            }
+
+            .page-container .hero p {
+                font-size: 13px;
+            }
+
+            .section-heading h2 {
+                font-size: 22px;
+            }
+
+            .material-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .page-container .hero {
+                padding: 30px 23px;
+                gap: 14px !important;
+            }
+
+            .page-container .hero h1 {
+                font-size: 30px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+            }
+
+            .material-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .open-button {
+                margin-left: 67px;
+            }
+
+            .material-info {
+                align-items: flex-start;
+            }
+
+            .material-icon {
+                width: 46px;
+                height: 46px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div id="site-navbar" data-page="bm-rumusan"></div>
+
+    <main class="page-container">
+
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+
+            <a href="bahasa-melayu.html">Bahasa Melayu</a>
+            <span>/</span>
+
+            <a href="bm-rumusan.html">Rumusan</a>
+            <span>/</span>
+
+            <span>Nota</span>
+        </div>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <span class="hero-label">
+                BAHASA MELAYU · RUMUSAN
+            </span>
+
+            <h1>Nota Rumusan</h1>
+
+            <p>
+                Koleksi nota dan bahan pembelajaran untuk membantu
+                memahami format, teknik serta cara menjawab soalan rumusan.
+            </p>
+
+        </section>
+
+        <!-- SECTION HEADING -->
+        <div class="section-heading">
+
+            <div>
+                <h2>Koleksi Nota</h2>
+
+                <p>
+                    Pilih bahan yang ingin dipelajari.
+                </p>
+            </div>
+
+            <span class="material-count" id="materialCount">
+                0 bahan
+            </span>
+
+        </div>
+
+        <!-- MATERIAL LIST -->
+        <section class="material-list" id="materialList">
+
+            <div class="state-message">
+                Sedang memuatkan bahan pembelajaran...
+            </div>
+
+        </section>
+
+        <!-- BACK LINK -->
+        <a href="bm-rumusan.html" class="back-link">
+            ← Kembali ke Rumusan
+        </a>
+
+    </main>
+
+    <!-- FOOTER -->
+    <div id="site-footer"></div>
+
+    <script src="navbar.js"></script>
+    <script src="footer.js"></script>
+
+    <!-- SUPABASE -->
+    <script type="module">
+
+        import { supabase } from "./supabase.js";
+
+        const materialList =
+            document.getElementById("materialList");
+
+        const materialCount =
+            document.getElementById("materialCount");
+
+
+        // ESCAPE HTML
+        function escapeHTML(value = "") {
+
+            return String(value).replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]);
+
+        }
+
+
+        // GET MATERIAL URL
+        function getMaterialURL(item) {
+
+            // External link
+            if (
+                item.source_type === "link" &&
+                item.external_url
+            ) {
+                return item.external_url;
+            }
+
+            // Uploaded file
+            if (item.file_path) {
+
+                const { data } = supabase.storage
+                    .from("learning-materials")
+                    .getPublicUrl(item.file_path);
+
+                return data.publicUrl;
+
+            }
+
+            return null;
+
+        }
+
+
+        // FORMAT DATE
+        function formatDate(dateString) {
+
+            if (!dateString) return "";
+
+            return new Date(dateString).toLocaleDateString(
+                "ms-MY",
+                {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+        // LOAD MATERIALS
+        async function loadMaterials() {
+
+            const { data, error } = await supabase
+                .from("learning_materials")
+                .select("*")
+                .eq("field", "Rumusan")
+                .in(
+                    "resource_type",
+                    ["Nota", "Infografik", "Komik"]
+                )
+                .order("created_at", {
+                    ascending: false
+                });
+
+
+            // ERROR
+            if (error) {
+
+                console.error(
+                    "Supabase error:",
+                    error
+                );
+
+                materialList.innerHTML = `
+                    <div class="state-message">
+                        <strong>Gagal memuatkan bahan.</strong>
+                        Sila cuba semula sebentar lagi.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            const materials = data || [];
+
+            materialCount.textContent =
+                `${materials.length} bahan`;
+
+
+            // EMPTY STATE
+            if (materials.length === 0) {
+
+                materialList.innerHTML = `
+                    <div class="state-message">
+                        <strong>Belum ada nota buat masa ini.</strong>
+                        Bahan pembelajaran akan dimasukkan di sini nanti.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            // DISPLAY MATERIALS
+            materialList.innerHTML = materials.map(item => {
+
+                const url = getMaterialURL(item);
+
+                return `
+
+                    <article class="material-card">
+
+                        <div class="material-info">
+
+                            <div class="material-icon">
+                                ▤
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    ${escapeHTML(
+                                        item.title || "Tanpa tajuk"
+                                    )}
+                                </h3>
+
+                                <p>
+                                    ${escapeHTML(
+                                        item.description ||
+                                        "Bahan pembelajaran Bahasa Melayu."
+                                    )}
+                                </p>
+
+                                <span class="material-date">
+                                    ${formatDate(item.created_at)}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        ${
+                            url
+                            ? `
+                                <a
+                                    class="open-button"
+                                    href="${escapeHTML(url)}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Buka bahan ↗
+                                </a>
+                            `
+                            : `
+                                <span class="material-date">
+                                    Pautan tidak tersedia
+                                </span>
+                            `
+                        }
+
+                    </article>
+
+                `;
+
+            }).join("");
+
+        }
+
+
+        // INITIAL LOAD
+        loadMaterials();
+
+    </script>
+
+</body>
+</html>

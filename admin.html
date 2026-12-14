@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Pentadbir | LOCKedInSPM27</title>
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#10251F;
+  --surface:#18382D;
+  --surface-soft:#204536;
+  --forest:#E8EEE8;
+  --forest-2:#A9BDAE;
+  --sage:#A9BDAE;
+  --sage-soft:#285443;
+  --sage-pale:#24483A;
+  --text:#E8EEE8;
+  --muted:#A9BDAE;
+  --line:rgba(169,189,174,.18);
+  --danger:#e18b91;
+  --shadow:0 18px 48px rgba(0,0,0,.18);
+  --shadow-hover:0 24px 58px rgba(0,0,0,.27);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(82,119,101,.24),transparent 32%),
+    radial-gradient(ellipse at 88% 22%,rgba(40,84,67,.30),transparent 34%),
+    linear-gradient(145deg,#10251F 0%,#112C23 52%,#10251F 100%);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.16;
+  background-image:radial-gradient(rgba(205,224,210,.22) .7px,transparent .7px);
+  background-size:23px 23px;
+  mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+::selection{background:#527765;color:#fff}
+
+#loading{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  color:#E8EEE8;
+  padding:25px;
+  text-align:center;
+  font-weight:650;
+  letter-spacing:.02em;
+}
+#loading:before{
+  content:"";
+  width:34px;
+  height:34px;
+  border:3px solid #285443;
+  border-top-color:#A9BDAE;
+  border-radius:50%;
+  display:block;
+  animation:spin .8s linear infinite;
+  margin:0 auto 14px;
+}
+
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  padding:17px clamp(20px,6vw,88px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  background:rgba(16,37,31,.86);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(169,189,174,.14);
+  box-shadow:0 8px 30px rgba(0,0,0,.14);
+}
+.logo{
+  font-size:20px;
+  font-weight:850;
+  letter-spacing:-.9px;
+  color:#E8EEE8;
+}
+.logo span{color:#A9BDAE}
+.navbar:after{
+  content:"RUANGAN PENTADBIR";
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+  color:#A9BDAE;
+  margin-left:auto;
+  margin-right:14px;
+}
+
+.btn{
+  border:1px solid transparent;
+  border-radius:13px;
+  padding:12px 17px;
+  font-size:13px;
+  font-weight:750;
+  letter-spacing:.01em;
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{
+  color:#10251F;
+  background:linear-gradient(135deg,#B8CBBB,#8EAA97);
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+.btn-primary:hover{box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.btn-secondary{
+  color:#E8EEE8;
+  background:rgba(169,189,174,.10);
+  border-color:rgba(169,189,174,.22);
+}
+.btn-secondary:hover{
+  background:rgba(169,189,174,.18);
+  border-color:rgba(169,189,174,.4);
+}
+.btn-danger{
+  background:rgba(177,91,100,.13);
+  border-color:rgba(225,139,145,.25);
+  color:#F0B5B9;
+}
+.btn-danger:hover{background:rgba(177,91,100,.22)}
+.btn-home{
+  color:#E8EEE8;
+  background:rgba(169,189,174,.10);
+  border:1px solid rgba(169,189,174,.25);
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.btn-home:hover{
+  background:rgba(169,189,174,.20);
+  transform:translateY(-2px);
+}
+
+main{
+  width:min(1120px,92%);
+  margin:28px auto 64px;
+}
+.intro{
+  position:relative;
+  overflow:hidden;
+  margin-bottom:18px;
+  padding:clamp(23px,3.5vw,34px);
+  border:1px solid rgba(169,189,174,.18);
+  border-radius:30px;
+  background:linear-gradient(120deg,rgba(24,56,45,.98),rgba(32,69,54,.92));
+  box-shadow:0 22px 60px rgba(0,0,0,.20);
+  animation:rise .65s both;
+}
+.intro:after{
+  content:"";
+  position:absolute;
+  width:310px;
+  height:310px;
+  border-radius:50%;
+  right:-90px;
+  top:-145px;
+  background:radial-gradient(circle,rgba(169,189,174,.20),transparent 70%);
+  pointer-events:none;
+}
+.eyebrow{
+  font-size:10px;
+  letter-spacing:2.5px;
+  font-weight:850;
+  color:#A9BDAE;
+  margin-bottom:12px;
+}
+.intro h1{
+  font-size:clamp(31px,4.5vw,44px);
+  line-height:1.15;
+  letter-spacing:-1.6px;
+  color:#E8EEE8;
+  margin-bottom:9px;
+}
+.intro p,.hint{
+  color:#B5C7B9;
+  font-size:14px;
+  line-height:1.7;
+}
+.intro p{max-width:680px}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:18px;
+}
+.stat-card{
+  position:relative;
+  overflow:hidden;
+  min-height:126px;
+  padding:25px 27px;
+  border-radius:23px;
+  border:1px solid rgba(169,189,174,.16);
+  background:linear-gradient(145deg,rgba(24,56,45,.98),rgba(32,69,54,.96));
+  box-shadow:var(--shadow);
+  animation:rise .65s both;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.stat-card:nth-child(2){animation-delay:.08s}
+.stat-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-hover);
+}
+.stat-card:after{
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  right:-28px;
+  bottom:-42px;
+  border-radius:50%;
+  background:rgba(169,189,174,.08);
+}
+.stat-card p{
+  position:relative;
+  z-index:1;
+  color:#A9BDAE;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:11px;
+}
+.stat-card h2{
+  position:relative;
+  z-index:1;
+  font-size:39px;
+  line-height:1;
+  color:#E8EEE8;
+  letter-spacing:-1.5px;
+}
+
+.panel{
+  position:relative;
+  padding:clamp(20px,2.5vw,28px);
+  margin-bottom:18px;
+  border:1px solid rgba(169,189,174,.16);
+  border-radius:25px;
+  background:linear-gradient(145deg,rgba(24,56,45,.97),rgba(21,49,39,.97));
+  box-shadow:var(--shadow);
+  animation:rise .7s both;
+  transition:box-shadow .25s ease;
+}
+.panel:hover{box-shadow:var(--shadow-hover)}
+.section-heading{margin-bottom:20px}
+.panel h2,.section-heading h2{
+  font-size:20px;
+  letter-spacing:-.55px;
+  color:#E8EEE8;
+  margin-bottom:7px;
+}
+.panel .sub,.section-heading p{
+  color:#A9BDAE;
+  font-size:13px;
+  line-height:1.65;
+  margin-bottom:23px;
+}
+
+.request-list,.materials{display:grid;gap:13px}
+.request-card,.material{
+  background:linear-gradient(135deg,#204536,#1b3d30);
+  border:1px solid rgba(169,189,174,.15);
+  border-radius:18px;
+  padding:20px;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  animation:fadeIn .4s both;
+}
+.request-card:hover,.material:hover{
+  transform:translateY(-3px);
+  border-color:rgba(169,189,174,.36);
+  box-shadow:0 10px 25px rgba(0,0,0,.16);
+}
+.request-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.request-email{
+  font-size:14px;
+  color:#E8EEE8;
+  overflow-wrap:anywhere;
+}
+.status{
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.7px;
+  padding:7px 11px;
+  border-radius:30px;
+  background:rgba(201,174,111,.15);
+  color:#E3C98D;
+}
+.request-date,.meta{
+  color:#A9BDAE;
+  font-size:12px;
+  line-height:1.7;
+  margin-bottom:13px;
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.actions button{
+  padding:9px 15px;
+  border:1px solid transparent;
+  border-radius:10px;
+  color:white;
+  font-size:12px;
+  font-weight:750;
+  transition:transform .2s ease,filter .2s ease;
+}
+.actions button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.approve{background:#789987;color:#10251F}
+.reject{background:#A85F68;color:#fff}
+
+.empty{
+  padding:38px 20px;
+  text-align:center;
+  color:#A9BDAE;
+  background:rgba(16,37,31,.42);
+  border:1px dashed rgba(169,189,174,.22);
+  border-radius:18px;
+  font-size:13px;
+}
+.message{
+  font-size:13px;
+  color:#A9BDAE;
+  margin-top:12px;
+  min-height:18px;
+  white-space:pre-wrap;
+  line-height:1.6;
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width:0;
+}
+.field.full{grid-column:1/-1}
+.field label{
+  font-size:12px;
+  color:#C7D6CA;
+  font-weight:800;
+  letter-spacing:.01em;
+}
+.field input,.field select,.field textarea,.toolbar input{
+  width:100%;
+  padding:14px 15px;
+  background:#102D24;
+  color:#E8EEE8;
+  border:1px solid rgba(169,189,174,.22);
+  border-radius:13px;
+  outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.field input::placeholder,.field textarea::placeholder,.toolbar input::placeholder{color:#81998A}
+.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus{
+  border-color:#A9BDAE;
+  background:#143329;
+  box-shadow:0 0 0 4px rgba(169,189,174,.12);
+}
+.field select option{background:#18382D;color:#E8EEE8}
+.field textarea{min-height:92px;resize:vertical}
+input[type=file]{
+  padding:10px;
+  background:#102D24;
+  color:#C7D6CA;
+}
+input[type=file]::file-selector-button{
+  border:0;
+  border-radius:8px;
+  background:#285443;
+  color:#E8EEE8;
+  padding:8px 12px;
+  margin-right:12px;
+  font-weight:750;
+  cursor:pointer;
+}
+
+.source-options{display:flex;gap:12px;flex-wrap:wrap}
+.source-option{flex:1;min-width:140px}
+.source-option input{position:absolute;opacity:0;pointer-events:none}
+.source-option label{
+  display:block;
+  padding:16px;
+  text-align:center;
+  border:1px solid rgba(169,189,174,.22);
+  border-radius:14px;
+  background:#102D24;
+  color:#A9BDAE;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:750;
+  transition:all .2s ease;
+}
+.source-option label:hover{
+  border-color:rgba(169,189,174,.42);
+  background:#18382D;
+}
+.source-option input:checked+label{
+  border-color:#A9BDAE;
+  background:#285443;
+  color:#F2F5F1;
+  box-shadow:inset 0 0 0 1px #A9BDAE,0 4px 14px rgba(0,0,0,.12);
+}
+
+.form-actions,.toolbar{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.toolbar{justify-content:space-between;margin:18px 0}
+.toolbar input{min-width:min(300px,100%);width:auto;max-width:100%}
+.material{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+}
+.material h3{
+  font-size:14px;
+  font-weight:800;
+  color:#E8EEE8;
+  margin-bottom:6px;
+  overflow-wrap:anywhere;
+}
+.material .meta{margin-bottom:5px}
+.material-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  flex-shrink:0;
+}
+.material-actions button,.material-actions a{
+  font-size:11px;
+  padding:9px 12px;
+  border-radius:10px;
+  text-decoration:none;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.8px;
+  padding:6px 9px;
+  border-radius:30px;
+  background:rgba(169,189,174,.14);
+  color:#C6D7C9;
+  margin-top:7px;
+}
+.footer{
+  text-align:center;
+  padding:30px;
+  color:#82998C;
+  font-size:11px;
+  letter-spacing:.03em;
+}
+
+dialog{
+  width:min(550px,92vw);
+  max-height:88vh;
+  overflow:auto;
+  margin:auto;
+  background:#18382D;
+  color:#E8EEE8;
+  border:1px solid rgba(169,189,174,.2);
+  border-radius:25px;
+  padding:30px;
+  box-shadow:0 24px 80px rgba(0,0,0,.42);
+  animation:modalIn .25s ease both;
+}
+dialog::backdrop{background:rgba(3,14,10,.72);backdrop-filter:blur(5px)}
+.modal-fields{display:grid;gap:15px}
+#editDialog h2{color:#E8EEE8;letter-spacing:-.4px}
+#editDialog .field label{color:#C7D6CA}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(max-width:700px){
+  .navbar{padding:15px 5%}
+  .navbar:after{display:none}
+  main{width:92%;margin:25px auto 54px}
+  .intro{padding:27px 23px;border-radius:23px}
+  .stats{gap:11px}
+  .stat-card{min-height:112px;padding:19px;border-radius:17px}
+  .stat-card h2{font-size:30px}
+  .panel{padding:21px 18px;border-radius:21px}
+  .form-grid{grid-template-columns:1fr;gap:15px}
+  .field.full{grid-column:auto}
+  .material{align-items:flex-start;flex-direction:column}
+  .material-actions{width:100%}
+  .material-actions>*{flex:1;text-align:center}
+  .toolbar{align-items:stretch}
+  .toolbar input{width:100%;min-width:0}
+  .toolbar button{width:100%}
+}
+@media(max-width:420px){
+  .logo{font-size:17px}
+  .navbar .btn{padding:9px 12px;font-size:12px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat-card p{font-size:11px}
+  .stat-card h2{font-size:27px}
+  .source-options{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+/* ADMIN QUICK TABS — tukar paparan tanpa scroll panjang */
+.admin-tabs-wrap{position:sticky;top:76px;z-index:15;margin:0 0 20px;padding:9px;border:1px solid var(--line);border-radius:17px;background:rgba(16,37,31,.92);backdrop-filter:blur(16px);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.admin-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.admin-tabs::-webkit-scrollbar{display:none}
+.admin-tab{appearance:none;flex:1 0 auto;border:1px solid transparent;border-radius:11px;padding:11px 15px;background:transparent;color:#A9BDAE;font-size:12px;font-weight:800;white-space:nowrap;transition:.2s ease}
+.admin-tab:hover{background:rgba(169,189,174,.10);color:#E8EEE8}
+.admin-tab.active{background:#A9BDAE;color:#10251F;border-color:#A9BDAE;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.admin-view{display:none!important}
+.admin-view.active{display:block!important}
+.admin-view.active.panel{animation:fadeIn .25s ease both}
+@media(max-width:700px){.admin-tabs-wrap{top:65px;margin-bottom:15px;padding:7px}.admin-tab{padding:10px 13px;font-size:11px}main{margin:20px auto 48px}}
+
+/* WEEKLY CLASS SCHEDULE */
+.schedule-form-note{font-size:12px;color:#A9BDAE;line-height:1.6;margin-top:4px}
+.schedule-card{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;background:linear-gradient(135deg,#204536,#1b3d30);border:1px solid rgba(169,189,174,.15);border-radius:18px;padding:20px}
+.schedule-card h3{font-size:15px;margin-bottom:7px;color:#E8EEE8}
+.schedule-card .meta{margin:0 0 5px}
+.schedule-card-actions{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.schedule-card-actions button{font-size:11px;padding:9px 12px;border-radius:10px}
+.schedule-status{display:inline-flex;margin-top:8px;padding:5px 9px;border-radius:20px;background:rgba(169,189,174,.14);color:#C6D7C9;font-size:9px;font-weight:850;letter-spacing:.7px}
+.schedule-status.off{background:rgba(177,91,100,.13);color:#F0B5B9}
+@media(max-width:700px){.schedule-card{flex-direction:column}.schedule-card-actions{width:100%}.schedule-card-actions>*{flex:1}}
+
+
+/* PENGURUSAN AKSES — ringkas dan padat */
+.permission-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:rgba(16,37,31,.42)}
+.permission-summary strong{font-size:13px;color:#E8EEE8}
+.permission-summary span{font-size:12px;color:#A9BDAE;line-height:1.6}
+.permission-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:15px 0 18px}
+.permission-form input{min-width:0;width:100%;padding:12px 14px;border:1px solid rgba(169,189,174,.22);border-radius:12px;background:rgba(16,37,31,.65);color:var(--text);outline:none}
+.permission-list{display:grid;gap:10px}
+.permission-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(16,37,31,.35)}
+.permission-email{font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.permission-role{display:block;margin-top:4px;color:var(--muted);font-size:11px}
+.permission-item .btn{padding:8px 11px;font-size:11px}
+.role-pill{display:inline-flex;margin-left:7px;padding:4px 8px;border-radius:20px;background:rgba(169,189,174,.13);color:#C6D7C9;font-size:9px;font-weight:850;letter-spacing:.5px}
+@media(max-width:600px){.permission-form{grid-template-columns:1fr}.permission-item{align-items:flex-start;flex-direction:column}.permission-item .btn{width:100%}}
+
+
+/* COMPACT ADMIN UI + SUBJECT GROUPS */
+main{width:min(1040px,94%);margin:18px auto 42px}
+.intro{padding:20px 24px;border-radius:20px;margin-bottom:12px}
+.intro h1{font-size:clamp(25px,3vw,34px)}
+.intro p,.hint{font-size:12px;line-height:1.55}
+.eyebrow{margin-bottom:7px;font-size:9px}
+.stats{gap:10px;margin-bottom:12px}
+.stat-card{min-height:86px;padding:15px 18px;border-radius:16px}
+.stat-card h2{font-size:26px}
+.admin-tabs-wrap{margin-bottom:13px;padding:7px;border-radius:14px}
+.admin-tab{padding:9px 12px;font-size:11px}
+.panel{padding:20px 22px;border-radius:20px;margin-bottom:13px}
+.panel h2{font-size:18px}
+.section-heading{margin-bottom:14px}
+.section-heading p,.sub{font-size:12px}
+.form-grid{gap:12px}
+.field label{font-size:11px;margin-bottom:6px}
+.field input,.field select,.field textarea,.toolbar input{padding:10px 12px;font-size:12px;border-radius:10px}
+.field textarea{min-height:76px}
+.btn{padding:9px 12px;font-size:11px;border-radius:10px}
+.material{padding:14px 16px;border-radius:15px;gap:12px}
+.material h3{font-size:13px}
+.material .meta{font-size:11px}
+.material-actions{gap:6px}
+.material-actions .btn{padding:8px 10px;font-size:10px}
+.toolbar{gap:9px;margin:12px 0}
+.material-category-bar{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 10px}
+.material-category{appearance:none;border:1px solid rgba(169,189,174,.2);background:rgba(169,189,174,.06);color:#B8C9BC;border-radius:999px;padding:8px 12px;font-size:10px;font-weight:800;cursor:pointer;transition:.18s}
+.material-category:hover,.material-category.active{background:#A9BDAE;color:#10251F;border-color:#A9BDAE}
+.material-subject-group{margin:12px 0 17px}
+.material-subject-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid rgba(169,189,174,.14)}
+.material-subject-heading h3{font-size:13px;color:#E8EEE8;margin:0}
+.material-subject-heading span{font-size:10px;color:#A9BDAE}
+.material-subject-group .material{margin-bottom:7px}
+@media(max-width:700px){main{margin:14px auto 32px}.panel{padding:16px}.intro{padding:18px}.material-category-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.material-category{flex:0 0 auto}.material{align-items:flex-start;flex-direction:column}.material-actions{width:100%}.material-actions>*{flex:1;text-align:center}}
+
+
+.tutor-subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tutor-subject-grid label{display:flex;align-items:center;gap:7px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;font-size:12px;background:rgba(16,37,31,.35)}
+.tutor-subject-grid input{accent-color:#A9BDAE}
+@media(max-width:650px){.tutor-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+
+<body>
+
+<div id="loading">Sedang menyemak akses pentadbir...</div>
+
+<div id="dashboard" class="hidden">
+
+<header class="navbar">
+  <div class="logo">LOCK<span>edIn</span>SPM27</div>
+
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+    <a href="index.html" class="btn btn-home">
+      ← Kembali ke Laman Utama
+    </a>
+
+    <button class="btn btn-secondary" id="logoutButton">
+      Log Keluar
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="intro admin-view active" data-admin-view="overview">
+  <p class="eyebrow">LOCKEDINSPM27 · RUANGAN PENTADBIR</p>
+  <h1>Selamat Datang, Pentadbir.</h1>
+  <p>Urus platform pembelajaran, akses pentadbir dan semua bahan ulang kaji anda di satu tempat.</p>
+</section>
+
+<section class="stats admin-view active" data-admin-view="overview">
+  <div class="stat-card">
+    <p>Permohonan Pentadbir</p>
+    <h2 id="totalRequests">0</h2>
+  </div>
+  <div class="stat-card">
+    <p>Menunggu Kelulusan</p>
+    <h2 id="pendingRequests">0</h2>
+  </div>
+</section>
+
+<nav class="admin-tabs-wrap" aria-label="Kategori dashboard pentadbir">
+  <div class="admin-tabs" role="tablist">
+    <button class="admin-tab active" type="button" role="tab" aria-selected="true" data-admin-tab="overview">Overview</button>
+    <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="approvals">Permohonan</button>
+    <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="permissions">Akses Admin</button>
+    <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="tutors">Pengurusan Tutor</button>
+    <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="materials">Bahan</button>
+    <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="schedule">Jadual Kelas</button>
+    <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="telegram">Telegram</button>
+  </div>
+</nav>
+
+<section class="panel admin-view" data-admin-view="approvals">
+  <div class="section-heading">
+    <h2>Pengurusan Permohonan Pentadbir</h2>
+    <p>Semak dan urus permohonan untuk menjadi pentadbir.</p>
+  </div>
+  <p class="message" id="dashboardMessage" role="status"></p>
+  <div class="request-list" id="requestList">
+    <div class="empty">Sedang memuatkan permohonan pentadbir...</div>
+  </div>
+</section>
+
+<section class="panel admin-view hidden" data-admin-view="permissions" id="permissionPanel">
+  <div class="section-heading">
+    <h2>Pengurusan Kebenaran Meluluskan</h2>
+    <p>Tambah atau tarik balik akses meluluskan permohonan pentadbir. Hanya Super Admin boleh mengurus bahagian ini.</p>
+  </div>
+  <div class="permission-summary">
+    <div><strong id="myRoleLabel">Memeriksa peranan...</strong><br><span id="myRoleDescription">Status akses akaun anda.</span></div>
+    <span>Super Admin: Rish &amp; Auni</span>
+  </div>
+  <form class="permission-form" id="permissionForm">
+    <input id="permissionEmail" type="email" placeholder="Email admin yang sudah diluluskan" autocomplete="email" required>
+    <button class="btn btn-primary" id="grantPermissionButton" type="submit">+ Beri Kebenaran</button>
+  </form>
+  <p class="hint">Email mestilah milik akaun yang sudah menjadi pentadbir LOCKedInSPM27.</p>
+  <div class="permission-list" id="permissionList"><div class="empty">Sedang memuatkan senarai...</div></div>
+  <p class="message" id="permissionMessage" role="status"></p>
+</section>
+
+<section class="panel admin-view" data-admin-view="tutors" id="tutorManagementPanel">
+  <div class="section-heading"><h2>Pengurusan Tutor</h2><p>Tetapkan email tutor dan subjek yang boleh diurus dalam Tutor Dashboard.</p></div>
+  <form id="tutorAssignForm" class="form-grid">
+    <div class="field"><label for="tutorEmail">Email akaun tutor</label><input id="tutorEmail" type="email" placeholder="nama@email.com" required></div>
+    <div class="field"><label for="tutorName">Nama paparan</label><input id="tutorName" type="text" placeholder="Nama tutor" required></div>
+    <div class="field full"><label>Subjek yang diajar</label><div class="tutor-subject-grid">
+      <label><input type="checkbox" name="tutorSubject" value="Bahasa Melayu"> Bahasa Melayu</label>
+      <label><input type="checkbox" name="tutorSubject" value="Bahasa Inggeris"> Bahasa Inggeris</label>
+      <label><input type="checkbox" name="tutorSubject" value="Sejarah"> Sejarah</label>
+      <label><input type="checkbox" name="tutorSubject" value="Matematik"> Matematik</label>
+      <label><input type="checkbox" name="tutorSubject" value="Sains"> Sains</label>
+      <label><input type="checkbox" name="tutorSubject" value="Pendidikan Islam"> Pendidikan Islam</label>
+    </div></div>
+    <div class="field full"><button class="btn btn-primary" id="saveTutorButton" type="submit">+ Tetapkan Tutor</button><p class="message" id="tutorMessage" role="status"></p></div>
+  </form>
+  <div class="permission-list" id="tutorList"><div class="empty">Sedang memuatkan senarai tutor...</div></div>
+</section>
+
+<section class="panel admin-view" data-admin-view="materials">
+  <h2 id="resourceFormHeading">Tambah Bahan Pembelajaran</h2>
+  <p class="sub">Muat naik fail PDF atau masukkan pautan bahan pembelajaran.</p>
+
+  <form id="resourceForm">
+    <div class="form-grid">
+
+      <div class="field">
+        <label for="formSelect">Tingkatan</label>
+        <select id="formSelect" required>
+          <option value="">Pilih Tingkatan</option>
+          <option>Tingkatan 4</option>
+          <option>Tingkatan 5</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fieldSelect">Subjek / Bidang</label>
+        <select id="fieldSelect" required>
+          <option value="">Pilih subjek atau bidang</option>
+          <optgroup label="Subjek Teras">
+            <option>Bahasa Melayu</option>
+            <option>Bahasa Inggeris</option>
+            <option>Sejarah</option>
+            <option>Matematik</option>
+            <option>Sains</option>
+          </optgroup>
+          <optgroup label="Pendidikan Islam">
+            <option>Al-Quran</option>
+            <option>Hadis</option>
+            <option>Akidah</option>
+            <option>Fiqah</option>
+            <option>Sirah dan Tamadun Islam</option>
+            <option>Akhlak Islamiyyah</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="typeSelect">Jenis Bahan</label>
+        <select id="typeSelect" required>
+          <option value="">Pilih Jenis Bahan</option>
+          <option>Nota</option>
+          <option>Infografik</option>
+          <option>Komik</option>
+          <option>Latihan</option>
+          <option>Kuiz</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="titleInput">Tajuk Bahan</label>
+        <input id="titleInput" type="text" maxlength="150"
+          placeholder="Contoh: Memahami Sunnatullah" required>
+      </div>
+
+      <div class="field full">
+        <label for="descriptionInput">Penerangan (Pilihan)</label>
+        <textarea id="descriptionInput"
+          placeholder="Masukkan penerangan ringkas tentang bahan ini..."></textarea>
+      </div>
+
+      <div class="field full">
+        <label>Sumber Bahan</label>
+        <div class="source-options">
+          <div class="source-option">
+            <input type="radio" name="sourceType" id="sourceUpload"
+              value="upload" checked>
+            <label for="sourceUpload">Muat Naik PDF</label>
+          </div>
+          <div class="source-option">
+            <input type="radio" name="sourceType" id="sourceLink"
+              value="link">
+            <label for="sourceLink">Masukkan Pautan</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field full" id="uploadField">
+        <label for="pdfInput">Fail PDF</label>
+        <input id="pdfInput" type="file" accept=".pdf,application/pdf">
+        <p class="hint">Format PDF sahaja. Saiz maksimum 20 MB bagi setiap fail.</p>
+      </div>
+
+      <div class="field full hidden" id="linkField">
+        <label for="urlInput">Pautan Bahan</label>
+        <input id="urlInput" type="url"
+          placeholder="https://forms.google.com/...">
+        <p class="hint">Contoh: Google Drive, Google Forms atau pautan bahan pembelajaran lain.</p>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" id="saveResourceButton" type="submit">
+        Simpan Bahan
+      </button>
+      <button class="btn btn-secondary hidden" id="cancelEditButton" type="button">
+        Batal
+      </button>
+    </div>
+    <p class="message" id="resourceMessage" role="status"></p>
+  </form>
+</section>
+
+
+<section class="panel admin-view" data-admin-view="schedule" id="classSchedulePanel">
+  <div class="section-heading">
+    <h2>Pengurusan Jadual Kelas</h2>
+    <p>Tambah kelas mingguan. Jadual ini akan digunakan untuk paparan Upcoming Classes dan Live Classes kepada pelajar.</p>
+  </div>
+
+  <form id="classScheduleForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="classSubject">Subjek</label>
+        <select id="classSubject" required>
+          <option value="">Pilih subjek</option>
+          <option>Bahasa Melayu</option>
+          <option>Bahasa Inggeris</option>
+          <option>Sejarah</option>
+          <option>Matematik</option>
+          <option>Sains</option>
+          <option>Pendidikan Islam</option>
+          <option>Lain-lain</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="classTitle">Tajuk / Topik Kelas</label>
+        <input id="classTitle" maxlength="150" placeholder="Contoh: Teknik Menjawab Bab 3" required>
+      </div>
+      <div class="field">
+        <label for="classTutor">Nama Tutor</label>
+        <input id="classTutor" maxlength="100" placeholder="Nama tutor" required>
+      </div>
+      <div class="field">
+        <label for="classMode">Jenis Jadual</label>
+        <select id="classMode"><option value="weekly">Berulang setiap minggu</option><option value="once">Kelas pada tarikh tertentu</option></select>
+      </div>
+      <div class="field" id="classDateField" hidden>
+        <label for="classDate">Tarikh Kelas</label>
+        <input id="classDate" type="date">
+      </div>
+      <div class="field" id="classDayField">
+        <label for="classDay">Hari</label>
+        <select id="classDay" required>
+          <option value="">Pilih hari</option>
+          <option value="1">Isnin</option>
+          <option value="2">Selasa</option>
+          <option value="3">Rabu</option>
+          <option value="4">Khamis</option>
+          <option value="5">Jumaat</option>
+          <option value="6">Sabtu</option>
+          <option value="0">Ahad</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="classStart">Masa Mula</label>
+        <input id="classStart" type="time" required>
+      </div>
+      <div class="field">
+        <label for="classEnd">Masa Tamat</label>
+        <input id="classEnd" type="time" required>
+      </div>
+      <div class="field full">
+        <label for="classMeetingUrl">Pautan (Pilihan — Google Meet, kuiz, nota atau bahan)</label>
+        <input id="classMeetingUrl" type="url" placeholder="https://...">
+      </div>
+      <div class="field full">
+        <label for="classDescription">Penerangan (Pilihan)</label>
+        <textarea id="classDescription" placeholder="Maklumat ringkas tentang kelas..."></textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" id="saveClassButton" type="submit">Tambah Jadual Kelas</button>
+      <button class="btn btn-secondary hidden" id="cancelClassEditButton" type="button">Batal Edit</button>
+    </div>
+    <p class="message" id="classMessage" role="status"></p>
+    <p class="schedule-form-note">Pilih jadual mingguan atau satu tarikh tertentu. Pautan tidak wajib — kelas boleh dijalankan melalui kuiz, nota atau aktiviti lain. Waktu Malaysia (UTC+8).</p>
+  </form>
+</section>
+
+<section class="panel admin-view" data-admin-view="schedule">
+  <div class="section-heading">
+    <h2>Senarai Jadual Kelas</h2>
+    <p>Semak, edit atau nyahaktifkan kelas mingguan yang telah ditetapkan.</p>
+  </div>
+  <div class="toolbar">
+    <input id="classSearchInput" type="search" placeholder="Cari subjek, tajuk atau tutor...">
+    <button class="btn btn-secondary" id="refreshClassesButton" type="button">Muat Semula</button>
+  </div>
+  <div class="materials" id="classSchedulesList">
+    <div class="empty">Sedang memuatkan jadual kelas...</div>
+  </div>
+</section>
+
+<section class="panel admin-view" data-admin-view="telegram" id="telegramSettingsPanel">
+  <div class="section-heading">
+    <h2>Tetapan Mesej Telegram</h2>
+    <p>Ubah ayat peringatan bila-bila masa. Gunakan placeholder yang disediakan supaya maklumat kelas dimasukkan secara automatik.</p>
+  </div>
+  <div class="hint" style="margin-bottom:16px">
+    Placeholder: <code>{subject}</code> subjek · <code>{title}</code> tajuk ·
+    <code>{tutor}</code> tutor · <code>{time}</code> masa ·
+    <code>{reminder}</code> status peringatan · <code>{description}</code> penerangan ·
+    <code>{meeting_url}</code> pautan kelas.
+  </div>
+  <div class="hint" style="margin-bottom:16px">Tetapan masa notifikasi boleh diubah secara berasingan daripada kandungan mesej.</div>
+  <form id="telegramTimingForm" style="margin-bottom:22px">
+    <div class="form-grid">
+      <div class="field">
+        <label for="telegramFirstMinutes">Peringatan pertama (minit sebelum kelas)</label>
+        <input id="telegramFirstMinutes" type="number" min="1" max="1440" value="10" required>
+      </div>
+      <div class="field">
+        <label for="telegramSecondMinutes">Peringatan kedua (minit sebelum kelas)</label>
+        <input id="telegramSecondMinutes" type="number" min="1" max="1440" value="5" required>
+      </div>
+      <div class="field full">
+        <label style="display:flex;align-items:center;gap:10px">
+          <input id="telegramStartEnabled" type="checkbox" checked style="width:auto">
+          Aktifkan notifikasi ketika kelas bermula
+        </label>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" id="saveTelegramTiming" type="submit">Simpan Masa Notifikasi</button>
+    </div>
+    <p class="message" id="telegramTimingMessage" role="status"></p>
+  </form>
+  <form id="telegramTemplateForm">
+    <div class="form-grid">
+      <div class="field full">
+        <label for="telegramTemplate10">Mesej 10 minit sebelum kelas</label>
+        <textarea id="telegramTemplate10" rows="5" required></textarea>
+      </div>
+      <div class="field full">
+        <label for="telegramTemplate5">Mesej 5 minit sebelum kelas</label>
+        <textarea id="telegramTemplate5" rows="5" required></textarea>
+      </div>
+      <div class="field full">
+        <label for="telegramTemplate0">Mesej ketika kelas bermula</label>
+        <textarea id="telegramTemplate0" rows="5" required></textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" id="saveTelegramTemplates" type="submit">Simpan Format Mesej</button>
+      <button class="btn btn-secondary" id="reloadTelegramTemplates" type="button">Muat Semula</button>
+    </div>
+    <p class="message" id="telegramTemplateMessage" role="status"></p>
+  </form>
+  <p class="schedule-form-note">Perubahan disimpan dalam Supabase. Selepas sambungan Edge Function dikemas kini, bot akan menggunakan format terkini secara automatik.</p>
+</section>
+
+<section class="panel admin-view" data-admin-view="materials">
+  <div class="section-heading">
+    <h2>Senarai Bahan Pembelajaran</h2>
+    <p>Urus, cari dan kemas kini semua bahan pembelajaran yang telah dimuat naik.</p>
+  </div>
+
+  <div class="material-category-bar" id="materialCategoryBar" aria-label="Kategori subjek">
+    <button type="button" class="material-category active" data-material-category="all">Semua</button>
+    <button type="button" class="material-category" data-material-category="Bahasa Melayu">BM</button>
+    <button type="button" class="material-category" data-material-category="Bahasa Inggeris">BI</button>
+    <button type="button" class="material-category" data-material-category="Sejarah">Sejarah</button>
+    <button type="button" class="material-category" data-material-category="Matematik">Matematik</button>
+    <button type="button" class="material-category" data-material-category="Sains">Sains</button>
+    <button type="button" class="material-category" data-material-category="Pendidikan Islam">Pendidikan Islam</button>
+  </div>
+  <div class="toolbar">
+    <input id="searchInput" type="search"
+      placeholder="Cari tajuk, tingkatan atau bidang...">
+    <button class="btn btn-secondary" id="refreshButton" type="button">
+      Muat Semula
+    </button>
+  </div>
+
+  <div class="materials" id="materialsList">
+    <div class="empty">Sedang memuatkan bahan...</div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  © 2026 LOCKedInSPM27 · Made by Auni &amp; Rish
+</footer>
+
+</div>
+
+<dialog id="editDialog">
+  <h2 style="margin-bottom:18px">Edit Bahan Pembelajaran</h2>
+
+  <form id="editForm">
+    <div class="modal-fields">
+
+      <div class="field">
+        <label for="editTitle">Tajuk Bahan</label>
+        <input id="editTitle" maxlength="150" required>
+      </div>
+
+      <div class="field">
+        <label for="editDescription">Penerangan</label>
+        <textarea id="editDescription"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="editFormSelect">Tingkatan</label>
+        <select id="editFormSelect">
+          <option>Tingkatan 4</option>
+          <option>Tingkatan 5</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="editFieldSelect">Subjek / Bidang</label>
+        <select id="editFieldSelect">
+          <optgroup label="Subjek Teras">
+            <option>Bahasa Melayu</option><option>Bahasa Inggeris</option>
+            <option>Sejarah</option><option>Matematik</option><option>Sains</option>
+          </optgroup>
+          <optgroup label="Pendidikan Islam">
+            <option>Al-Quran</option><option>Hadis</option><option>Akidah</option>
+            <option>Fiqah</option><option>Sirah dan Tamadun Islam</option><option>Akhlak Islamiyyah</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="editTypeSelect">Jenis Bahan</label>
+        <select id="editTypeSelect">
+          <option>Nota</option>
+          <option>Infografik</option>
+          <option>Komik</option>
+          <option>Latihan</option>
+          <option>Kuiz</option>
+        </select>
+      </div>
+
+      <div class="field" id="editLinkField">
+        <label for="editUrl">Pautan Bahan</label>
+        <input id="editUrl" type="url">
+      </div>
+
+      <p class="hint" id="editSourceHint"></p>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" id="editSaveButton">
+        Simpan Perubahan
+      </button>
+      <button class="btn btn-secondary" type="button" id="closeEditButton">
+        Tutup
+      </button>
+    </div>
+    <p class="message" id="editMessage"></p>
+  </form>
+</dialog>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+const $ = id => document.getElementById(id);
+const BUCKET = 'learning-materials';
+const MAX_SIZE = 20 * 1024 * 1024;
+
+let allMaterials = [];
+let editingItem = null;
+let currentUser = null;
+let myAdminPermissions = { is_super_admin: false, can_approve: false };
+
+function safeText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function validUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function getSourceType() {
+  return document.querySelector(
+    'input[name="sourceType"]:checked'
+  ).value;
+}
+
+function toggleSourceFields() {
+  const type = getSourceType();
+  $('uploadField').classList.toggle('hidden', type !== 'upload');
+  $('linkField').classList.toggle('hidden', type !== 'link');
+  $('pdfInput').required = type === 'upload';
+  $('urlInput').required = type === 'link';
+}
+
+$('sourceUpload').addEventListener('change', toggleSourceFields);
+$('sourceLink').addEventListener('change', toggleSourceFields);
+toggleSourceFields();
+
+// SEMAK AKSES PENTADBIR
+async function checkAdminAccess() {
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      window.location.replace('admin-login.html');
+      return false;
+    }
+
+    const { data: isAdmin, error: adminError } =
+      await supabase.rpc('is_admin');
+
+    if (adminError) throw adminError;
+
+    if (!isAdmin) {
+      await supabase.auth.signOut();
+      window.location.replace('admin-login.html');
+      return false;
+    }
+
+    currentUser = sessionData.session.user;
+    const { data: permissionData, error: permissionError } =
+      await supabase.rpc('get_my_admin_permissions');
+    if (permissionError) throw permissionError;
+    myAdminPermissions = permissionData || { is_super_admin:false, can_approve:false };
+
+    $('loading').classList.add('hidden');
+    $('dashboard').classList.remove('hidden');
+    return true;
+
+  } catch (error) {
+    $('loading').textContent =
+      'Tidak dapat mengesahkan akses pentadbir: ' + error.message;
+    console.error(error);
+    return false;
+  }
+}
+
+// PERMOHONAN PENTADBIR
+async function loadRequests() {
+  $('requestList').innerHTML =
+    '<div class="empty">Sedang memuatkan...</div>';
+
+  const { data, error } = await supabase
+    .from('admin_requests')
+    .select('user_id, email, status, created_at')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('dashboardMessage').textContent =
+      'Gagal memuatkan permohonan: ' + error.message;
+    return;
+  }
+
+  const pending = data.filter(item => item.status === 'pending');
+
+  $('totalRequests').textContent = data.length;
+  $('pendingRequests').textContent = pending.length;
+  $('requestList').innerHTML = '';
+
+  if (!data.length) {
+    $('requestList').innerHTML =
+      '<div class="empty">Tiada permohonan pentadbir buat masa ini.</div>';
+    return;
+  }
+
+  data.forEach(request => {
+    const card = document.createElement('article');
+    card.className = 'request-card';
+
+    const top = document.createElement('div');
+    top.className = 'request-top';
+
+    const email = document.createElement('strong');
+    email.className = 'request-email';
+    email.textContent = request.email;
+
+    const status = document.createElement('span');
+    status.className = 'status';
+    status.textContent = request.status.toUpperCase();
+
+    top.append(email, status);
+
+    const date = document.createElement('p');
+    date.className = 'request-date';
+    date.textContent =
+      'Dihantar: ' + new Date(request.created_at).toLocaleString('ms-MY');
+
+    card.append(top, date);
+
+    if (request.status === 'pending' && myAdminPermissions.can_approve) {
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+
+      const approve = document.createElement('button');
+      approve.className = 'approve';
+      approve.textContent = 'Luluskan';
+
+      const reject = document.createElement('button');
+      reject.className = 'reject';
+      reject.textContent = 'Tolak';
+
+      approve.addEventListener('click', () =>
+        updateRequest(request.user_id, 'approve_admin_request', approve, reject)
+      );
+
+      reject.addEventListener('click', () =>
+        updateRequest(request.user_id, 'reject_admin_request', approve, reject)
+      );
+
+      actions.append(approve, reject);
+      card.append(actions);
+    } else if (request.status === 'pending') {
+      const note = document.createElement('p');
+      note.className = 'request-date';
+      note.textContent = 'Anda boleh melihat permohonan ini, tetapi tiada kebenaran untuk meluluskan atau menolak.';
+      card.append(note);
+    }
+
+    $('requestList').append(card);
+  });
+}
+
+async function updateRequest(userId, functionName, approve, reject) {
+  const action = functionName === 'approve_admin_request' ? 'luluskan' : 'tolak';
+
+  if (!confirm(`Awak pasti mahu ${action} permohonan pentadbir ini?`)) return;
+
+  approve.disabled = true;
+  reject.disabled = true;
+  $('dashboardMessage').textContent = 'Sedang mengemas kini permohonan...';
+
+  const { error } = await supabase.rpc(functionName, {
+    p_user_id: userId
+  });
+
+  if (error) {
+    $('dashboardMessage').textContent = error.message;
+    approve.disabled = false;
+    reject.disabled = false;
+    return;
+  }
+
+  $('dashboardMessage').textContent =
+    `Permohonan berjaya ${action === 'luluskan' ? 'diluluskan' : 'ditolak'}.`;
+
+  await loadRequests();
+}
+
+// PENGURUSAN KEBENARAN APPROVER
+async function loadAdminApprovers() {
+  const list = $('permissionList');
+  if (!myAdminPermissions.is_super_admin) return;
+  list.innerHTML = '<div class="empty">Sedang memuatkan senarai...</div>';
+  const { data, error } = await supabase.rpc('list_admin_approvers');
+  if (error) {
+    list.innerHTML = '<div class="empty">Gagal memuatkan senarai: ' + safeText(error.message) + '</div>';
+    return;
+  }
+  list.innerHTML = '';
+  if (!data || !data.length) {
+    list.innerHTML = '<div class="empty">Belum ada approver tambahan.</div>';
+    return;
+  }
+  data.forEach(person => {
+    const item = document.createElement('article');
+    item.className = 'permission-item';
+    const info = document.createElement('div');
+    const email = document.createElement('div');
+    email.className = 'permission-email';
+    email.textContent = person.email || 'Email tidak tersedia';
+    const role = document.createElement('span');
+    role.className = 'permission-role';
+    role.textContent = person.is_super_admin ? 'Super Admin · Akses kekal' : 'Admin · ' + (person.can_approve ? 'Boleh meluluskan permohonan' : 'Tiada kebenaran meluluskan');
+    info.append(email, role);
+    item.append(info);
+    if (!person.is_super_admin) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-danger';
+      button.textContent = 'Tarik Kebenaran';
+      button.addEventListener('click', () => revokeApproverPermission(person.user_id, button));
+      item.append(button);
+    }
+    list.append(item);
+  });
+}
+
+$('permissionForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!myAdminPermissions.is_super_admin) return;
+  const email = $('permissionEmail').value.trim().toLowerCase();
+  const button = $('grantPermissionButton');
+  button.disabled = true;
+  $('permissionMessage').textContent = 'Sedang memberikan kebenaran...';
+  const { error } = await supabase.rpc('set_admin_approver', { p_email: email });
+  button.disabled = false;
+  if (error) {
+    $('permissionMessage').textContent = 'Gagal memberikan kebenaran: ' + error.message;
+    return;
+  }
+  $('permissionForm').reset();
+  $('permissionMessage').textContent = 'Kebenaran meluluskan berjaya diberikan.';
+  await loadAdminApprovers();
+});
+
+async function revokeApproverPermission(userId, button) {
+  if (!confirm('Tarik balik kebenaran meluluskan untuk admin ini?')) return;
+  button.disabled = true;
+  const { error } = await supabase.rpc('remove_admin_approver', { p_user_id: userId });
+  if (error) {
+    $('permissionMessage').textContent = 'Gagal menarik balik kebenaran: ' + error.message;
+    button.disabled = false;
+    return;
+  }
+  $('permissionMessage').textContent = 'Kebenaran berjaya ditarik balik.';
+  await loadAdminApprovers();
+}
+
+function setupPermissionPanel() {
+  if (myAdminPermissions.is_super_admin) {
+    $('permissionPanel').classList.remove('hidden');
+    $('myRoleLabel').textContent = 'Super Admin';
+    $('myRoleDescription').textContent = 'Anda boleh meluluskan permohonan dan mengurus kebenaran approver lain.';
+    return loadAdminApprovers();
+  }
+  $('myRoleLabel').textContent = myAdminPermissions.can_approve ? 'Admin · Approver' : 'Admin biasa';
+  $('myRoleDescription').textContent = myAdminPermissions.can_approve
+    ? 'Anda boleh meluluskan dan menolak permohonan pentadbir.'
+    : 'Anda boleh mengurus bahan dan jadual, tetapi tidak boleh meluluskan permohonan.';
+  return Promise.resolve();
+}
+
+// SENARAI BAHAN PEMBELAJARAN
+async function loadMaterials() {
+  $('materialsList').innerHTML =
+    '<div class="empty">Sedang memuatkan bahan...</div>';
+
+  const { data, error } = await supabase
+    .from('learning_materials')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('materialsList').innerHTML =
+      '<div class="empty">Gagal memuatkan bahan: ' +
+      safeText(error.message) + '</div>';
+    return;
+  }
+
+  allMaterials = data || [];
+  renderMaterials();
+}
+
+function getMaterialUrl(item) {
+  if (item.source_type === 'link') return item.external_url;
+  if (!item.file_path) return '';
+
+  return supabase.storage
+    .from(BUCKET)
+    .getPublicUrl(item.file_path).data.publicUrl;
+}
+
+let activeMaterialCategory = 'all';
+const SUBJECT_CATEGORIES = [
+  { key:'Bahasa Melayu', label:'Bahasa Melayu', match:['Bahasa Melayu','BM'] },
+  { key:'Bahasa Inggeris', label:'Bahasa Inggeris', match:['Bahasa Inggeris','BI'] },
+  { key:'Sejarah', label:'Sejarah', match:['Sejarah'] },
+  { key:'Matematik', label:'Matematik', match:['Matematik'] },
+  { key:'Sains', label:'Sains', match:['Sains'] },
+  { key:'Pendidikan Islam', label:'Pendidikan Islam', match:['Al-Quran','Hadis','Akidah','Fiqah','Sirah dan Tamadun Islam','Akhlak Islamiyyah','Pendidikan Islam'] }
+];
+function getSubjectCategory(field) {
+  const value = String(field || '').trim().toLowerCase();
+  return SUBJECT_CATEGORIES.find(category =>
+    category.match.some(match => value === match.toLowerCase() || value.startsWith(match.toLowerCase() + ' -') || value.startsWith(match.toLowerCase() + ' ·'))
+  )?.key || 'Pendidikan Islam';
+}
+function renderMaterials() {
+  const query = $('searchInput').value.trim().toLowerCase();
+  const filtered = allMaterials.filter(item => {
+    const matchesQuery = [item.title,item.form,item.field,item.resource_type,item.description]
+      .join(' ').toLowerCase().includes(query);
+    const matchesCategory = activeMaterialCategory === 'all' || getSubjectCategory(item.field) === activeMaterialCategory;
+    return matchesQuery && matchesCategory;
+  });
+
+  const list = $('materialsList');
+  list.innerHTML = '';
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">Tiada bahan dalam kategori ini.</div>';
+    return;
+  }
+
+  const grouped = activeMaterialCategory === 'all'
+    ? SUBJECT_CATEGORIES.map(category => ({...category, items:filtered.filter(item => getSubjectCategory(item.field) === category.key)})).filter(group => group.items.length)
+    : [{label:SUBJECT_CATEGORIES.find(c => c.key === activeMaterialCategory)?.label || activeMaterialCategory, items:filtered}];
+
+  grouped.forEach(group => {
+    const section = document.createElement('section');
+    section.className = 'material-subject-group';
+    const heading = document.createElement('div');
+    heading.className = 'material-subject-heading';
+    const title = document.createElement('h3');
+    title.textContent = group.label;
+    const count = document.createElement('span');
+    count.textContent = `${group.items.length} bahan`;
+    heading.append(title,count);
+    section.append(heading);
+
+    group.items.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'material';
+      const info = document.createElement('div');
+      const title = document.createElement('h3');
+      title.textContent = item.title;
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = `${item.form} · ${item.field} · ${item.resource_type}`;
+      const source = document.createElement('span');
+      source.className = 'badge';
+      source.textContent = item.source_type === 'link' ? 'PAUTAN LUAR' : 'FAIL PDF';
+      info.append(title,meta,source);
+      if (item.description) {
+        const desc = document.createElement('p'); desc.className='meta'; desc.textContent=item.description; info.append(desc);
+      }
+      const actions = document.createElement('div'); actions.className='material-actions';
+      const url = getMaterialUrl(item);
+      const open = document.createElement('a'); open.className='btn btn-secondary';
+      open.textContent = item.source_type === 'link' ? 'Buka Pautan ↗' : 'Lihat PDF ↗';
+      open.href=url || '#'; open.target='_blank'; open.rel='noopener noreferrer';
+      if (!url) open.addEventListener('click',event=>event.preventDefault());
+      const edit=document.createElement('button'); edit.className='btn btn-secondary'; edit.textContent='Edit'; edit.addEventListener('click',()=>openEdit(item));
+      const del=document.createElement('button'); del.className='btn btn-danger'; del.textContent='Padam'; del.addEventListener('click',()=>deleteMaterial(item,del));
+      actions.append(open,edit,del); card.append(info,actions); section.append(card);
+    });
+    list.append(section);
+  });
+}
+
+$('materialCategoryBar').addEventListener('click', event => {
+  const button = event.target.closest('[data-material-category]');
+  if (!button) return;
+  activeMaterialCategory = button.dataset.materialCategory;
+  document.querySelectorAll('[data-material-category]').forEach(tab => tab.classList.toggle('active', tab === button));
+  renderMaterials();
+});
+
+// TAMBAH BAHAN
+$('resourceForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const button = $('saveResourceButton');
+  const message = $('resourceMessage');
+  const sourceType = getSourceType();
+
+  const title = $('titleInput').value.trim();
+  const description = $('descriptionInput').value.trim();
+  const form = $('formSelect').value;
+  const field = $('fieldSelect').value;
+  const resourceType = $('typeSelect').value;
+
+  if (!title || !form || !field || !resourceType) {
+    message.textContent = 'Sila lengkapkan semua maklumat wajib.';
+    return;
+  }
+
+  let file = null;
+  let externalUrl = null;
+
+  if (sourceType === 'upload') {
+    file = $('pdfInput').files[0];
+
+    if (!file) {
+      message.textContent = 'Sila pilih fail PDF.';
+      return;
+    }
+
+    if (
+      file.type !== 'application/pdf' &&
+      !file.name.toLowerCase().endsWith('.pdf')
+    ) {
+      message.textContent = 'Fail mestilah dalam format PDF.';
+      return;
+    }
+
+    if (file.size > MAX_SIZE) {
+      message.textContent = 'Saiz PDF melebihi had 20 MB.';
+      return;
+    }
+
+  } else {
+    externalUrl = $('urlInput').value.trim();
+
+    if (!validUrl(externalUrl)) {
+      message.textContent = 'Sila masukkan pautan HTTP atau HTTPS yang sah.';
+      return;
+    }
+  }
+
+  button.disabled = true;
+  message.textContent = 'Sedang menyimpan bahan...';
+
+  let uploadedPath = null;
+
+  try {
+    let filePath = null;
+
+    if (sourceType === 'upload') {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+      uploadedPath =
+        `${form.replaceAll(' ','-')}/${field.replaceAll(' ','-')}/${resourceType}/${crypto.randomUUID()}-${safeName}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from(BUCKET)
+        .upload(uploadedPath, file, {
+          contentType: 'application/pdf',
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+      filePath = uploadedPath;
+    }
+
+    const record = {
+      title,
+      form,
+      field,
+      resource_type: resourceType,
+      description: description || null,
+      source_type: sourceType,
+      file_path: filePath,
+      external_url: externalUrl
+    };
+
+    const { error: insertError } = await supabase
+      .from('learning_materials')
+      .insert(record);
+
+    if (insertError) throw insertError;
+
+    message.textContent = 'Bahan berjaya disimpan!';
+    $('resourceForm').reset();
+    $('sourceUpload').checked = true;
+    toggleSourceFields();
+
+    await loadMaterials();
+
+  } catch (error) {
+    if (uploadedPath) {
+      await supabase.storage.from(BUCKET).remove([uploadedPath]);
+    }
+
+    message.textContent = 'Gagal menyimpan bahan: ' + error.message;
+    console.error(error);
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// EDIT BAHAN
+function openEdit(item) {
+  editingItem = item;
+
+  $('editTitle').value = item.title || '';
+  $('editDescription').value = item.description || '';
+  $('editFormSelect').value = item.form;
+  $('editFieldSelect').value = item.field;
+  $('editTypeSelect').value = item.resource_type;
+  $('editUrl').value = item.external_url || '';
+
+  const isLink = item.source_type === 'link';
+
+  $('editLinkField').classList.toggle('hidden', !isLink);
+
+  $('editSourceHint').textContent = isLink
+    ? 'Jenis sumber: Pautan. Awak boleh ubah pautan di atas.'
+    : 'Jenis sumber: PDF. Untuk menggantikan fail, padam bahan ini dan muat naik semula.';
+
+  $('editMessage').textContent = '';
+  $('editDialog').showModal();
+}
+
+$('editForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!editingItem) return;
+
+  const button = $('editSaveButton');
+  button.disabled = true;
+  $('editMessage').textContent = 'Sedang menyimpan perubahan...';
+
+  const updates = {
+    title: $('editTitle').value.trim(),
+    description: $('editDescription').value.trim() || null,
+    form: $('editFormSelect').value,
+    field: $('editFieldSelect').value,
+    resource_type: $('editTypeSelect').value
+  };
+
+  if (editingItem.source_type === 'link') {
+    const url = $('editUrl').value.trim();
+
+    if (!validUrl(url)) {
+      $('editMessage').textContent = 'Pautan tidak sah.';
+      button.disabled = false;
+      return;
+    }
+
+    updates.external_url = url;
+  }
+
+  const { error } = await supabase
+    .from('learning_materials')
+    .update(updates)
+    .eq('id', editingItem.id);
+
+  button.disabled = false;
+
+  if (error) {
+    $('editMessage').textContent = 'Gagal: ' + error.message;
+    return;
+  }
+
+  $('editDialog').close();
+  editingItem = null;
+  await loadMaterials();
+});
+
+$('closeEditButton').addEventListener('click', () => {
+  $('editDialog').close();
+  editingItem = null;
+});
+
+// PADAM BAHAN
+async function deleteMaterial(item, button) {
+  const confirmed = confirm(`Awak pasti mahu padam "${item.title}"?`);
+  if (!confirmed) return;
+
+  button.disabled = true;
+
+  try {
+    const { error: rowError } = await supabase
+      .from('learning_materials')
+      .delete()
+      .eq('id', item.id);
+
+    if (rowError) throw rowError;
+
+    if (item.source_type !== 'link' && item.file_path) {
+      const { error: fileError } = await supabase.storage
+        .from(BUCKET)
+        .remove([item.file_path]);
+
+      if (fileError) {
+        alert(
+          'Rekod berjaya dipadam tetapi fail PDF gagal dipadam: ' +
+          fileError.message
+        );
+      }
+    }
+
+    await loadMaterials();
+
+  } catch (error) {
+    alert('Gagal memadam bahan: ' + error.message);
+    button.disabled = false;
+  }
+}
+
+// BUTANG DAN CARIAN
+$('searchInput').addEventListener('input', renderMaterials);
+$('refreshButton').addEventListener('click', loadMaterials);
+
+$('logoutButton').addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    $('dashboardMessage').textContent = error.message;
+    return;
+  }
+
+  window.location.replace('admin-login.html');
+});
+
+
+// JADUAL KELAS MINGGUAN
+const DAY_NAMES = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+let allClassSchedules = [];
+let editingClassId = null;
+
+function formatTime(value) {
+  if (!value) return '';
+  return value.slice(0,5);
+}
+function classDayName(value) {
+  return DAY_NAMES[Number(value)] || '';
+}
+function resetClassForm() {
+  $('classScheduleForm').reset();
+  editingClassId = null;
+  $('saveClassButton').textContent = 'Tambah Jadual Kelas';
+  $('classMode').value = 'weekly'; $('classDate').value = ''; $('classDateField').hidden = true; $('classDayField').hidden = false; $('classDay').required = true; $('classDate').required = false;
+  $('cancelClassEditButton').classList.add('hidden');
+}
+function renderClassSchedules() {
+  const query = $('classSearchInput').value.trim().toLowerCase();
+  const list = $('classSchedulesList');
+  const filtered = allClassSchedules.filter(item =>
+    [item.subject,item.title,item.tutor,item.description,item.class_date || classDayName(item.day_of_week)]
+      .join(' ').toLowerCase().includes(query)
+  );
+  list.innerHTML = '';
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">Tiada jadual kelas dijumpai.</div>';
+    return;
+  }
+  filtered.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'schedule-card';
+    const info = document.createElement('div');
+    const title = document.createElement('h3');
+    title.textContent = `${item.subject} — ${item.title}`;
+    const meta = document.createElement('p');
+    meta.className = 'meta';
+    meta.textContent = `${item.class_date ? new Date(item.class_date+'T00:00:00').toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) : classDayName(item.day_of_week)+' · Berulang mingguan'} · ${formatTime(item.start_time)}–${formatTime(item.end_time)} · Tutor: ${item.tutor}`;
+    const desc = document.createElement('p');
+    desc.className = 'meta';
+    desc.textContent = item.description || 'Tiada penerangan tambahan.';
+    const status = document.createElement('span');
+    status.className = 'schedule-status' + (item.is_active ? '' : ' off');
+    status.textContent = item.is_active ? (item.class_date ? 'AKTIF · TARIKH TERTENTU' : 'AKTIF · BERULANG MINGGUAN') : 'DINYAHAKTIFKAN';
+    info.append(title,meta,desc,status);
+
+    const actions = document.createElement('div');
+    actions.className = 'schedule-card-actions';
+    const open = item.meeting_url ? document.createElement('a') : null;
+    if (open) { open.className = 'btn btn-secondary'; open.textContent = 'Buka pautan ↗'; open.href = item.meeting_url; open.target = '_blank'; open.rel = 'noopener noreferrer'; }
+    const edit = document.createElement('button');
+    edit.className = 'btn btn-secondary';
+    edit.textContent = 'Edit';
+    edit.type = 'button';
+    edit.addEventListener('click', () => editClassSchedule(item));
+    const toggle = document.createElement('button');
+    toggle.className = 'btn btn-secondary';
+    toggle.textContent = item.is_active ? 'Nyahaktif' : 'Aktifkan';
+    toggle.type = 'button';
+    toggle.addEventListener('click', () => toggleClassSchedule(item,toggle));
+    const del = document.createElement('button');
+    del.className = 'btn btn-danger';
+    del.textContent = 'Padam';
+    del.type = 'button';
+    del.addEventListener('click', () => deleteClassSchedule(item,del));
+    if (open) actions.append(open);
+    actions.append(edit,toggle,del);
+    card.append(info,actions);
+    list.append(card);
+  });
+}
+
+async function loadClassSchedules() {
+  $('classSchedulesList').innerHTML = '<div class="empty">Sedang memuatkan jadual...</div>';
+  const {data,error} = await supabase.from('class_schedules').select('*')
+    .order('day_of_week',{ascending:true}).order('start_time',{ascending:true});
+  if (error) {
+    $('classSchedulesList').innerHTML =
+      '<div class="empty">Gagal memuatkan jadual. Pastikan jadual class_schedules telah dicipta dalam Supabase. ' +
+      safeText(error.message) + '</div>';
+    return;
+  }
+  allClassSchedules = data || [];
+  renderClassSchedules();
+}
+
+function editClassSchedule(item) {
+  editingClassId = item.id;
+  $('classSubject').value = item.subject || '';
+  $('classTitle').value = item.title || '';
+  $('classTutor').value = item.tutor || '';
+  $('classMode').value = item.class_date ? 'once' : 'weekly';
+  $('classDate').value = item.class_date || '';
+  $('classDateField').hidden = !item.class_date; $('classDayField').hidden = !!item.class_date;
+  $('classDate').required = !!item.class_date; $('classDay').required = !item.class_date;
+  $('classDay').value = String(item.day_of_week ?? '');
+  $('classStart').value = formatTime(item.start_time);
+  $('classEnd').value = formatTime(item.end_time);
+  $('classMeetingUrl').value = item.meeting_url || '';
+  $('classDescription').value = item.description || '';
+  $('saveClassButton').textContent = 'Simpan Perubahan';
+  $('cancelClassEditButton').classList.remove('hidden');
+  $('classSchedulePanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+async function toggleClassSchedule(item,button) {
+  button.disabled = true;
+  const {error} = await supabase.from('class_schedules')
+    .update({is_active:!item.is_active}).eq('id',item.id);
+  if (error) {
+    $('classMessage').textContent = 'Gagal mengemas kini status: ' + error.message;
+    button.disabled = false;
+    return;
+  }
+  $('classMessage').textContent = 'Status jadual berjaya dikemas kini.';
+  await loadClassSchedules();
+}
+
+async function deleteClassSchedule(item,button) {
+  if (!confirm(`Padam jadual "${item.subject} — ${item.title}"?`)) return;
+  button.disabled = true;
+  const {error} = await supabase.from('class_schedules').delete().eq('id',item.id);
+  if (error) {
+    $('classMessage').textContent = 'Gagal memadam jadual: ' + error.message;
+    button.disabled = false;
+    return;
+  }
+  $('classMessage').textContent = 'Jadual berjaya dipadam.';
+  await loadClassSchedules();
+}
+
+$('classScheduleForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = $('saveClassButton');
+  const message = $('classMessage');
+  const start = $('classStart').value;
+  const end = $('classEnd').value;
+  const meetingUrl = $('classMeetingUrl').value.trim();
+  const mode = $('classMode').value;
+  const classDate = $('classDate').value;
+
+  if (end <= start) {
+    message.textContent = 'Masa tamat mestilah selepas masa mula. Untuk kelas yang melangkaui tengah malam, tetapkan sesi berasingan.';
+    return;
+  }
+  if (meetingUrl && !validUrl(meetingUrl)) {
+    message.textContent = 'Pautan mestilah URL HTTP atau HTTPS yang sah, atau biarkan kosong.';
+    return;
+  }
+  if (mode === 'once' && !classDate) { message.textContent = 'Sila pilih tarikh kelas.'; return; }
+
+  const record = {
+    subject:$('classSubject').value,
+    title:$('classTitle').value.trim(),
+    tutor:$('classTutor').value.trim(),
+    day_of_week: mode === 'once' ? new Date(classDate + 'T00:00:00').getDay() : Number($('classDay').value),
+    class_date: mode === 'once' ? classDate : null,
+    start_time:start,
+    end_time:end,
+    meeting_url:meetingUrl || null,
+    description:$('classDescription').value.trim() || null,
+    is_active:true
+  };
+  button.disabled = true;
+  message.textContent = 'Sedang menyimpan jadual...';
+  try {
+    const query = editingClassId
+      ? supabase.from('class_schedules').update(record).eq('id',editingClassId)
+      : supabase.from('class_schedules').insert(record);
+    const {error} = await query;
+    if (error) throw error;
+    message.textContent = editingClassId
+      ? 'Perubahan jadual berjaya disimpan.'
+      : 'Jadual kelas berjaya ditambah.';
+    resetClassForm();
+    await loadClassSchedules();
+  } catch(error) {
+    message.textContent = 'Gagal menyimpan jadual: ' + error.message;
+    console.error(error);
+  } finally {
+    button.disabled = false;
+  }
+});
+$('classMode').addEventListener('change', () => {
+  const once = $('classMode').value === 'once';
+  $('classDateField').hidden = !once; $('classDayField').hidden = once;
+  $('classDate').required = once; $('classDay').required = !once;
+});
+$('cancelClassEditButton').addEventListener('click',resetClassForm);
+$('classSearchInput').addEventListener('input',renderClassSchedules);
+$('refreshClassesButton').addEventListener('click',loadClassSchedules);
+
+
+// PENGURUSAN TUTOR
+async function loadTutors(){
+  const list=$('tutorList'); list.innerHTML='<div class="empty">Memuatkan tutor...</div>';
+  const {data,error}=await supabase.from('tutor_assignments').select('*').order('display_name');
+  if(error){list.innerHTML='<div class="empty">Gagal memuatkan tutor: '+safeText(error.message)+'</div>';return;}
+  if(!data?.length){list.innerHTML='<div class="empty">Belum ada tutor ditetapkan.</div>';return;}
+  list.innerHTML='';
+  data.forEach(t=>{
+    const item=document.createElement('div');item.className='permission-item';
+    const info=document.createElement('div');
+    const name=document.createElement('div');name.className='permission-email';name.textContent=t.display_name+' · '+t.email;
+    const role=document.createElement('span');role.className='permission-role';role.textContent=(t.subjects||[]).join(', ')+' · '+(t.is_active?'Aktif':'Tidak aktif');
+    info.append(name,role);
+    const actions=document.createElement('div');actions.className='schedule-card-actions';
+    const toggle=document.createElement('button');toggle.className='btn btn-secondary';toggle.textContent=t.is_active?'Nyahaktifkan':'Aktifkan';
+    toggle.addEventListener('click',async()=>{toggle.disabled=true;const {error}=await supabase.from('tutor_assignments').update({is_active:!t.is_active}).eq('id',t.id);if(error)alert(error.message);await loadTutors();});
+    const del=document.createElement('button');del.className='btn btn-danger';del.textContent='Padam';
+    del.addEventListener('click',async()=>{if(!confirm('Padam tugasan tutor ini?'))return;del.disabled=true;const {error}=await supabase.from('tutor_assignments').delete().eq('id',t.id);if(error)alert(error.message);await loadTutors();});
+    actions.append(toggle,del);item.append(info,actions);list.append(item);
+  });
+}
+$('tutorAssignForm').addEventListener('submit',async e=>{
+  e.preventDefault();const subjects=[...document.querySelectorAll('input[name="tutorSubject"]:checked')].map(x=>x.value);
+  if(!subjects.length){$('tutorMessage').textContent='Pilih sekurang-kurangnya satu subjek.';return;}
+  const button=$('saveTutorButton');button.disabled=true;$('tutorMessage').textContent='Menyimpan...';
+  const record={email:$('tutorEmail').value.trim().toLowerCase(),display_name:$('tutorName').value.trim(),subjects,is_active:true};
+  const {error}=await supabase.from('tutor_assignments').upsert(record,{onConflict:'email'});
+  button.disabled=false;
+  if(error){$('tutorMessage').textContent='Gagal: '+error.message;return;}
+  $('tutorMessage').textContent='Tutor berjaya ditetapkan.';$('tutorAssignForm').reset();await loadTutors();
+});
+
+// TETAPAN FORMAT NOTIFIKASI TELEGRAM
+const defaultTelegramTemplates = {
+  10: '🔔 <b>PERINGATAN KELAS</b>\\n\\n📚 Subjek: {subject}\\n📝 Kelas: {title}\\n👨‍🏫 Tutor: {tutor}\\n⏰ Masa: {time}\\n\\n⏳ Kelas akan bermula dalam 10 minit lagi!\\n{description}\\n{meeting_url}',
+  5: '🔔 <b>PERINGATAN KELAS</b>\\n\\n📚 Subjek: {subject}\\n📝 Kelas: {title}\\n👨‍🏫 Tutor: {tutor}\\n⏰ Masa: {time}\\n\\n⚡ Kelas akan bermula dalam 5 minit lagi!\\n{description}\\n{meeting_url}',
+  0: '🟢 <b>KELAS BERMULA SEKARANG</b>\\n\\n📚 Subjek: {subject}\\n📝 Kelas: {title}\\n👨‍🏫 Tutor: {tutor}\\n⏰ Masa: {time}\\n\\nKelas telah bermula. Jom sertai!\\n{description}\\n{meeting_url}'
+};
+
+async function loadTelegramTiming() {
+  const message = $('telegramTimingMessage');
+  message.textContent = 'Memuatkan tetapan masa...';
+  const { data, error } = await supabase
+    .from('telegram_reminder_settings')
+    .select('first_minutes, second_minutes, start_enabled')
+    .eq('id', 1)
+    .maybeSingle();
+  if (error) {
+    message.textContent = 'Gagal memuatkan tetapan masa. Jalankan SQL tambahan dahulu: ' + error.message;
+    return;
+  }
+  $('telegramFirstMinutes').value = data?.first_minutes ?? 10;
+  $('telegramSecondMinutes').value = data?.second_minutes ?? 5;
+  $('telegramStartEnabled').checked = data?.start_enabled ?? true;
+  message.textContent = 'Tetapan masa berjaya dimuatkan.';
+}
+
+$('telegramTimingForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const first = Number($('telegramFirstMinutes').value);
+  const second = Number($('telegramSecondMinutes').value);
+  const button = $('saveTelegramTiming');
+  const message = $('telegramTimingMessage');
+  if (!Number.isInteger(first) || !Number.isInteger(second) || first < 1 || first > 1440 || second < 1 || second > 1440 || first === second) {
+    message.textContent = 'Masukkan dua masa berbeza antara 1 hingga 1440 minit.';
+    return;
+  }
+  button.disabled = true;
+  message.textContent = 'Menyimpan tetapan masa...';
+  const { error } = await supabase.from('telegram_reminder_settings').upsert({
+    id: 1,
+    first_minutes: first,
+    second_minutes: second,
+    start_enabled: $('telegramStartEnabled').checked
+  }, { onConflict: 'id' });
+  button.disabled = false;
+  message.textContent = error ? 'Gagal menyimpan: ' + error.message : 'Masa notifikasi berjaya disimpan.';
+});
+
+async function loadTelegramTemplates() {
+  const message = $('telegramTemplateMessage');
+  message.textContent = 'Memuatkan format mesej...';
+  const { data, error } = await supabase
+    .from('telegram_message_templates')
+    .select('reminder_minutes, template');
+  if (error) {
+    message.textContent = 'Gagal memuatkan. Pastikan SQL tetapan Telegram telah dijalankan: ' + error.message;
+    return;
+  }
+  const templates = { ...defaultTelegramTemplates };
+  (data || []).forEach(row => { templates[row.reminder_minutes] = row.template; });
+  $('telegramTemplate10').value = templates[10];
+  $('telegramTemplate5').value = templates[5];
+  $('telegramTemplate0').value = templates[0];
+  message.textContent = 'Format mesej berjaya dimuatkan.';
+}
+
+$('telegramTemplateForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = $('saveTelegramTemplates');
+  button.disabled = true;
+  $('telegramTemplateMessage').textContent = 'Menyimpan format mesej...';
+  const rows = [
+    { reminder_minutes: 10, template: $('telegramTemplate10').value },
+    { reminder_minutes: 5, template: $('telegramTemplate5').value },
+    { reminder_minutes: 0, template: $('telegramTemplate0').value }
+  ];
+  const { error } = await supabase
+    .from('telegram_message_templates')
+    .upsert(rows, { onConflict: 'reminder_minutes' });
+  button.disabled = false;
+  if (error) {
+    $('telegramTemplateMessage').textContent = 'Gagal menyimpan: ' + error.message;
+    return;
+  }
+  $('telegramTemplateMessage').textContent = 'Format mesej berjaya disimpan.';
+});
+
+$('reloadTelegramTemplates').addEventListener('click', loadTelegramTemplates);
+
+// MULAKAN PANEL PENTADBIR
+if (await checkAdminAccess()) {
+  await Promise.all([
+    setupPermissionPanel(),
+    loadRequests(),
+    loadMaterials(),
+    loadClassSchedules(),
+    loadTutors(),
+    loadTelegramTemplates(),
+    loadTelegramTiming()
+  ]);
+}
+</script>
+
+
+<script>
+// Paparan kategori admin: tukar panel di tempat yang sama, bukan scroll ke bawah.
+(() => {
+  const tabs = [...document.querySelectorAll('[data-admin-tab]')];
+  const views = [...document.querySelectorAll('[data-admin-view]')];
+  const permissionPanel = document.getElementById('permissionPanel');
+  const permissionTab = tabs.find(tab => tab.dataset.adminTab === 'permissions');
+  if (!tabs.length || !views.length) return;
+
+  function syncPermissionTab() {
+    if (!permissionTab || !permissionPanel) return;
+    const unavailable = permissionPanel.classList.contains('hidden');
+    permissionTab.hidden = unavailable;
+    if (unavailable && permissionTab.classList.contains('active')) activateAdminTab('overview');
+  }
+
+  function activateAdminTab(name) {
+    tabs.forEach(tab => {
+      const active = tab.dataset.adminTab === name;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    views.forEach(view => view.classList.toggle('active', view.dataset.adminView === name));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tabs.forEach(tab => tab.addEventListener('click', () => activateAdminTab(tab.dataset.adminTab)));
+  syncPermissionTab();
+  if (permissionPanel && permissionTab) {
+    new MutationObserver(syncPermissionTab).observe(permissionPanel, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+
+</body>
+</html>

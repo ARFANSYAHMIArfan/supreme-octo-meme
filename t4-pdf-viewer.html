@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Viewer | LOCKedInSPM27</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .viewer-hero {
+            padding: 45px 8%;
+            background: linear-gradient(135deg, #18382D, #285443);
+            border-bottom: 1px solid rgba(169,189,174,.15);
+        }
+
+        .viewer-hero-content {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .viewer-hero .eyebrow {
+            color: #A9BDAE;
+            letter-spacing: 2px;
+            font-size: 11px;
+            margin-bottom: 13px;
+        }
+
+        .viewer-hero h1 {
+            color: #E8EEE8;
+            font-size: clamp(25px,4vw,38px);
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .viewer-hero p {
+            color: #C3D0C7;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .viewer-container {
+            max-width: 1200px;
+            margin: 35px auto 60px;
+            padding: 0 4%;
+        }
+
+        .viewer-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: #18382D;
+            border: 1px solid rgba(169,189,174,.2);
+            border-radius: 13px 13px 0 0;
+            padding: 16px 20px;
+        }
+
+        .toolbar-title {
+            color: #E8EEE8;
+            font-size: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 14px;
+            border: 1px solid rgba(169,189,174,.3);
+            border-radius: 8px;
+            background: transparent;
+            color: #E8EEE8;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .toolbar-button:hover {
+            background: #285443;
+            border-color: #A9BDAE;
+        }
+
+        .toolbar-button.primary {
+            background: #A9BDAE;
+            color: #10251F;
+            border-color: #A9BDAE;
+        }
+
+        .toolbar-button.primary:hover {
+            background: #E8EEE8;
+        }
+
+        .pdf-frame-wrapper {
+            background: #263A32;
+            border: 1px solid rgba(169,189,174,.2);
+            border-top: 0;
+            border-radius: 0 0 13px 13px;
+            overflow: hidden;
+        }
+
+        #pdfFrame {
+            display: block;
+            width: 100%;
+            height: 850px;
+            border: 0;
+            background: #263A32;
+        }
+
+        .viewer-status {
+            padding: 50px 25px;
+            text-align: center;
+            color: #A9BDAE;
+            line-height: 1.8;
+        }
+
+        .viewer-status h2 {
+            color: #E8EEE8;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .viewer-back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #A9BDAE;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .viewer-back:hover {
+            color: #E8EEE8;
+        }
+
+        @media(max-width:650px) {
+            .viewer-hero {
+                padding: 40px 7%;
+            }
+
+            .viewer-container {
+                padding: 0 4%;
+                margin-top: 22px;
+            }
+
+            .viewer-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .toolbar-actions {
+                width: 100%;
+            }
+
+            .toolbar-button {
+                flex: 1;
+            }
+
+            #pdfFrame {
+                height: 650px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        LOCK<span>ed</span>InSPM27
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="pendidikan-islam.html">Subjek</a>
+        <a href="tingkatan-4.html">Tingkatan 4</a>
+        <a href="study-room.html">Study Room</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="viewer-hero">
+        <div class="viewer-hero-content">
+            <p class="eyebrow">LOCKEDINSPM27 · PDF READER</p>
+            <h1 id="documentTitle">Memuatkan dokumen...</h1>
+            <p id="documentMeta">Pendidikan Islam · Tingkatan 4 · Al-Quran</p>
+        </div>
+    </section>
+
+    <section class="viewer-container">
+
+        <div id="loadingStatus" class="viewer-status">
+            <h2>Sedang membuka PDF...</h2>
+            Sila tunggu sebentar.
+        </div>
+
+        <div id="viewerContent" hidden>
+
+            <div class="viewer-toolbar">
+
+                <div class="toolbar-title" id="toolbarTitle">
+                    Dokumen PDF
+                </div>
+
+                <div class="toolbar-actions">
+
+                    <a href="#" id="downloadButton"
+                       class="toolbar-button primary"
+                       download>
+                        ↓ Download
+                    </a>
+
+                    <a href="#" id="printButton"
+                       class="toolbar-button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Print ↗
+                    </a>
+
+                    <a href="#" id="openButton"
+                       class="toolbar-button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Open PDF ↗
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="pdf-frame-wrapper">
+                <iframe
+                    id="pdfFrame"
+                    title="Paparan dokumen PDF"
+                    loading="eager">
+                </iframe>
+            </div>
+
+        </div>
+
+        <div id="errorStatus" class="viewer-status" hidden>
+            <h2>Dokumen tidak dapat dibuka</h2>
+            <p id="errorMessage">
+                Sila kembali ke koleksi nota dan cuba lagi.
+            </p>
+        </div>
+
+        <a href="t4-alquran-nota.html" class="viewer-back">
+            ← Kembali ke Koleksi Nota
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="index.html" class="logo">
+        LOCK<span>ed</span>InSPM27
+    </a>
+
+    <p>Your Personal Pendidikan Islam Study Space.</p>
+    <p class="footer-credit">Created with care by Auni & Rish.</p>
+
+    <p class="copyright">
+        © 2026 LOCKedInSPM27. All rights reserved.
+    </p>
+</footer>
+
+<script type="module">
+    import { supabase } from './supabase.js';
+
+    const loadingStatus = document.getElementById('loadingStatus');
+    const viewerContent = document.getElementById('viewerContent');
+    const errorStatus = document.getElementById('errorStatus');
+
+    const documentTitle = document.getElementById('documentTitle');
+    const toolbarTitle = document.getElementById('toolbarTitle');
+    const documentMeta = document.getElementById('documentMeta');
+
+    const pdfFrame = document.getElementById('pdfFrame');
+    const downloadButton = document.getElementById('downloadButton');
+    const printButton = document.getElementById('printButton');
+    const openButton = document.getElementById('openButton');
+
+    const bucket = 'learning-materials';
+
+    function showError(message) {
+        loadingStatus.hidden = true;
+        viewerContent.hidden = true;
+        errorStatus.hidden = false;
+        document.getElementById('errorMessage').textContent = message;
+    }
+
+    async function loadPDF() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+
+        if (!id) {
+            showError('ID dokumen tidak dijumpai. Sila kembali ke koleksi nota.');
+            return;
+        }
+
+        try {
+            const { data, error } = await supabase
+                .from('learning_materials')
+                .select('id, title, form, field, resource_type, file_path')
+                .eq('id', id)
+                .maybeSingle();
+
+            if (error) throw error;
+
+            if (!data) {
+                showError('Dokumen ini tidak dijumpai atau telah dipadam.');
+                return;
+            }
+
+            if (
+                data.form !== 'Tingkatan 4' ||
+                data.field !== 'Al-Quran' ||
+                data.resource_type !== 'Nota'
+            ) {
+                showError('Dokumen ini bukan nota Al-Quran Tingkatan 4.');
+                return;
+            }
+
+            const { data: publicData } = supabase
+                .storage
+                .from(bucket)
+                .getPublicUrl(data.file_path);
+
+            const pdfUrl = publicData.publicUrl;
+
+            if (!pdfUrl) {
+                showError('Pautan PDF tidak dapat dijana.');
+                return;
+            }
+
+            documentTitle.textContent = data.title;
+            toolbarTitle.textContent = data.title;
+
+            documentMeta.textContent =
+                `${data.form} · ${data.field} · ${data.resource_type}`;
+
+            // Paparkan PDF dalam halaman website.
+            pdfFrame.src = pdfUrl + '#toolbar=1&navpanes=0&view=FitH';
+
+            // Pautan muat turun.
+            downloadButton.href = pdfUrl;
+            downloadButton.download = data.title + '.pdf';
+
+            // Print dan buka PDF menggunakan native PDF viewer browser.
+            printButton.href = pdfUrl;
+            openButton.href = pdfUrl;
+
+            loadingStatus.hidden = true;
+            viewerContent.hidden = false;
+
+        } catch (error) {
+            console.error('PDF viewer error:', error);
+
+            showError(
+                'Berlaku masalah ketika membuka dokumen. Sila refresh atau cuba lagi.'
+            );
+        }
+    }
+
+    loadPDF();
+</script>
+
+</body>
+</html>

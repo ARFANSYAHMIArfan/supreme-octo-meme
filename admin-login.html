@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251F">
+<title>Portal | LOCKedInSPM27</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1915;--surface:#142d24;--surface-2:#10241d;--line:rgba(190,216,198,.16);--muted:#a9bdb0;--text:#edf4ee;--sage:#dce9df;--sage-ink:#183629;--focus:#a9c8b2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at 50% -10%,rgba(91,139,108,.25),transparent 48%),linear-gradient(145deg,#091611 0%,#10251d 55%,#0b1b15 100%);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+.card{width:min(100%,460px);padding:38px 38px 30px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(27,59,46,.98),rgba(17,42,32,.98));box-shadow:0 28px 80px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)}
+.brand{text-align:center;font-size:19px;font-weight:850;letter-spacing:.025em;margin-bottom:34px;color:#f0f5f0}.brand span{color:#b5cdbb}
+.heading{text-align:center;margin-bottom:27px}.heading h1{font-size:29px;line-height:1.15;letter-spacing:-.035em;margin-bottom:10px}.heading p{max-width:330px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.7}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-bottom:26px;border:1px solid var(--line);border-radius:13px;background:rgba(6,22,15,.48)}
+.tab{min-height:42px;border:0;border-radius:9px;padding:10px 12px;background:transparent;color:#b7c9bd;font-size:13px;font-weight:700;cursor:pointer;transition:background .18s,color .18s,transform .18s}.tab:hover{color:#fff}.tab.active{background:var(--sage);color:var(--sage-ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.panel[hidden]{display:none}.field{margin-bottom:19px}label{display:block;margin-bottom:8px;font-size:12px;font-weight:650;letter-spacing:.015em;color:#d6e3d9}
+input{display:block;width:100%;min-height:48px;padding:13px 15px;border:1px solid rgba(184,211,192,.2);border-radius:11px;background:#0d2119;color:#f0f5f0;font-size:14px;outline:none;transition:border-color .18s,box-shadow .18s}input:focus{border-color:var(--focus);box-shadow:0 0 0 3px rgba(169,200,178,.12)}input::placeholder{color:#789183}
+.submit{width:100%;min-height:49px;padding:13px 16px;margin-top:4px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:linear-gradient(180deg,#e3eee5,#cbdccd);color:#173527;font-size:14px;font-weight:800;letter-spacing:.01em;cursor:pointer;transition:filter .18s,transform .18s,box-shadow .18s}.submit:hover{filter:brightness(1.04);box-shadow:0 7px 18px rgba(0,0,0,.15);transform:translateY(-1px)}.submit:active{transform:translateY(0)}.submit:disabled{opacity:.6;cursor:wait;transform:none}
+.message{min-height:0;margin-top:14px;text-align:center;font-size:12px;line-height:1.55;overflow-wrap:anywhere}.message:empty{display:none}
+.note{display:flex;gap:10px;align-items:flex-start;margin-top:23px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(7,24,16,.24);color:#b7c9bd;font-size:11.5px;line-height:1.65}.note:before{content:"i";flex:0 0 19px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:rgba(190,216,198,.13);color:#dce9df;font-size:12px;font-weight:800}.note strong{color:#e2ece4;font-weight:700}
+.back{display:block;width:max-content;margin:23px auto 0;text-align:center;color:#a9bdb0;text-decoration:none;font-size:12px;transition:color .18s}.back:hover{color:#f2f7f2}
+@media(max-width:520px){body{padding:18px 14px;align-items:center}.card{padding:30px 23px 25px;border-radius:20px}.brand{margin-bottom:29px;font-size:18px}.heading h1{font-size:26px}.tabs{margin-bottom:23px}}
+@media(max-width:360px){.card{padding:26px 18px 22px}.heading p{font-size:12px}.tab{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">LOCK<span>edIn</span>SPM27</div>
+  <header class="heading"><h1>Selamat Datang</h1><p>Log masuk ke ruang kerja LOCKedInSPM27 atau cipta akaun pengguna baharu.</p></header>
+  <div class="tabs" role="tablist" aria-label="Pilihan akaun">
+    <button class="tab active" id="signinTab" type="button" role="tab" aria-selected="true">Sign In</button>
+    <button class="tab" id="signupTab" type="button" role="tab" aria-selected="false">Create Account</button>
+  </div>
+  <section class="panel" id="signinPanel">
+    <form id="signinForm">
+      <div class="field"><label for="signinEmail">Email Address</label><input id="signinEmail" type="email" placeholder="nama@email.com" autocomplete="username" required></div>
+      <div class="field"><label for="signinPassword">Password</label><input id="signinPassword" type="password" placeholder="Masukkan kata laluan" autocomplete="current-password" required></div>
+      <button class="submit" id="signinButton" type="submit">Sign In</button>
+    </form>
+  </section>
+  <section class="panel" id="signupPanel" hidden>
+    <form id="signupForm">
+      <div class="field"><label for="signupEmail">Email Address</label><input id="signupEmail" type="email" placeholder="nama@email.com" autocomplete="email" required></div>
+      <div class="field"><label for="signupPassword">Create Password</label><input id="signupPassword" type="password" placeholder="Minimum 6 aksara" minlength="6" autocomplete="new-password" required></div>
+      <button class="submit" id="signupButton" type="submit">Create Account</button>
+    </form>
+  </section>
+  <p class="message" id="message" role="status" aria-live="polite"></p>
+  <div class="note"><div><strong>Maklumat akses</strong><br>Akaun baharu ialah akaun pengguna biasa. Akses Admin atau Tutor hanya diberikan secara berasingan oleh pentadbir.</div></div>
+  <a class="back" href="index.html">← Back to Website</a>
+</main>
+<script type="module">
+import { supabase } from './supabase.js';
+const $ = (id) => document.getElementById(id);
+const message = $('message');
+function showMessage(text, type='error'){message.textContent=text;message.style.color=type==='success'?'#bfe3c5':'#f0aaaa';}
+function setTab(which){const signIn=which==='signin';$('signinPanel').hidden=!signIn;$('signupPanel').hidden=signIn;$('signinTab').classList.toggle('active',signIn);$('signupTab').classList.toggle('active',!signIn);$('signinTab').setAttribute('aria-selected',String(signIn));$('signupTab').setAttribute('aria-selected',String(!signIn));message.textContent='';}
+$('signinTab').addEventListener('click',()=>setTab('signin'));
+$('signupTab').addEventListener('click',()=>setTab('signup'));
+async function routeUser(user){
+ const {data:isAdmin,error:adminError}=await supabase.rpc('is_admin');
+ if(adminError) throw new Error('Tidak dapat menyemak akses admin: '+adminError.message);
+ if(isAdmin===true){window.location.replace('admin.html');return;}
+ const email=user.email?.trim().toLowerCase();
+ if(!email) throw new Error('Email akaun tidak dapat dikenal pasti.');
+ const {data:tutor,error:tutorError}=await supabase.from('tutor_assignments').select('id').eq('email',email).eq('is_active',true).maybeSingle();
+ if(tutorError) throw new Error('Tidak dapat menyemak akses tutor: '+tutorError.message);
+ if(tutor){window.location.replace('tutor.html');return;}
+ // Akaun biasa (termasuk pendaftaran baharu) ialah akaun pelajar.
+ // Role metadata bukan sumber kebenaran untuk akses admin/tutor.
+ window.location.replace('index.html');
+}
+(async()=>{try{const {data,error}=await supabase.auth.getUser();if(error)throw error;if(data.user)await routeUser(data.user);}catch(e){showMessage(e.message);}})();
+$('signinForm').addEventListener('submit',async(e)=>{e.preventDefault();const b=$('signinButton');b.disabled=true;b.textContent='Signing in...';message.textContent='';try{const {data,error}=await supabase.auth.signInWithPassword({email:$('signinEmail').value.trim().toLowerCase(),password:$('signinPassword').value});if(error)throw error;if(!data.user)throw new Error('Maklumat akaun tidak diterima.');showMessage('Login berjaya. Sedang menyemak akses...','success');await routeUser(data.user);}catch(err){showMessage(err.message||'Login tidak berjaya.');b.disabled=false;b.textContent='Sign In';}});
+$('signupForm').addEventListener('submit',async(e)=>{e.preventDefault();const b=$('signupButton');b.disabled=true;b.textContent='Creating account...';message.textContent='';try{const {data,error}=await supabase.auth.signUp({email:$('signupEmail').value.trim().toLowerCase(),password:$('signupPassword').value,options:{emailRedirectTo:window.location.origin+'/index.html',data:{account_type:'student',role:'student'}}});if(error)throw error;if(data.session?.user){showMessage('Akaun pelajar berjaya dicipta. Sedang membuka laman utama...','success');window.location.replace('index.html');}else{showMessage('Akaun pelajar berjaya dicipta. Sila semak emel untuk pengesahan, kemudian log masuk.','success');setTab('signin');}}catch(err){showMessage(err.message||'Pendaftaran akaun tidak berjaya.');}finally{b.disabled=false;b.textContent='Create Account';}});
+</script>
+</body>
+</html>
