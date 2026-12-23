@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080F22">
+<meta name="description" content="Jejak kemajuan ulang kaji SPM 2027 mengikut subjek dan topik.">
+<title>Progress Tracker | LOCKedInSPM27</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--pbg:#080F22;--ppanel:#111E3A;--praised:#172747;--pgold:#D6B56D;--ptext:#F4F1E8;--pmuted:#AAB5C9;--pline:rgba(214,181,109,.2)}
+body{margin:0;background:var(--pbg);color:var(--ptext);font-family:Inter,system-ui,sans-serif}
+.pwrap{width:min(1100px,90%);margin:auto}.phero{padding:58px 0 38px;background:radial-gradient(ellipse at 82% 15%,rgba(214,181,109,.14),transparent 38%),linear-gradient(135deg,#080F22,#101D38);border-bottom:1px solid var(--pline)}
+.pkicker{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--pgold)}.phero h1{font:700 clamp(36px,6vw,56px)/1.1 Georgia,serif;margin:12px 0}.phero h1 span{color:var(--pgold)}.phero p{max-width:620px;color:var(--pmuted);font-size:13px;line-height:1.8;margin:0}
+.pmain{padding:30px 0 70px}.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.panel{background:var(--ppanel);border:1px solid var(--pline);border-radius:15px}.stat{padding:15px}.stat strong{display:block;font-size:25px;color:var(--pgold)}.stat small{font-size:9px;letter-spacing:.8px;color:var(--pmuted)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:15px}.panel{padding:19px}.panel h2{font:600 21px Georgia,serif;margin:0 0 5px}.sub{font-size:11px;color:var(--pmuted);line-height:1.6;margin:0 0 17px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:10px;font-weight:700;letter-spacing:.6px;color:var(--pmuted)}.field input,.field select{width:100%;min-height:42px;padding:10px 11px;background:#0B1730;border:1px solid var(--pline);border-radius:9px;color:var(--ptext);font:inherit;font-size:12px}.pbtn{border:0;border-radius:9px;padding:11px 14px;background:var(--pgold);color:#111827;font-weight:800;font-size:11px;cursor:pointer}.pbtn.secondary{background:transparent;color:var(--pmuted);border:1px solid var(--pline)}.pbtn.danger{background:rgba(150,55,65,.2);color:#ffc4c9;border:1px solid rgba(255,130,140,.2)}
+.progress-track{height:9px;border-radius:20px;background:#091329;overflow:hidden;margin:12px 0}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#B38A43,#F0D99A);border-radius:20px;transition:width .25s}
+.subject-progress{display:grid;gap:12px}.subject-row{padding:12px;border:1px solid rgba(214,181,109,.13);border-radius:11px;background:rgba(9,19,41,.45)}.subject-row-top{display:flex;justify-content:space-between;gap:8px;font-size:11px}.subject-row-top strong{color:var(--ptext)}.subject-row-top span{color:var(--pgold)}
+.topic-list{display:grid;gap:8px;margin-top:13px}.topic{display:flex;align-items:center;gap:9px;padding:10px 11px;background:#0B1730;border:1px solid rgba(214,181,109,.1);border-radius:9px}.topic input{accent-color:#D6B56D;width:16px;height:16px}.topic label{font-size:11px;line-height:1.45;flex:1;cursor:pointer}.topic.done label{color:#8996AC;text-decoration:line-through}.topic small{font-size:9px;color:var(--pmuted)}
+.empty{padding:24px;text-align:center;color:var(--pmuted);font-size:11px;line-height:1.7;border:1px dashed var(--pline);border-radius:11px}
+.notice{margin-top:15px;padding:12px 14px;border-radius:10px;background:rgba(214,181,109,.07);border:1px solid var(--pline);font-size:10px;line-height:1.7;color:var(--pmuted)}
+@media(max-width:800px){.pgrid{grid-template-columns:1fr}.pstats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pwrap{width:91%}.phero{padding:45px 0 30px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="site-navbar" data-page="progress-tracker"></div><script src="navbar.js"></script>
+<header class="phero"><div class="pwrap"><div class="pkicker">SPM 2027 · CONSISTENCY OVER PERFECTION</div><h1>Progress <span>Tracker.</span></h1><p>Rancang ulang kaji dengan lebih teratur. Tambah topik yang ingin dipelajari, tandakan apabila selesai dan pantau kemajuan setiap subjek.</p></div></header>
+<main class="pmain pwrap">
+<section class="pstats" aria-label="Statistik kemajuan">
+<div class="stat"><strong id="totalTopics">0</strong><small>JUMLAH TOPIK</small></div>
+<div class="stat"><strong id="doneTopics">0</strong><small>TOPIK SELESAI</small></div>
+<div class="stat"><strong id="overallPercent">0%</strong><small>KEMAJUAN KESELURUHAN</small></div>
+<div class="stat"><strong id="subjectTotal">0</strong><small>SUBJEK AKTIF</small></div>
+</section>
+<div class="pgrid">
+<section class="panel">
+<h2>Senarai ulang kaji</h2><p class="sub">Tandakan kotak apabila anda sudah selesai mengulang kaji sesuatu topik.</p>
+<div id="subjectProgress" class="subject-progress"><div class="empty">Belum ada topik. Tambahkan topik pertama anda di sebelah.</div></div>
+</section>
+<aside class="panel">
+<h2>Tambah topik</h2><p class="sub">Bina senarai ulang kaji sendiri mengikut subjek dan tingkatan.</p>
+<form id="topicForm" class="formgrid">
+<div class="field full"><label for="topicSubject">SUBJEK</label><select id="topicSubject" required><option value="">Pilih subjek</option><option>Bahasa Melayu</option><option>Bahasa Inggeris</option><option>Sejarah</option><option>Matematik</option><option>Matematik Tambahan</option><option>Sains</option><option>Fizik</option><option>Kimia</option><option>Biologi</option><option>Pendidikan Islam</option><option>Sains Komputer</option><option>Lain-lain</option></select></div>
+<div class="field"><label for="topicLevel">TINGKATAN</label><select id="topicLevel" required><option value="">Pilih</option><option>Tingkatan 4</option><option>Tingkatan 5</option></select></div>
+<div class="field"><label for="topicName">TOPIK / BAB</label><input id="topicName" maxlength="120" required placeholder="Contoh: Bab 1"></div>
+<div class="field full"><button class="pbtn" type="submit">+ Tambah ke senarai</button></div>
+</form>
+<div class="notice"><strong>Privasi data:</strong> Buat masa ini, kemajuan disimpan dalam storan pelayar pada peranti ini sahaja. Ia tidak disegerakkan ke akaun atau peranti lain dan boleh hilang jika data pelayar dipadam.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button id="exportBtn" class="pbtn secondary" type="button">Eksport sandaran</button><button id="clearBtn" class="pbtn danger" type="button">Padam semua</button></div>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+<button id="importBtn" class="pbtn secondary" type="button" style="margin-top:8px;width:100%">Import sandaran</button>
+</aside>
+</div>
+</main>
+<script>
+(function(){
+const KEY='lockedin_spm27_progress_v1';
+const $=id=>document.getElementById(id);
+let topics=[];
+function load(){try{const saved=localStorage.getItem(KEY);topics=saved?JSON.parse(saved):[];if(!Array.isArray(topics))topics=[];}catch(e){topics=[];}}
+function save(){localStorage.setItem(KEY,JSON.stringify(topics));render();}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+const total=topics.length,done=topics.filter(t=>t.done).length,pct=total?Math.round(done/total*100):0;
+$('totalTopics').textContent=total;$('doneTopics').textContent=done;$('overallPercent').textContent=pct+'%';$('subjectTotal').textContent=new Set(topics.map(t=>t.subject)).size;
+const groups=[...new Set(topics.map(t=>t.subject))].sort((a,b)=>a.localeCompare(b,'ms'));
+if(!groups.length){$('subjectProgress').innerHTML='<div class="empty">Belum ada topik. Tambahkan topik pertama anda di sebelah.</div>';return;}
+$('subjectProgress').innerHTML=groups.map(subject=>{
+const list=topics.filter(t=>t.subject===subject),completed=list.filter(t=>t.done).length,percent=Math.round(completed/list.length*100);
+return '<article class="subject-row"><div class="subject-row-top"><strong>'+esc(subject)+'</strong><span>'+completed+'/'+list.length+' · '+percent+'%</span></div><div class="progress-track"><div class="progress-fill" style="width:'+percent+'%"></div></div><div class="topic-list">'+list.map(t=>'<div class="topic '+(t.done?'done':'')+'"><input type="checkbox" id="topic-'+esc(t.id)+'" data-toggle="'+esc(t.id)+'" '+(t.done?'checked':'')+'><label for="topic-'+esc(t.id)+'">'+esc(t.name)+' <small>· '+esc(t.level)+'</small></label><button type="button" class="pbtn danger" data-remove="'+esc(t.id)+'" aria-label="Padam topik '+esc(t.name)+'">×</button></div>').join('')+'</div></article>';
+}).join('');
+document.querySelectorAll('[data-toggle]').forEach(el=>el.addEventListener('change',()=>{const t=topics.find(x=>x.id===el.dataset.toggle);if(t){t.done=el.checked;save();}}));
+document.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{const t=topics.find(x=>x.id===el.dataset.remove);if(t&&confirm('Padam topik "'+t.name+'" daripada senarai?')){topics=topics.filter(x=>x.id!==t.id);save();}}));
+}
+$('topicForm').addEventListener('submit',e=>{e.preventDefault();const subject=$('topicSubject').value,level=$('topicLevel').value,name=$('topicName').value.trim();if(!subject||!level||!name)return;topics.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),subject,level,name,done:false,createdAt:new Date().toISOString()});$('topicName').value='';save();});
+$('clearBtn').addEventListener('click',()=>{if(confirm('Anda pasti mahu memadam semua rekod kemajuan pada pelayar ini?')){topics=[];save();}});
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),topics},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='lockedin-progress-backup.json';a.click();URL.revokeObjectURL(url);});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.topics)||!data.topics.every(t=>t&&t.subject&&t.level&&t.name&&typeof t.done==='boolean'))throw Error('Format sandaran tidak sah.');if(!confirm('Import '+data.topics.length+' topik? Rekod semasa akan digantikan.'))return;topics=data.topics.map(t=>({...t,id:String(t.id||Date.now()+Math.random())}));save();alert('Sandaran berjaya diimport.');}catch(err){alert(err.message||'Tidak dapat membaca fail sandaran.');}finally{e.target.value='';}});
+load();render();
+})();
+</script>
+</body></html>
