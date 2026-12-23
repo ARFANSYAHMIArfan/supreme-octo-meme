@@ -45,6 +45,16 @@ body{margin:0;background:var(--hub-bg);color:var(--hub-text);font-family:Inter,s
 .hub-empty,.hub-loading,.hub-error{padding:34px 20px;text-align:center;border:1px dashed var(--hub-line);border-radius:15px;background:rgba(17,30,58,.5);color:var(--hub-muted);font-size:12px;line-height:1.7}
 .hub-reset{border:1px solid var(--hub-line);background:transparent;color:var(--hub-muted);padding:9px 12px;border-radius:9px;font-size:10px;cursor:pointer}
 .hub-note{margin-top:22px;color:var(--hub-muted);font-size:10px;line-height:1.7}
+.hub-progress-wrap{max-width:560px;margin-top:22px}
+.hub-progress-label{display:flex;justify-content:space-between;gap:10px;color:var(--hub-muted);font-size:9px;font-weight:800;letter-spacing:1px}
+.hub-progress-label strong{color:var(--hub-gold);font-size:12px}
+.hub-progress-track{height:8px;margin-top:9px;border-radius:20px;background:#1B2A48;overflow:hidden;border:1px solid var(--hub-line)}
+.hub-progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#B8944F,#F0D99A);border-radius:20px;transition:width .25s}
+.hub-progress-hint{font-size:10px;color:var(--hub-muted);margin:8px 0 0;line-height:1.6}
+.hub-done{background:transparent;border:1px solid var(--hub-line);color:var(--hub-muted);border-radius:9px;padding:9px 11px;font-size:10px;font-weight:700;cursor:pointer}
+.hub-done[aria-pressed="true"]{background:rgba(90,160,120,.12);border-color:rgba(120,190,145,.45);color:#A8D8B5}
+.hub-done:focus-visible{outline:2px solid var(--hub-gold);outline-offset:3px}
+.hub-card.is-done{border-color:rgba(120,190,145,.38)}
 @media(max-width:850px){.hub-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hub-hero{padding:48px 0 34px}.hub-toolbar,.hub-grid{grid-template-columns:1fr}.hub-results-head{align-items:flex-start;flex-direction:column}.hub-stat{flex:1}.hub-wrap{width:90%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
@@ -61,7 +71,9 @@ body{margin:0;background:var(--hub-bg);color:var(--hub-text);font-family:Inter,s
 <div class="hub-stat"><strong id="totalCount">—</strong><small>JUMLAH BAHAN</small></div>
 <div class="hub-stat"><strong id="subjectCount">—</strong><small>SUBJEK</small></div>
 <div class="hub-stat"><strong id="levelCount">—</strong><small>TINGKATAN</small></div>
+<div class="hub-stat"><strong id="completedCount">0</strong><small>BAHAN SELESAI</small></div>
 </div>
+<div class="hub-progress-wrap"><div class="hub-progress-label"><span>KEMAJUAN ULANG KAJI</span><strong id="progressPercent">0%</strong></div><div class="hub-progress-track" role="progressbar" aria-label="Kemajuan ulang kaji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><span id="progressBar"></span></div><p class="hub-progress-hint">Tandakan bahan sebagai selesai selepas anda mengulang kajinya. Rekod disimpan pada pelayar/peranti ini.</p></div>
 </div></section>
 <main class="hub-main hub-wrap">
 <section class="hub-toolbar" aria-label="Penapis bahan pembelajaran">
@@ -69,6 +81,7 @@ body{margin:0;background:var(--hub-bg);color:var(--hub-text);font-family:Inter,s
 <div class="hub-control"><label for="subjectFilter">SUBJEK</label><select id="subjectFilter"><option value="all">Semua subjek</option></select></div>
 <div class="hub-control"><label for="levelFilter">TINGKATAN</label><select id="levelFilter"><option value="all">Semua tingkatan</option><option value="Tingkatan 4">Tingkatan 4</option><option value="Tingkatan 5">Tingkatan 5</option></select></div>
 <div class="hub-control"><label for="typeFilter">JENIS BAHAN</label><select id="typeFilter"><option value="all">Semua jenis</option></select></div>
+<div class="hub-control"><label for="progressFilter">STATUS ULANG KAJI</label><select id="progressFilter"><option value="all">Semua status</option><option value="pending">Belum selesai</option><option value="done">Sudah selesai</option></select></div>
 </section>
 <div class="hub-results-head"><div><h2>Terokai bahan</h2><p>Pilih bahan yang sesuai dengan sesi ulang kaji anda.</p></div><div class="hub-count" id="resultCount">Memuatkan...</div></div>
 <div id="materialsGrid" class="hub-grid"><div class="hub-loading">Sedang mendapatkan bahan pembelajaran...</div></div>
@@ -78,25 +91,46 @@ body{margin:0;background:var(--hub-bg);color:var(--hub-text);font-family:Inter,s
 import { supabase } from './supabase.js';
 const $=id=>document.getElementById(id);
 const BUCKET='learning-materials';
+const PROGRESS_KEY='lockedinspm27_student_progress_v1';
 let materials=[];
+let completedIds=new Set();
+try{completedIds=new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY)||'[]'));}catch{completedIds=new Set();}
+function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,JSON.stringify([...completedIds]));}catch(error){console.warn('Progress cannot be saved in this browser.',error);}}
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function safeUrl(value){try{const u=new URL(value,location.href);return ['http:','https:'].includes(u.protocol)?u.href:'#';}catch{return '#';}}
 function resourceUrl(item){if(item.source_type==='link')return safeUrl(item.external_url);if(item.file_path)return supabase.storage.from(BUCKET).getPublicUrl(item.file_path).data.publicUrl;return '#';}
 function populate(selectId,values,label){const select=$(selectId);select.innerHTML='<option value="all">'+label+'</option>'+values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');}
-function updateStats(){ $('totalCount').textContent=materials.length;$('subjectCount').textContent=new Set(materials.map(x=>x.field).filter(Boolean)).size;$('levelCount').textContent=new Set(materials.map(x=>x.form).filter(Boolean)).size; }
+function updateStats(){
+ $('totalCount').textContent=materials.length;
+ $('subjectCount').textContent=new Set(materials.map(x=>x.field).filter(Boolean)).size;
+ $('levelCount').textContent=new Set(materials.map(x=>x.form).filter(Boolean)).size;
+ const done=materials.filter(x=>completedIds.has(String(x.id))).length;
+ const percent=materials.length?Math.round(done/materials.length*100):0;
+ $('completedCount').textContent=done;
+ $('progressPercent').textContent=percent+'%';
+ $('progressBar').style.width=percent+'%';
+ $('progressTrack').setAttribute('aria-valuenow',String(percent));
+}
 function render(){
- const q=$('searchInput').value.trim().toLowerCase(),subject=$('subjectFilter').value,level=$('levelFilter').value,type=$('typeFilter').value;
+ const q=$('searchInput').value.trim().toLowerCase(),subject=$('subjectFilter').value,level=$('levelFilter').value,type=$('typeFilter').value,progress=$('progressFilter').value;
  const filtered=materials.filter(x=>{
   const hay=[x.title,x.description,x.field,x.form,x.resource_type].join(' ').toLowerCase();
-  return (!q||hay.includes(q))&&(subject==='all'||x.field===subject)&&(level==='all'||x.form===level)&&(type==='all'||x.resource_type===type);
+  const done=completedIds.has(String(x.id));
+  return (!q||hay.includes(q))&&(subject==='all'||x.field===subject)&&(level==='all'||x.form===level)&&(type==='all'||x.resource_type===type)&&(progress==='all'||(progress==='done'?done:!done));
  });
  $('resultCount').textContent=filtered.length+' bahan dijumpai';
  if(!filtered.length){$('materialsGrid').innerHTML='<div class="hub-empty" style="grid-column:1/-1">Tiada bahan yang sepadan dengan carian ini.<br>Cuba ubah kata kunci atau penapis.</div>';return;}
  $('materialsGrid').innerHTML=filtered.map(x=>{
   const href=resourceUrl(x),isLink=x.source_type==='link';
   const date=x.created_at?new Date(x.created_at).toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'}):'';
-  return '<article class="hub-card"><div class="hub-card-top"><span class="hub-tag">'+esc(x.form||'Umum')+' · '+esc(x.field||'Subjek')+'</span><span class="hub-kind">'+esc(x.resource_type||'Bahan')+'</span></div><h3>'+esc(x.title)+'</h3><p class="desc">'+esc(x.description||'Tiada penerangan tambahan disediakan.')+'</p><div class="hub-meta">'+(isLink?'PAUTAN LUAR':'DOKUMEN PDF')+(date?' · '+esc(date):'')+'</div><div class="hub-actions"><a class="hub-open" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+(isLink?'Buka bahan ↗':'Lihat PDF ↗')+'</a></div></article>';
+  const done=completedIds.has(String(x.id));
+  return '<article class="hub-card'+(done?' is-done':'')+'"><div class="hub-card-top"><span class="hub-tag">'+esc(x.form||'Umum')+' · '+esc(x.field||'Subjek')+'</span><span class="hub-kind">'+esc(x.resource_type||'Bahan')+'</span></div><h3>'+esc(x.title)+'</h3><p class="desc">'+esc(x.description||'Tiada penerangan tambahan disediakan.')+'</p><div class="hub-meta">'+(isLink?'PAUTAN LUAR':'DOKUMEN PDF')+(date?' · '+esc(date):'')+'</div><div class="hub-actions"><a class="hub-open" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+(isLink?'Buka bahan ↗':'Lihat PDF ↗')+'</a><button class="hub-done" type="button" data-progress-id="'+esc(x.id)+'" aria-pressed="'+(done?'true':'false')+'">'+(done?'✓ Selesai':'Tandakan selesai')+'</button></div></article>';
  }).join('');
+ document.querySelectorAll('[data-progress-id]').forEach(button=>button.addEventListener('click',()=>{
+  const id=String(button.dataset.progressId);
+  if(completedIds.has(id))completedIds.delete(id);else completedIds.add(id);
+  saveProgress();updateStats();render();
+ }));
 }
 async function init(){
  try{
@@ -111,7 +145,7 @@ async function init(){
   $('materialsGrid').innerHTML='<div class="hub-error" style="grid-column:1/-1"><strong>Belum dapat memuatkan bahan.</strong><br>'+esc(error.message||'Ralat sambungan atau kebenaran akses.')+'<br><br>Sila cuba lagi kemudian atau hubungi pentadbir portal.</div>';
  }
 }
-['searchInput','subjectFilter','levelFilter','typeFilter'].forEach(id=>$(id).addEventListener(id==='searchInput'?'input':'change',render));
+['searchInput','subjectFilter','levelFilter','typeFilter','progressFilter'].forEach(id=>$(id).addEventListener(id==='searchInput'?'input':'change',render));
 init();
 </script>
 </body></html>
