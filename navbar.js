@@ -11,7 +11,8 @@
     const links = [
         { label: 'Home', href: 'index.html', active: currentPage === 'index.html' },
         { label: 'Subjek', href: 'index.html#fields', active: subjectPages.includes(currentPage) },
-        { label: 'Study Room', href: 'study-room.html', active: currentPage === 'study-room.html' }
+        { label: 'Study Room', href: 'study-room.html', active: currentPage === 'study-room.html' },
+        { label: 'Student Hub', href: 'student-dashboard.html', active: currentPage === 'student-dashboard.html' }
     ];
 
     container.innerHTML = `
