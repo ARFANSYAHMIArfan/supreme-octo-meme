@@ -79,6 +79,25 @@ body{margin:0;background:var(--hub-bg);color:var(--hub-text);font-family:Inter,s
 .planner-task-actions .task-toggle{color:#A8D8B5;border-color:rgba(120,190,145,.35)}.planner-task-actions .task-delete{color:#E7A5A5}.planner-empty{padding:22px;text-align:center;border:1px dashed var(--hub-line);border-radius:12px;color:var(--hub-muted);font-size:11px;line-height:1.7}
 @media(max-width:650px){.planner{padding:17px}.planner-head{flex-direction:column}.planner-form{grid-template-columns:1fr 1fr}.planner-field-wide{grid-column:1/-1}.planner-submit{grid-column:1/-1}.planner-task{align-items:flex-start;flex-wrap:wrap}.planner-task-actions{width:100%}.planner-task-actions button{flex:1}}
 @media(max-width:400px){.planner-form{grid-template-columns:1fr}.planner-field-wide{grid-column:auto}.planner-stats{gap:6px}.planner-stat{padding:10px}.planner-stat strong{font-size:18px}}
+
+/* Study Analytics */
+.analytics{margin:34px 0 0;padding:23px;border:1px solid var(--hub-line);border-radius:18px;background:linear-gradient(145deg,#111E3A,#0D1932)}
+.analytics-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.analytics-head h2{font:600 25px Georgia,serif;margin:7px 0}.analytics-head p{font-size:11px;line-height:1.7;color:var(--hub-muted);margin:0;max-width:620px}
+.analytics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.analytics-stat{padding:14px;border:1px solid var(--hub-line);border-radius:12px;background:#0B1730}
+.analytics-stat strong{display:block;color:var(--hub-gold);font-size:25px}.analytics-stat span{display:block;margin-top:4px;color:var(--hub-muted);font-size:9px;letter-spacing:.6px}
+.analytics-section-title{font:600 17px Georgia,serif;margin:23px 0 12px}
+.analytics-subjects{display:grid;gap:12px}
+.analytics-subject{display:grid;grid-template-columns:minmax(100px,150px) 1fr auto;gap:12px;align-items:center}
+.analytics-subject-name{font-size:11px;font-weight:700;overflow-wrap:anywhere}
+.analytics-bar{height:9px;border-radius:20px;background:#1B2A48;overflow:hidden;border:1px solid var(--hub-line)}
+.analytics-bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#B8944F,#F0D99A)}
+.analytics-subject-value{font-size:10px;color:var(--hub-muted);min-width:70px;text-align:right}
+.analytics-empty{padding:18px;border:1px dashed var(--hub-line);border-radius:12px;color:var(--hub-muted);font-size:11px;line-height:1.7}
+.analytics-footnote{margin:15px 0 0;font-size:10px;line-height:1.7;color:var(--hub-muted)}
+@media(max-width:650px){.analytics{padding:17px}.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-subject{grid-template-columns:1fr auto;gap:7px}.analytics-bar{grid-column:1/-1;grid-row:2}.analytics-subject-value{grid-column:2;grid-row:1}}
+
 </style>
 </head>
 <body>
@@ -107,6 +126,19 @@ body{margin:0;background:var(--hub-bg);color:var(--hub-text);font-family:Inter,s
 <div class="hub-results-head"><div><h2>Terokai bahan</h2><p>Pilih bahan yang sesuai dengan sesi ulang kaji anda.</p></div><div class="hub-count" id="resultCount">Memuatkan...</div></div>
 <div id="materialsGrid" class="hub-grid"><div class="hub-loading">Sedang mendapatkan bahan pembelajaran...</div></div>
 
+
+<section class="analytics" aria-labelledby="analyticsTitle">
+ <div class="analytics-head"><div><div class="hub-kicker">YOUR LEARNING OVERVIEW</div><h2 id="analyticsTitle">Study Analytics</h2><p>Lihat gambaran kemajuan ulang kaji berdasarkan bahan yang ditandakan selesai dan tugasan dalam Study Planner.</p></div></div>
+ <div class="analytics-grid" aria-live="polite">
+  <div class="analytics-stat"><strong id="analyticsMaterials">0/0</strong><span>BAHAN SELESAI</span></div>
+  <div class="analytics-stat"><strong id="analyticsMaterialRate">0%</strong><span>KEMAJUAN BAHAN</span></div>
+  <div class="analytics-stat"><strong id="analyticsTaskRate">0%</strong><span>TUGASAN SELESAI</span></div>
+  <div class="analytics-stat"><strong id="analyticsActiveTasks">0</strong><span>TUGASAN BELUM SELESAI</span></div>
+ </div>
+ <h3 class="analytics-section-title">Kemajuan mengikut subjek</h3>
+ <div class="analytics-subjects" id="analyticsSubjects"><div class="analytics-empty">Statistik subjek akan dipaparkan apabila anda menambah tugasan dalam Study Planner.</div></div>
+ <p class="analytics-footnote">Analitik ini dikira daripada rekod pada peranti ini. Ia bukan laporan aktiviti pelajar di seluruh portal dan tidak merekod masa belajar sebenar.</p>
+</section>
 <section class="planner" aria-labelledby="plannerTitle">
  <div class="planner-head"><div><div class="hub-kicker">YOUR PERSONAL ROUTINE</div><h2 id="plannerTitle">Personal Study Planner</h2><p>Rancang sesi ulang kaji, tetapkan tarikh sasaran dan pantau tugasan yang telah diselesaikan.</p></div><span class="planner-local">SIMPANAN PERANTI INI</span></div>
  <div class="planner-stats" aria-live="polite">
@@ -169,7 +201,7 @@ function render(){
  document.querySelectorAll('[data-progress-id]').forEach(button=>button.addEventListener('click',()=>{
   const id=String(button.dataset.progressId);
   if(completedIds.has(id))completedIds.delete(id);else completedIds.add(id);
-  saveProgress();updateStats();render();
+  saveProgress();updateStats();render();renderAnalytics();renderAnalytics();
  }));
 }
 async function init(){
@@ -194,14 +226,40 @@ const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMont
 $('taskDate').min=localDate();
 function savePlanner(){try{localStorage.setItem(PLANNER_KEY,JSON.stringify(plannerTasks));return true;}catch(error){console.warn('Planner cannot be saved.',error);$('plannerMessage').textContent='Ruang simpanan pelayar tidak tersedia. Tugasan mungkin tidak kekal selepas halaman ditutup.';return false;}}
 function plannerStats(){const today=localDate();$('plannerToday').textContent=plannerTasks.filter(t=>!t.done&&t.dueDate===today).length;$('plannerUpcoming').textContent=plannerTasks.filter(t=>!t.done&&t.dueDate>today).length;$('plannerCompleted').textContent=plannerTasks.filter(t=>t.done).length;}
+
+function renderAnalytics(){
+ const materialDone=materials.filter(m=>completedIds.has(String(m.id))).length;
+ const materialTotal=materials.length;
+ const materialRate=materialTotal?Math.round(materialDone/materialTotal*100):0;
+ const taskTotal=plannerTasks.length;
+ const taskDone=plannerTasks.filter(t=>t.done).length;
+ const taskRate=taskTotal?Math.round(taskDone/taskTotal*100):0;
+ $('analyticsMaterials').textContent=materialDone+'/'+materialTotal;
+ $('analyticsMaterialRate').textContent=materialRate+'%';
+ $('analyticsTaskRate').textContent=taskRate+'%';
+ $('analyticsActiveTasks').textContent=taskTotal-taskDone;
+ const groups=new Map();
+ plannerTasks.forEach(t=>{
+  const name=(t.subject||'Lain-lain').trim()||'Lain-lain';
+  const item=groups.get(name)||{total:0,done:0};
+  item.total++;if(t.done)item.done++;
+  groups.set(name,item);
+ });
+ const subjects=[...groups.entries()].sort((a,b)=>b[1].total-a[1].total||a[0].localeCompare(b[0],'ms'));
+ $('analyticsSubjects').innerHTML=subjects.length?subjects.map(([name,v])=>{
+  const rate=Math.round(v.done/v.total*100);
+  return '<div class="analytics-subject"><div class="analytics-subject-name">'+esc(name)+'</div><div class="analytics-bar" role="progressbar" aria-label="Kemajuan '+esc(name)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+rate+'"><span style="width:'+rate+'%"></span></div><div class="analytics-subject-value">'+v.done+'/'+v.total+' selesai</div></div>';
+ }).join(''):'<div class="analytics-empty">Belum ada data tugasan mengikut subjek. Tambahkan tugasan dalam Study Planner untuk melihat pecahan kemajuan.</div>';
+}
+
 function renderPlanner(){
  const filter=$('plannerFilter').value;
  const rows=plannerTasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)||a.title.localeCompare(b.title,'ms'));
  plannerStats();
  if(!rows.length){$('plannerTasks').innerHTML='<div class="planner-empty">'+(plannerTasks.length?'Tiada tugasan dalam kategori ini.':'Belum ada tugasan. Tambah tugasan pertama anda di atas.')+'</div>';return;}
  $('plannerTasks').innerHTML=rows.map(t=>'<article class="planner-task'+(t.done?' is-complete':'')+'"><div class="planner-task-main"><div class="planner-task-title">'+esc(t.title)+'</div><div class="planner-task-meta">'+esc(t.subject)+' · Sasaran: '+esc(new Date(t.dueDate+'T00:00:00').toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'}))+'</div>'+(t.notes?'<div class="planner-task-notes">'+esc(t.notes)+'</div>':'')+'</div><div class="planner-task-actions"><button type="button" class="task-toggle" data-task-toggle="'+esc(t.id)+'" aria-pressed="'+(t.done?'true':'false')+'">'+(t.done?'✓ Selesai':'Tandakan selesai')+'</button><button type="button" class="task-delete" data-task-delete="'+esc(t.id)+'" aria-label="Padam tugasan '+esc(t.title)+'">Padam</button></div></article>').join('');
- document.querySelectorAll('[data-task-toggle]').forEach(btn=>btn.addEventListener('click',()=>{const t=plannerTasks.find(x=>x.id===btn.dataset.taskToggle);if(t){t.done=!t.done;savePlanner();renderPlanner();}}));
- document.querySelectorAll('[data-task-delete]').forEach(btn=>btn.addEventListener('click',()=>{const t=plannerTasks.find(x=>x.id===btn.dataset.taskDelete);if(t&&confirm('Padam tugasan "'+t.title.replace(/["\\]/g,'')+'"?')){plannerTasks=plannerTasks.filter(x=>x.id!==t.id);savePlanner();renderPlanner();}}));
+ document.querySelectorAll('[data-task-toggle]').forEach(btn=>btn.addEventListener('click',()=>{const t=plannerTasks.find(x=>x.id===btn.dataset.taskToggle);if(t){t.done=!t.done;savePlanner();renderPlanner();renderAnalytics();}}));
+ document.querySelectorAll('[data-task-delete]').forEach(btn=>btn.addEventListener('click',()=>{const t=plannerTasks.find(x=>x.id===btn.dataset.taskDelete);if(t&&confirm('Padam tugasan "'+t.title.replace(/["\\]/g,'')+'"?')){plannerTasks=plannerTasks.filter(x=>x.id!==t.id);savePlanner();renderPlanner();renderAnalytics();}}));
 }
 $('plannerForm').addEventListener('submit',event=>{
  event.preventDefault();
@@ -209,10 +267,11 @@ $('plannerForm').addEventListener('submit',event=>{
  if(!title||!subject||!dueDate){$('plannerMessage').textContent='Sila lengkapkan nama tugasan, subjek dan tarikh sasaran.';return;}
  if(!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)||dueDate<localDate()){$('plannerMessage').textContent='Pilih tarikh hari ini atau tarikh akan datang.';return;}
  plannerTasks.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2)),title,subject,dueDate,notes,done:false,createdAt:new Date().toISOString()});
- savePlanner();$('plannerForm').reset();$('taskDate').min=localDate();$('plannerMessage').textContent='Tugasan berjaya ditambah.';renderPlanner();
+ savePlanner();$('plannerForm').reset();$('taskDate').min=localDate();$('plannerMessage').textContent='Tugasan berjaya ditambah.';renderPlanner();renderAnalytics();
 });
 $('plannerFilter').addEventListener('change',renderPlanner);
 renderPlanner();
+renderAnalytics();
 
 init();
 </script>
