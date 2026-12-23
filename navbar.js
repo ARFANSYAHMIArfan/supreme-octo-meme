@@ -1,13 +1,17 @@
-/* LOCKedInSPM27 — Shared responsive navigation */
+/* LOCKedInSPM27 V2 — shared responsive navigation */
 (function () {
     const container = document.getElementById('site-navbar');
     if (!container) return;
 
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const subjectPages = [
+        'pendidikan-islam.html', 'bahasa-melayu.html', 'sejarah.html',
+        'matematik.html', 'sains.html'
+    ];
     const links = [
-        { label: 'Home', href: 'index.html' },
-        { label: 'Subjek', href: 'index.html#fields' },
-        { label: 'Study Room', href: 'study-room.html' }
+        { label: 'Home', href: 'index.html', active: currentPage === 'index.html' },
+        { label: 'Subjek', href: 'index.html#fields', active: subjectPages.includes(currentPage) },
+        { label: 'Study Room', href: 'study-room.html', active: currentPage === 'study-room.html' }
     ];
 
     container.innerHTML = `
@@ -16,12 +20,9 @@
                 LOCK<span>ed</span>InSPM27
             </a>
             <nav aria-label="Navigasi utama">
-                ${links.map(link => {
-                    const active = currentPage === link.href ||
-                        (link.href === 'index.html#fields' &&
-                         ['pendidikan-islam.html','bahasa-melayu.html','sejarah.html'].includes(currentPage));
-                    return `<a href="${link.href}"${active ? ' class="active" aria-current="page"' : ''}>${link.label}</a>`;
-                }).join('')}
+                ${links.map(link => `
+                    <a href="${link.href}"${link.active ? ' class="active" aria-current="page"' : ''}>${link.label}</a>
+                `).join('')}
             </nav>
             <div class="nav-actions">
                 <a href="https://t.me/LOCKedSPM27" class="nav-telegram" target="_blank" rel="noopener noreferrer">Group LOCKed</a>
