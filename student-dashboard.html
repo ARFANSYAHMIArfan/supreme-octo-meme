@@ -85,6 +85,25 @@ body{margin:0;background:var(--hub-bg);color:var(--hub-text);font-family:Inter,s
 </section>
 <div class="hub-results-head"><div><h2>Terokai bahan</h2><p>Pilih bahan yang sesuai dengan sesi ulang kaji anda.</p></div><div class="hub-count" id="resultCount">Memuatkan...</div></div>
 <div id="materialsGrid" class="hub-grid"><div class="hub-loading">Sedang mendapatkan bahan pembelajaran...</div></div>
+
+<section class="planner" aria-labelledby="plannerTitle">
+ <div class="planner-head"><div><div class="hub-kicker">YOUR PERSONAL ROUTINE</div><h2 id="plannerTitle">Personal Study Planner</h2><p>Rancang sesi ulang kaji, tetapkan tarikh sasaran dan pantau tugasan yang telah diselesaikan.</p></div><span class="planner-local">SIMPANAN PERANTI INI</span></div>
+ <div class="planner-stats" aria-live="polite">
+  <div class="planner-stat"><strong id="plannerToday">0</strong><span>PERLU DIBUAT HARI INI</span></div>
+  <div class="planner-stat"><strong id="plannerUpcoming">0</strong><span>AKAN DATANG</span></div>
+  <div class="planner-stat"><strong id="plannerCompleted">0</strong><span>SELESAI</span></div>
+ </div>
+ <form id="plannerForm" class="planner-form">
+  <div class="planner-field"><label for="taskTitle">NAMA TUGASAN *</label><input id="taskTitle" maxlength="100" required placeholder="Contoh: Ulang kaji Bab 3"></div>
+  <div class="planner-field"><label for="taskSubject">SUBJEK *</label><input id="taskSubject" list="plannerSubjects" maxlength="50" required placeholder="Contoh: Kimia"><datalist id="plannerSubjects"><option>Bahasa Melayu</option><option>Bahasa Inggeris</option><option>Matematik</option><option>Matematik Tambahan</option><option>Sejarah</option><option>Fizik</option><option>Kimia</option><option>Biologi</option><option>Sains Komputer</option><option>Pendidikan Islam</option></datalist></div>
+  <div class="planner-field"><label for="taskDate">TARIKH SASARAN *</label><input id="taskDate" type="date" required></div>
+  <div class="planner-field planner-field-wide"><label for="taskNotes">NOTA RINGKAS (PILIHAN)</label><textarea id="taskNotes" maxlength="240" placeholder="Contoh: Fokus latihan struktur dan semak jawapan."></textarea></div>
+  <button class="planner-submit" type="submit">+ Tambah tugasan</button>
+ </form>
+ <p class="planner-message" id="plannerMessage" role="status" aria-live="polite"></p>
+ <div class="planner-list-head"><h3>Senarai tugasan</h3><select id="plannerFilter" class="planner-filter" aria-label="Tapis tugasan"><option value="all">Semua tugasan</option><option value="pending">Belum selesai</option><option value="done">Sudah selesai</option></select></div>
+ <div id="plannerTasks" class="planner-tasks"><div class="planner-empty">Belum ada tugasan. Tambah tugasan pertama anda di atas.</div></div>
+</section>
 <p class="hub-note">Bahan yang dipaparkan bergantung pada akses awam yang ditetapkan dalam portal. Jika senarai tidak dapat dimuatkan, pentadbir mungkin perlu menyemak tetapan akses data di Supabase.</p>
 </main>
 <script type="module">
@@ -146,6 +165,34 @@ async function init(){
  }
 }
 ['searchInput','subjectFilter','levelFilter','typeFilter','progressFilter'].forEach(id=>$(id).addEventListener(id==='searchInput'?'input':'change',render));
+
+const PLANNER_KEY='lockedinspm27_personal_study_planner_v1';
+let plannerTasks=[];
+try{const saved=JSON.parse(localStorage.getItem(PLANNER_KEY)||'[]');plannerTasks=Array.isArray(saved)?saved.filter(t=>t&&typeof t.id==='string'&&typeof t.title==='string'&&typeof t.subject==='string'&&typeof t.dueDate==='string'):[];}catch{plannerTasks=[];}
+const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
+$('taskDate').min=localDate();
+function savePlanner(){try{localStorage.setItem(PLANNER_KEY,JSON.stringify(plannerTasks));return true;}catch(error){console.warn('Planner cannot be saved.',error);$('plannerMessage').textContent='Ruang simpanan pelayar tidak tersedia. Tugasan mungkin tidak kekal selepas halaman ditutup.';return false;}}
+function plannerStats(){const today=localDate();$('plannerToday').textContent=plannerTasks.filter(t=>!t.done&&t.dueDate===today).length;$('plannerUpcoming').textContent=plannerTasks.filter(t=>!t.done&&t.dueDate>today).length;$('plannerCompleted').textContent=plannerTasks.filter(t=>t.done).length;}
+function renderPlanner(){
+ const filter=$('plannerFilter').value;
+ const rows=plannerTasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)||a.title.localeCompare(b.title,'ms'));
+ plannerStats();
+ if(!rows.length){$('plannerTasks').innerHTML='<div class="planner-empty">'+(plannerTasks.length?'Tiada tugasan dalam kategori ini.':'Belum ada tugasan. Tambah tugasan pertama anda di atas.')+'</div>';return;}
+ $('plannerTasks').innerHTML=rows.map(t=>'<article class="planner-task'+(t.done?' is-complete':'')+'"><div class="planner-task-main"><div class="planner-task-title">'+esc(t.title)+'</div><div class="planner-task-meta">'+esc(t.subject)+' · Sasaran: '+esc(new Date(t.dueDate+'T00:00:00').toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'}))+'</div>'+(t.notes?'<div class="planner-task-notes">'+esc(t.notes)+'</div>':'')+'</div><div class="planner-task-actions"><button type="button" class="task-toggle" data-task-toggle="'+esc(t.id)+'" aria-pressed="'+(t.done?'true':'false')+'">'+(t.done?'✓ Selesai':'Tandakan selesai')+'</button><button type="button" class="task-delete" data-task-delete="'+esc(t.id)+'" aria-label="Padam tugasan '+esc(t.title)+'">Padam</button></div></article>').join('');
+ document.querySelectorAll('[data-task-toggle]').forEach(btn=>btn.addEventListener('click',()=>{const t=plannerTasks.find(x=>x.id===btn.dataset.taskToggle);if(t){t.done=!t.done;savePlanner();renderPlanner();}}));
+ document.querySelectorAll('[data-task-delete]').forEach(btn=>btn.addEventListener('click',()=>{const t=plannerTasks.find(x=>x.id===btn.dataset.taskDelete);if(t&&confirm('Padam tugasan "'+t.title.replace(/["\\]/g,'')+'"?')){plannerTasks=plannerTasks.filter(x=>x.id!==t.id);savePlanner();renderPlanner();}}));
+}
+$('plannerForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const title=$('taskTitle').value.trim(),subject=$('taskSubject').value.trim(),dueDate=$('taskDate').value,notes=$('taskNotes').value.trim();
+ if(!title||!subject||!dueDate){$('plannerMessage').textContent='Sila lengkapkan nama tugasan, subjek dan tarikh sasaran.';return;}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)||dueDate<localDate()){$('plannerMessage').textContent='Pilih tarikh hari ini atau tarikh akan datang.';return;}
+ plannerTasks.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2)),title,subject,dueDate,notes,done:false,createdAt:new Date().toISOString()});
+ savePlanner();$('plannerForm').reset();$('taskDate').min=localDate();$('plannerMessage').textContent='Tugasan berjaya ditambah.';renderPlanner();
+});
+$('plannerFilter').addEventListener('change',renderPlanner);
+renderPlanner();
+
 init();
 </script>
 </body></html>
