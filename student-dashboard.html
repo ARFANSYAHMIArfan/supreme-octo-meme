@@ -201,7 +201,7 @@ function render(){
  document.querySelectorAll('[data-progress-id]').forEach(button=>button.addEventListener('click',()=>{
   const id=String(button.dataset.progressId);
   if(completedIds.has(id))completedIds.delete(id);else completedIds.add(id);
-  saveProgress();updateStats();render();renderAnalytics();renderAnalytics();
+  saveProgress();updateStats();render();renderAnalytics();
  }));
 }
 async function init(){
@@ -211,7 +211,7 @@ async function init(){
   materials=data||[];
   populate('subjectFilter',[...new Set(materials.map(x=>x.field).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ms')),'Semua subjek');
   populate('typeFilter',[...new Set(materials.map(x=>x.resource_type).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ms')),'Semua jenis');
-  updateStats();render();
+  updateStats();render();renderAnalytics();
  }catch(error){
   $('resultCount').textContent='Tidak tersedia';
   $('materialsGrid').innerHTML='<div class="hub-error" style="grid-column:1/-1"><strong>Belum dapat memuatkan bahan.</strong><br>'+esc(error.message||'Ralat sambungan atau kebenaran akses.')+'<br><br>Sila cuba lagi kemudian atau hubungi pentadbir portal.</div>';
